@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Instamart Clone</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: #f6f6f6;
+}
+
+/* HEADER */
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px;
+    background: white;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.search-box {
+    display: flex;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.search-box input {
+    border: none;
+    padding: 8px;
+    width: 220px;
+    outline: none;
+}
+
+.search-box button {
+    background: white;
+    border: none;
+    padding: 8px;
+    cursor: pointer;
+}
+
+/* LAYOUT */
+.main {
+    display: flex;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 230px;
+    background: white;
+    height: calc(100vh - 60px);
+    overflow-y: auto;
+    padding: 10px;
+}
+
+.sidebar-item {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.sidebar-item img {
+    width: 35px;
+    margin-right: 10px;
+}
+
+.sidebar-item.active {
+    border-left: 4px solid #ff5200;
+    background: #fff2ea;
+}
+
+/* CONTENT */
+.content {
+    flex: 1;
+    padding: 20px;
+}
+
+/* FILTERS */
+.filters {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.filter-btn {
+    padding: 6px 12px;
+    border: 1px solid #ccc;
+    border-radius: 20px;
+    cursor: pointer;
+    background: white;
+}
+
+.filter-btn:hover {
+    background: #eee;
+}
+
+/* GRID */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+/* CARD */
+.card {
+    background: white;
+    padding: 10px;
+    border-radius: 12px;
+    position: relative;
+}
+
+.card img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+.card h4 {
+    margin: 5px 0;
+}
+
+.desc {
+    font-size: 12px;
+    color: gray;
+}
+
+.price {
+    font-weight: bold;
+}
+
+/* ADD BUTTON (SWIGGY STYLE) */
+.cart-btn {
+    position: absolute;
+    right: 10px;
+    top: 10px;
+}
+
+.add {
+    border: 1px solid #007aff;
+    background: white;
+    color: #007aff;
+    padding: 5px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.qty {
+    display: none;
+    align-items: center;
+    gap: 5px;
+}
+
+.qty button {
+    border: none;
+    background: #007aff;
+    color: white;
+    width: 25px;
+    height: 25px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* CART */
+.cart-bar {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    background: #ff5200;
+    color: white;
+    text-align: center;
+    padding: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+    <h3>Fresh Fruits</h3>
+
+    <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search fruits...">
+        <button id="searchBtn"><i class="fa fa-search"></i></button>
+    </div>
+</div>
+
+<div class="main">
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <div class="sidebar-item active">
+        <img src="https://cdn-icons-png.flaticon.com/512/415/415733.png">
+        Fresh Fruits
+    </div>
+    <div class="sidebar-item">
+        <img src="https://cdn-icons-png.flaticon.com/512/590/590685.png">
+        Mangoes & Melons
+    </div>
+    <div class="sidebar-item">
+        <img src="https://cdn-icons-png.flaticon.com/512/135/135620.png">
+        Exotic Fruits
+    </div>
+</div>
+
+<!-- CONTENT -->
+<div class="content">
+
+<!-- FILTERS -->
+<div class="filters">
+    <div class="filter-btn">Grapes</div>
+    <div class="filter-btn">Mango</div>
+    <div class="filter-btn">Watermelon</div>
+</div>
+
+<!-- PRODUCTS -->
+<div class="grid" id="products">
+
+<div class="card" data-name="orange">
+    <div class="cart-btn">
+        <button class="add">ADD</button>
+        <div class="qty">
+            <button class="minus">-</button>
+            <span>1</span>
+            <button class="plus">+</button>
+        </div>
+    </div>
+    <img src="https://via.placeholder.com/150">
+    <h4>Nagpur Orange</h4>
+    <p class="desc">Sweet & juicy</p>
+    <p class="price">₹65</p>
+</div>
+
+<div class="card" data-name="kiwi">
+    <div class="cart-btn">
+        <button class="add">ADD</button>
+        <div class="qty">
+            <button class="minus">-</button>
+            <span>1</span>
+            <button class="plus">+</button>
+        </div>
+    </div>
+    <img src="https://via.placeholder.com/150">
+    <h4>Green Kiwi</h4>
+    <p class="desc">Fresh imported</p>
+    <p class="price">₹56</p>
+</div>
+
+<div class="card" data-name="mango">
+    <div class="cart-btn">
+        <button class="add">ADD</button>
+        <div class="qty">
+            <button class="minus">-</button>
+            <span>1</span>
+            <button class="plus">+</button>
+        </div>
+    </div>
+    <img src="https://via.placeholder.com/150">
+    <h4>Mango</h4>
+    <p class="desc">Season special</p>
+    <p class="price">₹120</p>
+</div>
+
+</div>
+
+</div>
+</div>
+
+<!-- CART BAR -->
+<div class="cart-bar" id="cartBar">0 items added</div>
+
+<script>
+const searchInput = document.getElementById("searchInput");
+const cards = document.querySelectorAll(".card");
+
+/* SEARCH */
+function searchItems() {
+    let val = searchInput.value.toLowerCase();
+
+    cards.forEach(card => {
+        let name = card.innerText.toLowerCase();
+        card.style.display = name.includes(val) ? "block" : "none";
+    });
+}
+
+searchInput.addEventListener("keyup", searchItems);
+document.getElementById("searchBtn").onclick = searchItems;
+
+/* ADD / REMOVE CART */
+let total = 0;
+const cartBar = document.getElementById("cartBar");
+
+document.querySelectorAll(".card").forEach(card => {
+
+    const addBtn = card.querySelector(".add");
+    const qtyBox = card.querySelector(".qty");
+    const plus = card.querySelector(".plus");
+    const minus = card.querySelector(".minus");
+    const count = qtyBox.querySelector("span");
+
+    let qty = 1;
+
+    addBtn.onclick = () => {
+        addBtn.style.display = "none";
+        qtyBox.style.display = "flex";
+        total++;
+        updateCart();
+    };
+
+    plus.onclick = () => {
+        qty++;
+        count.innerText = qty;
+        total++;
+        updateCart();
+    };
+
+    minus.onclick = () => {
+        qty--;
+        total--;
+        if (qty <= 0) {
+            qtyBox.style.display = "none";
+            addBtn.style.display = "block";
+            qty = 1;
+        }
+        count.innerText = qty;
+        updateCart();
+    };
+});
+
+function updateCart() {
+    cartBar.innerText = total + " items added";
+}
+</script>
+
+</body>
+</html>

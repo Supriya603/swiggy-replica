@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Swiggy Partner Registration</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .bg-overlay {
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), 
+                        url('https://img.etimg.com/thumb/width-420,height-315,imgsize-74906,resizemode-75,msid-118497629/magazines/panache/du-triple-honors-student-by-day-swiggy-delivery-boy-by-night-20-year-old-reveals-how-much-he-earns-per-month/swuggy.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+        /* Custom Swiggy Orange */
+        .bg-swiggy { background-color: #fc8019; }
+        .bg-swiggy:hover { background-color: #e67316; }
+
+        /* SECTION */
+.faq-section {
+  width: 75%;
+  margin: 60px auto;
+}
+
+/* TITLE */
+.faq-section h2 {
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 30px;
+}
+
+/* FAQ ITEM */
+.faq {
+  border-bottom: 1px solid #ddd;
+  padding: 20px 0;
+}
+
+/* QUESTION */
+.faq-question {
+  font-size: 20px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* ICON */
+.faq-question span {
+  font-size: 22px;
+  transition: 0.3s;
+}
+
+/* ANSWER */
+.faq-answer {
+  font-size: 15px;
+  color: #555;
+  margin-top: 12px;
+  display: none;
+  line-height: 1.6;
+  max-width: 90%;
+}
+
+/* ACTIVE */
+.faq.active .faq-answer {
+  display: block;
+}
+
+.faq.active .faq-question span {
+  transform: rotate(45deg);
+}
+    </style>
+</head>
+<body class="bg-gray-50">
+
+    <header class="bg-white py-4 px-6 md:px-12 flex justify-between items-center shadow-sm">
+        <div class="h-8">
+            <img src="images/Swiggy_Logo.png" alt="Swiggy" class="h-full">
+        </div>
+        <div class="flex items-center space-x-6 text-sm font-medium text-gray-700">
+            <a href="#" class="hover:text-orange-500">FAQ's</a>
+            <a href="#" class="hover:text-orange-500">English</a>
+        </div>
+    </header>
+
+    <main class="relative min-h-[600px] flex items-center justify-center bg-overlay px-6 py-12">
+        <div class="max-w-6xl w-full flex flex-col md:flex-row items-center justify-between gap-12">
+            
+            <div class="text-white max-w-lg">
+                <h1 class="text-5xl md:text-6xl font-bold leading-tight">
+                    Join one of <br>
+                    <span class="text-orange-500">India's Largest</span> <br>
+                    delivery platform!
+                </h1>
+            </div>
+
+            <div class="bg-white rounded-2xl p-8 w-full max-w-md shadow-2xl relative">
+                <div class="absolute -top-6 left-1/2 -translate-x-1/2 bg-white p-2 rounded-full shadow-md">
+                    <img src="images/logo1.png" alt="Icon" class="w-8 h-8 object-contain">
+                </div>
+
+                <div class="text-center mt-4 mb-8">
+                    <h2 class="text-xl font-bold text-gray-800">Register as Swiggy Partner</h2>
+                </div>
+
+                <form id="registrationForm" class="space-y-4">
+                    <input type="text" id="userName" placeholder="Enter your name" required
+                        class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-orange-500">
+
+                    <div class="relative">
+                        <select id="userCity" required class="w-full border border-gray-300 rounded-lg px-4 py-3 appearance-none focus:outline-none focus:ring-2 focus:ring-orange-500 text-gray-500">
+                            <option value="" selected disabled>Select a city</option>
+                            <option value="mumbai">Mumbai</option>
+                            <option value="bangalore">Bangalore</option>
+                            <option value="hyderabad">Hyderabad</option>
+                        </select>
+                    </div>
+
+                    <input type="tel" id="userPhone" placeholder="Enter Your Mobile Number" maxlength="10" required
+                        class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-orange-500">
+
+                    <button type="submit" id="submitBtn" disabled
+                        class="w-full bg-gray-200 text-gray-500 font-bold py-4 rounded-lg cursor-not-allowed transition-all duration-300">
+                        Get OTP
+                    </button>
+                </form>
+            </div>
+        </div>
+    </main>
+    <section class="bg-white py-20 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 text-center">
+                
+                <div class="flex flex-col items-center">
+                    <div class="mb-6 w-20 h-20 flex items-center justify-center bg-orange-50 rounded-full">
+                        <img src="https://driver-media-assets.swiggy.com/drivers/w_300,h_300,q_auto,f_auto,fl_lossy,c_fill/ride-with-us/icons/shift.png">
+                        <svg class="w-10 h-10 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-gray-700 font-medium">Earn Up to <br> <span class="font-bold text-gray-900">₹30,000/month</span></h3>
+                </div>
+
+                <div class="flex flex-col items-center">
+                    <div class="mb-6 w-20 h-20 flex items-center justify-center bg-orange-50 rounded-full">
+                        <svg class="w-10 h-10 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4l3 2m6-2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-gray-700 font-bold">No fixed hours</h3>
+                </div>
+
+                <div class="flex flex-col items-center">
+                    <div class="mb-6 w-20 h-20 flex items-center justify-center bg-orange-50 rounded-full">
+                        <img src="https://driver-media-assets.swiggy.com/drivers/w_300,h_300,q_auto,f_auto,fl_lossy,c_fill/ride-with-us/icons/insurance.png">
+                        <svg class="w-10 h-10 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-gray-700 font-bold">Work in your area</h3>
+                </div>
+
+                <div class="flex flex-col items-center">
+                    <div class="mb-6 w-20 h-20 flex items-center justify-center bg-orange-50 rounded-full">
+                        <svg class="w-10 h-10 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-gray-700 font-bold">Onboard within 24 hrs</h3>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    <section class="py-20 px-6 bg-[#fff4ec]">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center gap-16">
+            <div class="flex-1 text-center">
+                <img src="data:image/jpeg;base64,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" alt="Onboarding" class="max-w-xs mx-auto rounded-3xl mix-blend-multiply">
+            </div>
+
+            <div class="flex-1">
+                <h2 class="text-4xl font-bold text-gray-800 mb-12">Become a partner in <span class="text-swiggy">3 easy steps</span></h2>
+                
+                <div class="space-y-12">
+                    <div class="flex items-start gap-6 relative">
+                        <div class="step-line"></div>
+                        <div class="z-10 w-10 h-10 rounded-full border-2 border-orange-500 bg-white flex items-center justify-center font-bold text-swiggy">1</div>
+                        <p class="text-xl font-medium text-gray-700">Download Swiggy rider app from app store</p>
+                    </div>
+                    <div class="flex items-start gap-6 relative">
+                        <div class="step-line"></div>
+                        <div class="z-10 w-10 h-10 rounded-full border-2 border-orange-500 bg-white flex items-center justify-center font-bold text-swiggy">2</div>
+                        <p class="text-xl font-medium text-gray-700">Fill in details and documents</p>
+                    </div>
+                    <div class="flex items-start gap-6">
+                        <div class="z-10 w-10 h-10 rounded-full border-2 border-orange-500 bg-white flex items-center justify-center font-bold text-swiggy">3</div>
+                        <p class="text-xl font-medium text-gray-700">Collect bag and t-shirt</p>
+                    </div>
+                </div>
+
+                <button class="mt-12 bg-swiggy text-white font-bold py-4 px-10 rounded-xl shadow-lg hover:shadow-orange-200 transition-all">Get started</button>
+            </div>
+        </div>
+    </section>
+    <section class="py-24 px-6 bg-white">
+    <div class="max-w-6xl mx-auto">
+        <h2 class="text-3xl font-bold text-gray-800 mb-16">
+            Become a part of an <span class="text-gray-900 border-b-4 border-orange-500 pb-1">awesome fleet</span>
+        </h2>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            
+            <div class="space-y-4">
+                <div class="aspect-square bg-gray-100 rounded-2xl overflow-hidden shadow-inner">
+                    <img src="https://images.unsplash.com/photo-1517248135467-4c7ed9d42339?q=80&w=2070" alt="Restaurants" class="w-full h-full object-cover grayscale hover:grayscale-0 transition duration-500">
+                </div>
+                <div class="flex items-baseline gap-2">
+                    <span class="text-4xl font-extrabold text-gray-900">3 Lakh+</span>
+                    <span class="text-xs font-bold text-gray-400 uppercase tracking-widest leading-tight">Restaurant <br> Partners</span>
+                </div>
+            </div>
+
+            <div class="space-y-4">
+                <div class="aspect-square bg-gray-100 rounded-2xl overflow-hidden shadow-inner">
+                    <img src="https://images.unsplash.com/photo-1570160897040-30430ade2211?q=80&w=2070" alt="Cities" class="w-full h-full object-cover grayscale hover:grayscale-0 transition duration-500">
+                </div>
+                <div class="flex items-baseline gap-2">
+                    <span class="text-4xl font-extrabold text-gray-900">500+</span>
+                    <span class="text-xs font-bold text-gray-400 uppercase tracking-widest leading-tight">Cities</span>
+                </div>
+            </div>
+
+            <div class="space-y-4">
+                <div class="aspect-square bg-gray-100 rounded-2xl overflow-hidden shadow-lg border border-gray-100">
+                    <img src="data:image/jpeg;base64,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" alt="Deliveries" class="w-full h-full object-cover">
+                </div>
+                <div class="flex items-baseline gap-2">
+                    <span class="text-4xl font-extrabold text-gray-900">10 Cr+</span>
+                    <span class="text-xs font-bold text-gray-400 uppercase tracking-widest leading-tight">Happy <br> Deliveries</span>
+                </div>
+            </div>
+
+            <div class="space-y-4">
+                <div class="aspect-square bg-gray-100 rounded-2xl overflow-hidden shadow-lg border border-gray-100">
+                    <img src="data:image/jpeg;base64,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" alt="Delivery Partners" class="w-full h-full object-cover">
+                </div>
+                <div class="flex items-baseline gap-2">
+                    <span class="text-4xl font-extrabold text-gray-900">2 Lakh+</span>
+                    <span class="text-xs font-bold text-gray-400 uppercase tracking-widest leading-tight">Delivery <br> Partners</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+<section class="bg-gray-100 py-20 px-6">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10">
+
+        <!-- Card 1 -->
+        <div class="bg-white rounded-2xl p-10 shadow-md relative">
+            
+            <!-- Quote Icon -->
+            <div class="text-orange-500 text-6xl absolute -top-6 left-6">“</div>
+
+            <p class="text-gray-700 text-lg leading-relaxed mt-6">
+                When I used to work as a security guard I had no job guarantee, 
+                no extra benefits and very little time to rest. I joined Swiggy 
+                as a delivery partner six months ago, and received the joining 
+                kit at my home. Since then, I have an assured source of income 
+                and I also receive benefits like medical insurance and EP.
+            </p>
+
+            <!-- Profile -->
+            <div class="flex items-center mt-8 gap-4">
+                <img src="https://driver-media-assets.swiggy.com/drivers/w_432,h_432,q_auto,f_auto,fl_lossy,c_fill/ride-with-us/partners/1.png" 
+                     class="w-12 h-12 rounded-full object-cover">
+                <div>
+                    <h4 class="font-semibold text-gray-900">Rahul Kumar</h4>
+                    <p class="text-sm text-gray-500">B.com student</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="bg-white rounded-2xl p-10 shadow-md relative">
+            
+            <!-- Quote Icon -->
+            <div class="text-orange-500 text-6xl absolute -top-6 left-6">“</div>
+
+            <p class="text-gray-700 text-lg leading-relaxed mt-6">
+                I always used to think joining the gig economy would be long, 
+                complicated and require a lot of documentation but Swiggy 
+                made the process of joining as a delivery partner instant 
+                and extremely simple. I received the joining kit at my home 
+                and was able to sign up using their mobile app within a few minutes.
+                Now I have regular and reliable earnings and lots of added benefits!
+            </p>
+
+            <!-- Profile -->
+            <div class="flex items-center mt-8 gap-4">
+                <img src="https://driver-media-assets.swiggy.com/drivers/w_432,h_432,q_auto,f_auto,fl_lossy,c_fill/ride-with-us/partners/2.png" 
+                     class="w-12 h-12 rounded-full object-cover">
+                <div>
+                    <h4 class="font-semibold text-gray-900">Pranav</h4>
+                    <p class="text-sm text-gray-500">Delivery partner</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section class="bg-white-100 py-16 px-6">
+    <div class="max-w-6xl mx-auto">
+        
+        <div class="bg-white-200 border border-gray-300 rounded-2xl px-8 py-10 flex flex-col md:flex-row items-center justify-between gap-6">
+            
+            <!-- Text -->
+            <h2 class="text-2xl md:text-3xl font-medium text-gray-700">
+                Become a Swiggy partner today
+            </h2>
+
+            <!-- Button -->
+            <button class="bg-orange-500 hover:bg-orange-600 text-white font-semibold px-8 py-4 rounded-xl transition-all">
+                Get started
+            </button>
+
+        </div>
+
+    </div>
+</section>
+<section class="faq-section">
+  <h2>FAQ section:</h2>
+
+  <div class="faq">
+    <div class="faq-question">
+      How can I become a delivery partner with Swiggy?
+      <span>+</span>
+    </div>
+    <div class="faq-answer">
+      You can join Swiggy in 3 easy steps: Download the app, Complete your profile and upload documents, Get your uniform and bag delivered at your home, Deliver orders and Earn big with Swiggy.
+    </div>
+  </div>
+
+  <div class="faq">
+    <div class="faq-question">
+      What documents and details do I need to join Swiggy?
+      <span>+</span>
+    </div>
+    <div class="faq-answer">
+      You need the following documents. In case you don’t have any of these documents, don’t worry – you can share them later. Aadhaar Card or Voter Card, PAN Card, Driving licence (not needed for cycle), Bank details.
+    </div>
+  </div>
+
+  <div class="faq">
+    <div class="faq-question">
+      Is there any joining fees to become delivery partner in Swiggy?
+      <span>+</span>
+    </div>
+    <div class="faq-answer">
+      The onboarding fee is around ₹1500 and it varies from city to city. This fee is deducted in multiple installments after your onboarding.
+    </div>
+  </div>
+
+  <div class="faq">
+    <div class="faq-question">
+      What are working hours for a delivery partner at Swiggy?
+      <span>+</span>
+    </div>
+    <div class="faq-answer">
+      Swiggy offers complete flexibility to choose your shifts. You can become a part-time or a full-time delivery partner based on your preference.
+    </div>
+  </div>
+
+  <div class="faq">
+  <div class="faq-question">
+    How much can I earn with Swiggy?
+    <span>+</span>
+  </div>
+  <div class="faq-answer">
+    Your earning on Swiggy depends upon your city and the number of orders you deliver. Download the app and fill in your details to understand how much you can earn.
+  </div>
+</div>
+
+<div class="faq">
+  <div class="faq-question">
+    Is this a full-time delivery job with Swiggy?
+    <span>+</span>
+  </div>
+  <div class="faq-answer">
+    This is not a delivery job but a paid partnership with Swiggy where you are compensated based on the number of deliveries completed. You can work part-time or full-time with flexible shifts.
+  </div>
+</div>
+
+<div class="faq">
+  <div class="faq-question">
+    When and how will I be paid by Swiggy?
+    <span>+</span>
+  </div>
+  <div class="faq-answer">
+    Swiggy will transfer your earnings every week directly into your bank account.
+  </div>
+</div>
+
+<div class="faq">
+  <div class="faq-question">
+    What are other benefits of joining Swiggy?
+    <span>+</span>
+  </div>
+  <div class="faq-answer">
+    Swiggy provides insurance up to ₹12 lakhs, skill development programs, easy personal loans, vehicle maintenance support, and many more benefits.
+  </div>
+</div>
+
+<!-- SUPPORT LINK -->
+<div class="faq-support">
+  More Questions?
+  <a href="#">See Partner Support</a>
+</div>
+
+</section>
+
+    <footer class="bg-black text-white py-16 px-6 md:px-20">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between gap-12">
+            <div class="space-y-4">
+                <h4 class="text-gray-400 font-bold uppercase text-xs tracking-widest">Company</h4>
+                <ul class="space-y-2 font-medium">
+                    <li><a href="#" class="hover:text-swiggy">About Us</a></li>
+                    <li><a href="#" class="hover:text-swiggy">Team</a></li>
+                    <li><a href="#" class="hover:text-swiggy">Swiggy Blog</a></li>
+                </ul>
+            </div>
+            <div class="space-y-4">
+                <h4 class="text-gray-400 font-bold uppercase text-xs tracking-widest">Contact</h4>
+                <ul class="space-y-2 font-medium">
+                    <li><a href="#" class="hover:text-swiggy">Facebook</a></li>
+                    <li><a href="#" class="hover:text-swiggy">Whatsapp</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-6xl mx-auto mt-16 pt-8 border-t border-gray-800 flex justify-between items-center text-sm text-gray-500">
+            <img src="images/Swiggy_Logo.png" alt="Swiggy" class="h-6 grayscale brightness-200">
+            <p>@2022, Swiggy</p>
+            <div class="flex gap-4 text-xl text-white">
+                <a href="#">f</a>
+                <a href="#"><img src="https://ride.swiggy.com/assets/whatsapp.svg"></a>
+            </div>
+        </div>
+    </footer>
+
+        <!---------------JAVA SCRIPT------------------------->
+    <script>
+        const form = document.getElementById('registrationForm');
+        const nameInput = document.getElementById('userName');
+        const cityInput = document.getElementById('userCity');
+        const phoneInput = document.getElementById('userPhone');
+        const submitBtn = document.getElementById('submitBtn');
+
+        function validateForm() {
+            const isNameValid = nameInput.value.trim().length > 0;
+            const isCityValid = cityInput.value !== "";
+            const isPhoneValid = /^\d{10}$/.test(phoneInput.value);
+
+            if (isNameValid && isCityValid && isPhoneValid) {
+                // Enable button and apply Swiggy styling
+                submitBtn.disabled = false;
+                submitBtn.classList.remove('bg-gray-200', 'text-gray-500', 'cursor-not-allowed');
+                submitBtn.classList.add('bg-swiggy', 'text-white', 'cursor-pointer');
+            } else {
+                // Keep it disabled
+                submitBtn.disabled = true;
+                submitBtn.classList.add('bg-gray-200', 'text-gray-500', 'cursor-not-allowed');
+                submitBtn.classList.remove('bg-swiggy', 'text-white', 'cursor-pointer');
+            }
+        }
+
+        // Listen for typing and selection
+        [nameInput, cityInput, phoneInput].forEach(input => {
+            input.addEventListener('input', validateForm);
+        });
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert(`OTP sent to ${phoneInput.value}!`);
+        });
+
+        //faq 
+        const faqs = document.querySelectorAll(".faq");
+
+faqs.forEach(faq => {
+  faq.querySelector(".faq-question").addEventListener("click", () => {
+    faq.classList.toggle("active");
+  });
+});
+    </script>
+</body>
+</html>

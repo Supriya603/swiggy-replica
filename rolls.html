@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Swliggy Rolls Page</title>
+<link rel="stylesheet" href="rolls.css">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Grot10:wght@400;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <header class="header">
+
+        <div class="logo">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/1/13/Swiggy_logo.png">
+            <span class="location">Other ▾</span>
+        </div>
+
+        <nav class="menu">
+            <a href="corporate.html">Swiggy Corporate</a>
+            <a href="search.html">Search</a>
+            <a href="#">Offers</a>
+            <a href="help.html">Help</a>
+            <a href="signin.html" id="toggle-link">Sign In</a>
+            <a href="#">Cart (<span id="cart">0</span>)</a>
+        </nav>
+
+    </header>
+
+    <section class="title">
+
+    <h1>Rools</h1>
+    <p>Crunchy & crispy rolls that are perfect for all your moods.</p>
+
+    </section>
+    
+    <div class="filters">
+        <button class="border rounded-full px-4 py-2 flex items-center text-sm font-medium hover:bg-gray-100">Filter <i class="fas fa-sliders-h ml-2"></i></button>
+        <button class="border rounded-full px-4 py-2 flex items-center text-sm font-medium hover:bg-gray-100">Sort By <i class="fas fa-chevron-down ml-2"></i></button>
+        <button class="border rounded-full px-4 py-2 text-sm font-medium text-orange-600 bg-orange-50">10 Mins Delivery</button>
+        <button class="border rounded-full px-4 py-2 text-sm font-medium hover:bg-gray-100">Ratings 4.0+</button>
+        <button class="border rounded-full px-4 py-2 text-sm font-medium hover:bg-gray-100">Pure Veg</button>
+        <button class="border rounded-full px-4 py-2 text-sm font-medium hover:bg-gray-100">Cost For Two <i class="fas fa-chevron-down ml-2"></i></button>
+
+    </div>
+
+    <h2 class="explore">Restaurants to explore</h2>
+
+    <section class="restaurants">
+
+    <!-- CARD 1 -->
+
+        <div class="card">
+
+        <div class="image-box">
+
+            <img src="images/r2.jpg">
+            <span class="offer">ITEMS AT ₹15</span>
+            <button class="add" onclick="addCart()">ADD</button>
+        </div>
+        <h3>Onesta</h3>
+        <p class="rating">⭐ 3.6 • 45-50 mins</p>
+        <p>Beakery, Desserts, Pizzas</p>
+        <p>Banjara Hills</p>
+    </div>
+
+
+
+<!-- CARD 2 -->
+    <div class="card">
+        <div class="image-box">
+            <img src="images/r1.jpg">
+            <span class="offer">ITEMS AT ₹89</span>
+            <button class="add" onclick="addCart()">ADD</button>
+        </div>
+        <h3>Protein Chef</h3>
+        <p class="rating">⭐ 4.1 • 45-50 mins</p>
+        <p>Narth Indaian,healthy Food,scanks</p>
+        <p>Charminar</p>
+    </div>
+
+
+
+<!-- CARD 3 -->
+
+    <div class="card">
+        <div class="image-box">
+            <img src="images/r3.jpg">
+            <span class="offer">ITEMS AT ₹79</span>
+            <button class="add" onclick="addCart()">ADD</button>
+
+        </div>
+        <h3>Famous Munchies Rasoi</h3>
+        <p class="rating">⭐ 4.5 • 45-50 mins</p>
+        <p>Pizzas, Desserts</p>
+        <p>Padmarao Nagar</p>
+    </div>
+
+
+
+<!-- CARD 4 -->
+    <div class="card">
+        <div class="image-box">
+            <img src="images/r4.jpg">
+            <span class="offer">65% OFF </span>
+            <button class="add" onclick="addCart()">ADD</button>
+        </div>
+        <h3>Thobroma</h3>
+        <p class="rating">⭐ 4.5 • 55-65 mins</p>
+        <p>Desserts</p>
+        <p>abids</p>
+    </div>
+    <!-- CARD 5 -->
+    <div class="card">
+        <div class="image-box">
+            <img  src="images/r11.jpg">
+            <span class="offer">65% OFF UPTO ₹130</span>
+            <button class="add" onclick="addCart()">ADD</button>
+        </div>
+        <h3>Yummy Bee</h3>
+        <p class="rating">⭐ 4.4 • 55-65 mins</p>
+        <p>Cakes,Desserts,Beakery,Pizza...</p>
+        <p>Himayath Nagar</p>
+    </div>
+     <!-- CARD 6 -->
+    <div class="card">
+        <div class="image-box">
+            <img src="images/r10.jpg">
+            <span class="offer"></span>
+            <button class="add" onclick="addCart()">ADD</button>
+        </div>
+        <h3> Hotel Sitara Grand -Dhantu</h3>
+        <p class="rating">⭐ 4.3 • 55-65 mins</p>
+        <p>Pizzas,chinees,South Indian</p>
+        <p>Ameerpet</p>
+    </div>
+     <!-- CARD 7 -->
+    <div class="card">
+        <div class="image-box">
+            <img src="images/r9.jpg">
+            <span class="offer"></span>
+            <button class="add" onclick="addCart()">ADD</button>
+        </div>
+        <h3>Cafe Niloufer Classic</h3>
+        <p class="rating">⭐ 4.2 • 55-65 mins</p>
+        <p>Pizzas,Snaks,Bekary</p>
+        <p>Kairatabad</p>
+    </div>
+     <!-- CARD 8 -->
+    <div class="card">
+        <div class="image-box">
+            <img src="images/r8.jpg">
+            <span class="offer"></span>
+            <button class="add" onclick="addCart()">ADD</button>
+        </div>
+        <h3>Bikanervala</h3>
+        <p class="rating">⭐ 4.2 • 55-65 mins</p>
+        <p>Pizzas, Italian,pastas,Deserts,...</p>
+        <p>Banjara Hills</p>
+    </div>
+     <!-- CARD 9 -->
+    <div class="card">
+        <div class="image-box">
+            <img src="images/p6.jpg">
+            <span class="offer">ITEMS AT ₹130</span>
+            <button class="add" onclick="addCart()">ADD</button>
+        </div>
+        <h3>Dwaraka Restarent </h3>
+        <p class="rating">⭐ 4.4 • 20-30 mins</p>
+        <p>Narth Indian, Chinees,Bekary,Sweet.</p>
+        <p>Basheer Bagh</p>
+    </div>
+     <!-- CARD 10 -->
+    <div class="card">
+        <div class="image-box">
+            <img src="images/r7.jpg">
+            <span class="offer">20% OFF UPTO ₹59</span>
+            <button class="add" onclick="addCart()">ADD</button>
+        </div>
+        <h3>Crusto's Pizza</h3>
+        <p class="rating">⭐ 4.4 • 55-45 mins</p>
+        <p>Pizzas, Italian,Fast food,Burgers</p>
+        <p>Banjara Hills</p>
+    </div>
+     <!-- CARD 11 -->
+    <div class="card">
+        <div class="image-box">
+            <img src="images/r6.jpg">
+            <span class="offer"> OFF ABOVE ₹999 </span>
+            <button class="add" onclick="addCart()">ADD</button>
+        </div>
+        <h3>ATH -All Things Healthy!</h3>
+        <p class="rating">⭐ 4.4 • 30-45 mins</p>
+        <p>Pizzas, Italian,Fast food,Burgers,snacks</p>
+        <p>Punjagutta</p>
+    </div>
+     <!-- CARD 12 -->
+    <div class="card">
+        <div class="image-box">
+            <img src="images/r5.jpg">
+            <span class="offer">ITEMS AT ₹499</span>
+            <button class="add" onclick="addCart()">ADD</button>
+        </div>
+        <h3>Swiss Castle</h3>
+        <p class="rating">⭐ 4.6 • 30-40 mins</p>
+        <p>Sweets, Bekary, Snaks</p>
+        <p>Secendrabad</p>
+    </div>
+</section>
+
+<!-------------------END THE HTML--------------------------------->
+
+<script>
+    let cart = 0;
+
+function addCart(){
+
+cart++;
+
+document.getElementById("cart").innerText = cart;
+
+}
+</script>
+
+</body>
+</html>

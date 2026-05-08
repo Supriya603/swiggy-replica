@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Swiggy Instamart Clone</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #fff; }
+
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #fff; color: #1f2937; }
+        .category-card { transition: all 0.2s ease-in-out; cursor: pointer; }
+        .category-card:hover { transform: translateY(-4px); }
+        .category-card:hover .img-container { box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); }
+
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+
+        .carousel-container {
+    scroll-snap-type: x mandatory;
+}
+.carousel-item {
+    scroll-snap-align: start;
+}
+    </style>
+</head>
+<body>
+
+    <header class="flex items-center justify-between px-16 py-4 bg-white sticky top-0 z-50 shadow-sm border-b border-gray-100">
+        <div class="flex items-center gap-8">
+            <img src="images/Swiggy_Logo.png" alt="Swiggy" class="h-8">
+            <div class="flex flex-col">
+                <div class="flex items-center gap-1 text-xs font-bold text-gray-800">
+                    <i class="fas fa-bolt text-blue-500"></i> 22 Mins Delivery to
+                </div>
+                <div class="text-sm font-bold text-blue-600 cursor-pointer flex items-center gap-1">
+                    Select Your Location <i class="fas fa-chevron-down text-[10px]"></i>
+                </div>
+            </div>
+        </div>
+        
+        <div class="flex-1 max-w-xl mx-10">
+            <div class="relative">
+                <input type="text" placeholder='Search for "Cleaning Mop"' class="w-full bg-gray-100 px-6 py-3 rounded-lg outline-none text-sm border border-transparent focus:border-gray-300">
+                <i class="fas fa-search absolute right-4 top-3.5 text-gray-400"></i>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-8 font-bold text-gray-700">
+            <div class="flex items-center gap-2 cursor-pointer hover:text-orange-500 transition">
+                <i class="far fa-user-circle text-2xl"></i> My Account
+            </div>
+            <div class="flex items-center gap-2 cursor-pointer bg-gray-100 px-4 py-2 rounded-lg">
+                <i class="fas fa-shopping-basket"></i> My Cart
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-16 py-10">
+        
+        <div class="mb-14">
+            <h3 class="text-lg font-extrabold text-gray-800 mb-6">Fresh Items</h3>
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6">
+                <div class="flex flex-col items-center cursor-pointer group">
+                    <div class="w-full aspect-square bg-[#f1f7ff] rounded-[40px] flex items-center justify-center p-6 group-hover:shadow-md transition">
+                        <img src="images/veg1.jpg" alt="Fresh Vegetables" class="w-full h-full object-contain">
+                    </div>
+                    <p class="mt-3 text-xs font-bold text-gray-700 text-center px-2 leading-tight">Fresh Vegetables</p>
+                </div>
+
+                <div class="flex flex-col items-center cursor-pointer group">
+                    <div class="w-full aspect-square bg-[#f1f7ff] rounded-[40px] flex items-center justify-center p-6 group-hover:shadow-md transition">
+                        <img src="images/fruit2.jpg" alt="Fresh Fruits" class="w-full h-full object-contain">
+                    </div>
+                    <p class="mt-3 text-xs font-bold text-gray-700 text-center px-2 leading-tight">Fresh Fruits</p>
+                </div>
+
+                <div class="flex flex-col items-center cursor-pointer group">
+                    <div class="w-full aspect-square bg-[#f1f7ff] rounded-[40px] flex items-center justify-center p-6 group-hover:shadow-md transition">
+                        <img src="images/eg.avif" alt="Dairy" class="w-full h-full object-contain">
+                    </div>
+                    <p class="mt-3 text-xs font-bold text-gray-700 text-center px-2 leading-tight">Dairy, Bread and Eggs</p>
+                </div>
+
+                <div class="flex flex-col items-center cursor-pointer group">
+                    <div class="w-full aspect-square bg-[#f1f7ff] rounded-[40px] flex items-center justify-center p-6 group-hover:shadow-md transition">
+                        <img src="images/sea.avif" alt="Meat" class="w-full h-full object-contain">
+                    </div>
+                    <p class="mt-3 text-xs font-bold text-gray-700 text-center px-2 leading-tight">Meat and Seafood</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="mb-14">
+            <h3 class="text-lg font-extrabold text-gray-800 mb-6">Grocery & Kitchen</h3>
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6">
+                <div class="flex flex-col items-center cursor-pointer group">
+                    <div class="w-full aspect-square bg-[#fff8e7] rounded-[40px] flex items-center justify-center p-6 group-hover:shadow-md transition">
+                        <img src="images/ata.avif" alt="Atta" class="w-full h-full object-contain">
+                    </div>
+                    <p class="mt-3 text-xs font-bold text-gray-700 text-center px-2 leading-tight">Atta, Rice and Dal</p>
+                </div>
+
+                <div class="flex flex-col items-center cursor-pointer group">
+                    <div class="w-full aspect-square bg-[#fff8e7] rounded-[40px] flex items-center justify-center p-6 group-hover:shadow-md transition">
+                        <img src="images/masala.avif" alt="Masalas" class="w-full h-full object-contain">
+                    </div>
+                    <p class="mt-3 text-xs font-bold text-gray-700 text-center px-2 leading-tight">Masalas</p>
+                </div>
+
+                <div class="flex flex-col items-center cursor-pointer group">
+                    <div class="w-full aspect-square bg-[#fff8e7] rounded-[40px] flex items-center justify-center p-6 group-hover:shadow-md transition">
+                        <img src="images/oils.avif" alt="Oils" class="w-full h-full object-contain">
+                    </div>
+                    <p class="mt-3 text-xs font-bold text-gray-700 text-center px-2 leading-tight">Oils and Ghee</p>
+                </div>
+            </div>
+        </div>
+    </main>
+    <div class="max-w-7xl mx-auto px-6 md:px-16 py-8">
+
+        <section class="mb-12">
+            <h3 class="text-lg font-extrabold mb-6">Snacks & drinks</h3>
+            <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-4">
+                
+                <div class="category-card flex flex-col items-center">
+                    <div class="img-container w-full aspect-square bg-[#f1f7ff] rounded-[32px] flex items-center justify-center p-4">
+                        <img src="https://instamart-media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_200/NI_CATALOG/IMAGES/CIW/2025/10/8/5bec1f84-4aa5-49ae-9c3d-9a0dcb9fe2ad_d990b4fc-4629-4cc6-bc7a-ace787fb378a" alt="Cold Drinks" class="w-full h-full object-contain">
+                    </div>
+                    <p class="mt-3 text-[11px] font-bold text-center leading-tight">Cold Drinks and Juices</p>
+                </div>
+
+                <div class="category-card flex flex-col items-center">
+                    <div class="img-container w-full aspect-square bg-[#f1f7ff] rounded-[32px] flex items-center justify-center p-4">
+                        <img src="https://instamart-media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_200/NI_CATALOG/IMAGES/CIW/2025/10/8/5b0984b8-303b-4a80-81b7-9656f1950b67_63aaae7c-1add-4357-8ae1-5a9662d6b240" alt="Ice Cream" class="w-full h-full object-contain">
+                    </div>
+                    <p class="mt-3 text-[11px] font-bold text-center leading-tight">Ice Creams and Frozen Desserts</p>
+                </div>
+
+                <div class="category-card flex flex-col items-center">
+                    <div class="img-container w-full aspect-square bg-[#f1f7ff] rounded-[32px] flex items-center justify-center p-4">
+                        <img src="https://instamart-media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_200/NI_CATALOG/IMAGES/CIW/2025/10/8/b654b666-43b5-4599-9919-98f9c7a924e9_cf31e6c0-a70b-4415-b702-3a622d866898" alt="Chips" class="w-full h-full object-contain">
+                    </div>
+                    <p class="mt-3 text-[11px] font-bold text-center leading-tight">Chips and Namkeens</p>
+                </div>
+
+                <div class="category-card flex flex-col items-center">
+                    <div class="img-container w-full aspect-square bg-[#f1f7ff] rounded-[32px] flex items-center justify-center p-4">
+                        <img src="https://instamart-media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_200/NI_CATALOG/IMAGES/CIW/2025/10/8/405730cd-115c-4530-8f32-74e50c09f378_1dab5493-a168-4485-a66f-da4bc7510de3" alt="Chocolates" class="w-full h-full object-contain">
+                    </div>
+                    <p class="mt-3 text-[11px] font-bold text-center leading-tight">Chocolates</p>
+                </div>
+
+                <div class="category-card flex flex-col items-center">
+                    <div class="img-container w-full aspect-square bg-[#f1f7ff] rounded-[32px] flex items-center justify-center p-4">
+                        <img src="https://instamart-media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_200/NI_CATALOG/IMAGES/CIW/2025/10/8/6a51d704-b2cc-4787-aced-162fae80a0ce_042fb322-f6db-412d-ba43-f83d090aa463" alt="Noodles" class="w-full h-full object-contain">
+                    </div>
+                    <p class="mt-3 text-[11px] font-bold text-center leading-tight">Noodles, Pasta, Vermicelli</p>
+                </div>
+
+                <div class="category-card flex flex-col items-center">
+                    <div class="img-container w-full aspect-square bg-[#f1f7ff] rounded-[32px] flex items-center justify-center p-4">
+                        <img src="https://instamart-media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_200/NI_CATALOG/IMAGES/CIW/2025/10/8/bf978cbc-ab49-4a43-b23e-41352f4fe33d_dd569df9-8e7b-4e55-bc88-ef692b4d471f" alt="Noodles" class="w-full h-full object-contain">
+                    </div>
+                    <p class="mt-3 text-[11px] font-bold text-center leading-tight">Frozen Food</p>
+                </div>
+
+                <div class="category-card flex flex-col items-center">
+                    <div class="img-container w-full aspect-square bg-[#f1f7ff] rounded-[32px] flex items-center justify-center p-4">
+                        <img src="https://instamart-media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_200/NI_CATALOG/IMAGES/CIW/2025/10/8/baa03922-9920-4588-b397-a5faad7f4ff5_b2be157f-a054-402a-b5e6-dbb8eff8ae4a" alt="Sweets" class="w-full h-full object-contain">
+                    </div>
+                    <p class="mt-3 text-[11px] font-bold text-center leading-tight">Sweet Corner</p>
+                </div>
+
+                <div class="category-card flex flex-col items-center">
+                    <div class="img-container w-full aspect-square bg-[#f1f7ff] rounded-[32px] flex items-center justify-center p-4">
+                        <img src="https://instamart-media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_200/NI_CATALOG/IMAGES/CIW/2025/10/8/822a816f-42b1-44ea-a605-98936352f195_2cf4e5c9-61eb-4c20-91d3-5a3b04af44e8" alt="Paan" class="w-full h-full object-contain">
+                    </div>
+                    <p class="mt-3 text-[11px] font-bold text-center leading-tight">Paan Corner</p>
+                </div>
+            </div>
+        </section>
+
+
+        <section class="mb-14">
+            <h3 class="text-lg font-extrabold mb-6">Beauty & Wellness</h3>
+            <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-6">
+        
+                <div class="category-card flex flex-col items-center">
+                <div class="img-container w-full aspect-square bg-[#f1f7ff] rounded-[32px] flex items-center justify-center p-4">
+                <img src="https://instamart-media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_200/NI_CATALOG/IMAGES/CIW/2025/10/8/46b1b550-1e5f-423e-967b-e1cf3a608bb8_13bc4f93-eab7-4263-a592-54f144d0eec6" alt="Bath and Body" class="w-full h-full object-contain">
+            </div>
+            <p class="mt-3 text-[11px] font-bold text-center leading-tight">Bath and Body</p>
+        </div>
+
+        <div class="category-card flex flex-col items-center">
+            <div class="img-container w-full aspect-square bg-[#f1f7ff] rounded-[32px] flex items-center justify-center p-4">
+                <img src="https://instamart-media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_200/NI_CATALOG/IMAGES/CIW/2025/10/8/73dd2be1-fd81-4540-8286-02db395de0e5_5da6d646-978e-4b00-bfd4-63cbe897c0b2" alt="Hair Care" class="w-full h-full object-contain">
+            </div>
+            <p class="mt-3 text-[11px] font-bold text-center leading-tight">Hair Care</p>
+        </div>
+
+        <div class="category-card flex flex-col items-center">
+            <div class="img-container w-full aspect-square bg-[#f1f7ff] rounded-[32px] flex items-center justify-center p-4">
+                <img src="https://instamart-media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_200/NI_CATALOG/IMAGES/CIW/2025/10/8/d6930a4e-6a3c-44c9-8b6b-86f63e20434a_0c08d4e2-6423-4a9e-ad4b-35b339a149b0" alt="Skincare" class="w-full h-full object-contain">
+            </div>
+            <p class="mt-3 text-[11px] font-bold text-center leading-tight">Skincare</p>
+        </div>
+
+        <div class="category-card flex flex-col items-center">
+            <div class="img-container w-full aspect-square bg-[#f1f7ff] rounded-[32px] flex items-center justify-center p-4">
+                <img src="https://instamart-media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_200/NI_CATALOG/IMAGES/CIW/2025/10/8/7c05fd2b-1ea8-4ce4-9b9e-0ba402d3f698_b802ea7a-3d08-44f0-ac8e-4793e4806f67" alt="Makeup" class="w-full h-full object-contain">
+            </div>
+            <p class="mt-3 text-[11px] font-bold text-center leading-tight">Makeup</p>
+        </div>
+
+        <div class="category-card flex flex-col items-center">
+            <div class="img-container w-full aspect-square bg-[#f1f7ff] rounded-[32px] flex items-center justify-center p-4">
+                <img src="https://instamart-media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_200/NI_CATALOG/IMAGES/CIW/2025/12/5/d753ff8d-4cdb-4548-bba2-b10e480cc6b2_28cfcd55-1e7f-4333-a5d5-15c023b8b58d" alt="Oral Care" class="w-full h-full object-contain">
+            </div>
+            <p class="mt-3 text-[11px] font-bold text-center leading-tight">Oral Care</p>
+        </div>
+
+        <div class="category-card flex flex-col items-center">
+            <div class="img-container w-full aspect-square bg-[#f1f7ff] rounded-[32px] flex items-center justify-center p-4">
+                <img src="https://instamart-media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_200/NI_CATALOG/IMAGES/CIW/2025/10/8/6fd76e5f-016b-4810-94fd-252eab4245a6_2edc9535-9e14-49cf-a05e-25fa4ca45cb8" alt="Grooming" class="w-full h-full object-contain">
+            </div>
+            <p class="mt-3 text-[11px] font-bold text-center leading-tight">Grooming</p>
+        </div>
+
+        <div class="category-card flex flex-col items-center">
+            <div class="img-container w-full aspect-square bg-[#f1f7ff] rounded-[32px] flex items-center justify-center p-4">
+                <img src="https://instamart-media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_200/NI_CATALOG/IMAGES/CIW/2025/10/8/838ef0d0-8687-447a-8520-95b6700b70f6_a08f1496-3e1f-425f-bdd5-90d1e2bfce5d" alt="Baby Care" class="w-full h-full object-contain">
+            </div>
+            <p class="mt-3 text-[11px] font-bold text-center leading-tight">Baby Care</p>
+        </div>
+
+        <div class="category-card flex flex-col items-center">
+            <div class="img-container w-full aspect-square bg-[#f1f7ff] rounded-[32px] flex items-center justify-center p-4">
+                <img src="https://instamart-media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_200/NI_CATALOG/IMAGES/CIW/2025/10/8/d0f1c0f3-5dc4-422e-9120-222c0afc4043_2588dd56-663e-43f0-a14b-1a537b8301a9" alt="Fragrances" class="w-full h-full object-contain">
+            </div>
+            <p class="mt-3 text-[11px] font-bold text-center leading-tight">Fragrances</p>
+        </div>
+
+    </div>
+</section>
+
+
+        <section class="mb-14">
+            <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-6">
+                
+                <div class="category-card flex flex-col items-center">
+                    <div class="img-container w-full aspect-square p-5">
+                        <img src="https://instamart-media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_200/NI_CATALOG/IMAGES/CIW/2025/10/8/15c3c8f7-74df-4077-b436-bf499ddc1987_1472c5c1-badd-4a53-adef-74be13e84abc" alt="Protein" class="w-full h-full object-contain">
+                    </div>
+                    <p class="mt-3 text-[11px] font-bold text-center leading-tight">Protein and Supplements</p>
+                </div>
+
+                <div class="category-card flex flex-col items-center">
+                    <div class="img-container w-full aspect-square p-5">
+                        <img src="https://instamart-media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_200/NI_CATALOG/IMAGES/CIW/2025/10/8/f9937881-a78c-4f8e-a381-e10a4fa26fde_b49bb726-58bd-4d38-b4d4-252d152c0b3e" alt="Hygiene" class="w-full h-full object-contain">
+                    </div>
+                    <p class="mt-3 text-[11px] font-bold text-center leading-tight">Feminine Hygiene</p>
+                </div>
+
+                <div class="category-card flex flex-col items-center">
+                    <div class="img-container w-full aspect-square p-5">
+                        <img src="https://instamart-media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_200/NI_CATALOG/IMAGES/CIW/2025/10/8/9961e13f-8231-419b-b36f-5a07bd1ddaed_4b1fd87f-e585-494a-88d0-fc87bdc10a6e">
+                    </div>
+                    <p class="mt-3 text-[11px] font-bold text-center leading-tight">Sexual Wellness</p>
+                </div>
+
+                <div class="category-card flex flex-col items-center">
+                    <div class="img-container w-full aspect-square p-5">
+                        <img src="https://instamart-media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_200/NI_CATALOG/IMAGES/CIW/2025/10/8/e0c08b1d-acf8-4f07-b8b6-5195392cda43_2f75a368-330a-4237-afb8-30571efe666a" alt="Health" class="w-full h-full object-contain">
+                    </div>
+                    <p class="mt-3 text-[11px] font-bold text-center leading-tight">Health and Pharma</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-14">
+            <h3 class="text-lg font-extrabold mb-6">Household & Lifestyle</h3>
+            <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-6">
+                
+                <div class="category-card flex flex-col items-center">
+                    <div class="img-container w-full aspect-square p-5">
+                        <img src="https://instamart-media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_200/NI_CATALOG/IMAGES/CIW/2025/10/8/28f9da5d-40d0-4791-9ad7-824e041320ff_dbef4796-189f-4a9f-86f7-f896aa5fddb2" alt="Home" class="w-full h-full object-contain">
+                    </div>
+                    <p class="mt-3 text-[11px] font-bold text-center leading-tight">Home and Furnishing</p>
+                </div>
+
+                <div class="category-card flex flex-col items-center">
+                    <div class="img-container w-full aspect-square p-5">
+                        <img src="https://instamart-media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_200/NI_CATALOG/IMAGES/CIW/2025/10/8/66ea9503-f944-4f5f-bb44-8608a0355e3a_ee7d3d13-c857-4e5a-96b1-3c79da306b9e" alt="Kitchen" class="w-full h-full object-contain">
+                    </div>
+                    <p class="mt-3 text-[11px] font-bold text-center leading-tight">Kitchen and Dining</p>
+                </div>
+
+                <div class="category-card flex flex-col items-center">
+                    <div class="img-container w-full aspect-square p-5">
+                        <img src="https://instamart-media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_200/NI_CATALOG/IMAGES/CIW/2025/10/8/b332fa4a-4a15-4c32-8bb8-f46b34ef13d5_ff40260d-3a00-40e7-b019-69ecebed8a91" alt="Cleaning" class="w-full h-full object-contain">
+                    </div>
+                    <p class="mt-3 text-[11px] font-bold text-center leading-tight">Cleaning Essentials</p>
+                </div>
+
+                <div class="category-card flex flex-col items-center">
+                    <div class="img-container w-full aspect-square p-5">
+                        <img src="https://instamart-media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_200/NI_CATALOG/IMAGES/CIW/2025/10/8/93cce7bf-96cc-4ff6-adfc-a248c2a8cb94_783cd072-3e52-4daf-996a-4652d000d943" alt="Clothing" class="w-full h-full object-contain">
+                    </div>
+                    <p class="mt-3 text-[11px] font-bold text-center leading-tight">Clothing</p>
+                </div>
+
+                <div class="category-card flex flex-col items-center">
+                    <div class="img-container w-full aspect-square p-5">
+                        <img src="https://instamart-media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_200/NI_CATALOG/IMAGES/CIW/2025/11/6/7b165e34-9f50-4dc8-ae7d-85f85aadad7a_e6d790c1-88b0-4922-901c-1584d65cf264" alt="Electronics" class="w-full h-full object-contain">
+                    </div>
+                    <p class="mt-3 text-[11px] font-bold text-center leading-tight">Mobiles and Electronics</p>
+                </div>
+
+                <div class="category-card flex flex-col items-center">
+                    <div class="img-container w-full aspect-square p-5">
+                        <img src="https://instamart-media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_200/NI_CATALOG/IMAGES/CIW/2025/11/6/78c66d7c-517c-4b60-b879-bca877df5850_68de0373-8d3b-4945-8e81-60b93b732cc8" alt="Appliances" class="w-full h-full object-contain">
+                    </div>
+                    <p class="mt-3 text-[11px] font-bold text-center leading-tight">Appliances</p>
+                </div>
+
+                <div class="category-card flex flex-col items-center">
+                    <div class="img-container w-full aspect-square p-5">
+                        <img src="https://instamart-media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_200/NI_CATALOG/IMAGES/CIW/2025/10/8/e1e37212-1b34-4711-927e-bce563247de7_60934c30-e762-4a81-ba56-8bf6f30b6766" alt="Stationery" class="w-full h-full object-contain">
+                    </div>
+                    <p class="mt-3 text-[11px] font-bold text-center leading-tight">Books and Stationery</p>
+                </div>
+
+                <div class="category-card flex flex-col items-center">
+                    <div class="img-container w-full aspect-square p-5">
+                        <img src="https://instamart-media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_200/NI_CATALOG/IMAGES/CIW/2025/10/8/8e5a7ca9-0291-4e6a-8691-1c1bddb4e642_da8cf6a8-0e6d-4fb4-8e7d-9e1688b9cd07" alt="Jewellery" class="w-full h-full object-contain">
+                    </div>
+                    <p class="mt-3 text-[11px] font-bold text-center leading-tight">Jewellery and Accessories</p>
+                </div>
+
+            </div>
+        </section>
+        <section class="mb-14">
+            <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-6">
+                
+                <div class="category-card flex flex-col items-center">
+                    <div class="img-container w-full aspect-square bg-[#f1f7ff] rounded-[32px] flex items-center justify-center p-4">
+                        <img src="https://instamart-media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_200/NI_CATALOG/IMAGES/CIW/2025/10/8/965c898a-bc67-4fe8-8fd4-d13e1eb79772_c38285f9-727d-422b-ad77-e1e22d4d251d" alt="Puja" class="w-full h-full object-contain">
+                    </div>
+                    <p class="mt-3 text-[11px] font-bold text-center leading-tight">Puja</p>
+                </div>
+
+                <div class="category-card flex flex-col items-center">
+                    <div class="img-container w-full aspect-square bg-[#f1f7ff] rounded-[32px] flex items-center justify-center p-4">
+                        <img src="https://instamart-media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_200/NI_CATALOG/IMAGES/CIW/2025/10/8/79f943d8-2977-4753-bab0-1a74f582d6b8_7a341dcf-099f-4617-a44f-d28c55de560a" alt="Toys and Games" class="w-full h-full object-contain">
+                    </div>
+                    <p class="mt-3 text-[11px] font-bold text-center leading-tight">Toys and Games</p>
+                </div>
+
+                <div class="category-card flex flex-col items-center">
+                    <div class="img-container w-full aspect-square bg-[#f1f7ff] rounded-[32px] flex items-center justify-center p-4">
+                        <img src="https://instamart-media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_200/NI_CATALOG/IMAGES/CIW/2025/10/8/06414bae-6149-4a26-8ca5-a5afffb3f753_171a212b-1edd-4a68-a424-46e240270a3b" alt="Sports and Fitness" class="w-full h-full object-contain">
+                    </div>
+                    <p class="mt-3 text-[11px] font-bold text-center leading-tight">Sports and Fitness</p>
+                </div>
+
+                <div class="category-card flex flex-col items-center">
+                    <div class="img-container w-full aspect-square bg-[#f1f7ff] rounded-[32px] flex items-center justify-center p-4">
+                        <img src="https://instamart-media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_200/NI_CATALOG/IMAGES/CIW/2025/10/8/b936925b-340a-4d1a-a423-0ecbc989d8ee_f70daa6c-8b2f-45d5-86e5-ced16b437ce4" alt="Pet Supplies" class="w-full h-full object-contain">
+                    </div>
+                    <p class="mt-3 text-[11px] font-bold text-center leading-tight">Pet Supplies</p>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="mb-14">
+            <h3 class="text-lg font-extrabold mb-6 text-gray-800">Shop by Store</h3>
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-6">
+                
+                <div class="cursor-pointer group flex flex-col items-center">
+                    <div class="w-full aspect-[4/4.5] bg-[#f7e8f5] rounded-t-full rounded-b-[20px] flex items-end justify-center p-4 transition-transform duration-300 group-hover:-translate-y-1 group-hover:shadow-md">
+                        <img src="https://instamart-media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_204/MERCHANDISING_BANNERS/IMAGES/MERCH/2026/3/13/89df88c6-ee87-4b3c-858c-81cc766ef81a_Giftables107x137.png" alt="Giftables Store" class="w-3/4 h-3/4 object-contain mb-2">
+                    </div>
+                    <p class="mt-3 text-[12px] font-bold text-gray-800 text-center leading-tight">Giftables<br>Store</p>
+                </div>
+
+                <div class="cursor-pointer group flex flex-col items-center">
+                    <div class="w-full aspect-[4/4.5] bg-[#fee8e6] rounded-t-full rounded-b-[20px] flex items-end justify-center p-4 transition-transform duration-300 group-hover:-translate-y-1 group-hover:shadow-md">
+                        <img src="https://instamart-media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_204/MERCHANDISING_BANNERS/IMAGES/MERCH/2026/3/13/763bbf09-83f5-4601-a49e-0966af2ffcc2_Summerstore107x137.png" alt="Summer Store" class="w-3/4 h-3/4 object-contain mb-2">
+                    </div>
+                    <p class="mt-3 text-[12px] font-bold text-gray-800 text-center leading-tight">Summer<br>Store</p>
+                </div>
+
+                <div class="cursor-pointer group flex flex-col items-center">
+                    <div class="w-full aspect-[4/4.5] bg-[#fef0cd] rounded-t-full rounded-b-[20px] flex items-end justify-center p-4 transition-transform duration-300 group-hover:-translate-y-1 group-hover:shadow-md">
+                        <img src="https://instamart-media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_204/MERCHANDISING_BANNERS/IMAGES/MERCH/2026/3/13/78b18fba-289d-43ef-8ff9-1c1c66b363b0_GourmetStore107x137.png" alt="Gourmet Store" class="w-3/4 h-3/4 object-contain mb-2">
+                    </div>
+                    <p class="mt-3 text-[12px] font-bold text-gray-800 text-center leading-tight">Gourmet<br>Store</p>
+                </div>
+
+                <div class="cursor-pointer group flex flex-col items-center">
+                    <div class="w-full aspect-[4/4.5] bg-[#4a80f6] rounded-t-full rounded-b-[20px] flex items-end justify-center p-4 transition-transform duration-300 group-hover:-translate-y-1 group-hover:shadow-md">
+                        <img src="https://instamart-media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_204/MERCHANDISING_BANNERS/IMAGES/MERCH/2026/3/13/437bc09c-3277-438a-afbd-93639c3c7a9e_TravelStore107x137.png" alt="Travel Store" class="w-3/4 h-3/4 object-contain mb-2">
+                    </div>
+                    <p class="mt-3 text-[12px] font-bold text-gray-800 text-center leading-tight">Travel<br>Store</p>
+                </div>
+
+                <div class="cursor-pointer group flex flex-col items-center">
+                    <div class="w-full aspect-[4/4.5] bg-[#fae8f0] rounded-t-full rounded-b-[20px] flex items-end justify-center p-4 transition-transform duration-300 group-hover:-translate-y-1 group-hover:shadow-md">
+                        <img src="https://instamart-media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_204/MERCHANDISING_BANNERS/IMAGES/MERCH/2026/3/13/3ebdf995-ff9f-409e-9e7d-cbe29332b380_PujaStore107x137.png" alt="Puja Store" class="w-3/4 h-3/4 object-contain mb-2">
+                    </div>
+                    <p class="mt-3 text-[12px] font-bold text-gray-800 text-center leading-tight">Puja<br>Store</p>
+                </div>
+
+                <div class="cursor-pointer group flex flex-col items-center">
+                    <div class="w-full aspect-[4/4.5] bg-[#fdf2b3] rounded-t-full rounded-b-[20px] flex items-end justify-center p-4 transition-transform duration-300 group-hover:-translate-y-1 group-hover:shadow-md">
+                        <img src="https://instamart-media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_204/MERCHANDISING_BANNERS/IMAGES/MERCH/2026/3/13/88812e89-4348-426c-b3f3-afeb6a5be264_PetStore107x137.png" alt="Pet Store" class="w-3/4 h-3/4 object-contain mb-2">
+                    </div>
+                    <p class="mt-3 text-[12px] font-bold text-gray-800 text-center leading-tight">Pet<br>Store</p>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="mb-14">
+    <div class="flex items-center justify-between mb-4">
+        <div class="flex items-center gap-3">
+            <h3 class="text-lg font-extrabold text-gray-800">Trending near you</h3>
+            <span class="bg-gray-100 text-[10px] font-bold px-2 py-1 rounded text-gray-600 border border-gray-200 uppercase">Upto 50% OFF</span>
+        </div>
+        <a href="#" class="text-blue-600 font-bold text-sm flex items-center gap-1">See All <i class="fas fa-chevron-right text-[10px]"></i></a>
+    </div>
+
+    <div class="flex gap-4 overflow-x-auto hide-scrollbar pb-4">
+        
+        <div class="min-w-[160px] max-w-[160px] flex flex-col">
+            <div class="relative w-full aspect-square rounded-2xl overflow-hidden border border-gray-100 shadow-sm">
+                <img src="https://instamart-media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_200/NI_CATALOG/IMAGES/CIW/2026/3/11/d0019b4d-3742-4867-8dbd-61042d26f757_1296_1.png" alt="Tender Coconut" class="w-full h-full object-cover">
+                <button class="absolute top-2 right-2 bg-white text-blue-600 w-8 h-8 rounded-lg shadow-md flex items-center justify-center border border-blue-100 hover:bg-blue-50 transition">
+                    <i class="fas fa-plus text-sm"></i>
+                </button>
+            </div>
+            <div class="mt-2">
+                <p class="text-[10px] font-bold text-gray-400 uppercase">24 MINS</p>
+                <h4 class="text-[13px] font-bold text-gray-800 leading-tight mt-1 line-clamp-2 h-8">Tender Coconut (Elaneer)</h4>
+                <div class="flex items-center gap-1 text-[11px] text-gray-500 mt-2 border border-gray-200 w-fit px-1.5 py-0.5 rounded">
+                    1 Piece <i class="fas fa-chevron-down text-[8px]"></i>
+                </div>
+                <div class="mt-3 flex items-center gap-2">
+                    <div class="flex flex-col">
+                        <span class="text-xs font-bold text-green-600">19% OFF</span>
+                        <div class="flex items-center gap-1">
+                            <span class="text-sm font-extrabold text-gray-800">₹65</span>
+                            <span class="text-[11px] text-gray-400 line-through">₹81</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="min-w-[160px] max-w-[160px] flex flex-col">
+            <div class="relative w-full aspect-square rounded-2xl overflow-hidden border border-gray-100 shadow-sm">
+                <img src="https://instamart-media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_200/NI_CATALOG/IMAGES/CIW/2026/3/23/3dd0e2f2-91b1-4c36-928d-a890ebf9a570_15755_1.png" alt="Sugar" class="w-full h-full object-cover">
+                <button class="absolute top-2 right-2 bg-white text-blue-600 w-8 h-8 rounded-lg shadow-md flex items-center justify-center border border-blue-100">
+                    <i class="fas fa-plus text-sm"></i>
+                </button>
+            </div>
+            <div class="mt-2">
+                <p class="text-[10px] font-bold text-gray-400 uppercase">24 MINS</p>
+                <h4 class="text-[13px] font-bold text-gray-800 leading-tight mt-1 line-clamp-2 h-8">Supreme Harvest Crystal Sugar</h4>
+                <div class="text-[11px] text-gray-500 mt-2">1 kg</div>
+                <div class="mt-3">
+                    <span class="text-xs font-bold text-green-600">32% OFF</span>
+                    <div class="flex items-center gap-1">
+                        <span class="text-sm font-extrabold text-gray-800">₹54</span>
+                        <span class="text-[11px] text-gray-400 line-through">₹80</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="min-w-[160px] max-w-[160px] flex flex-col">
+            <div class="relative w-full aspect-square rounded-2xl overflow-hidden border border-gray-100 shadow-sm">
+                <img src="https://instamart-media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_200/NI_CATALOG/IMAGES/CIW/2024/9/6/cd81bcb8-cc78-4372-9a1e-eefb25be9d87_262849_1.jpeg" alt="Onion" class="w-full h-full object-cover">
+                <button class="absolute top-2 right-2 bg-white text-blue-600 w-8 h-8 rounded-lg shadow-md flex items-center justify-center border border-blue-100">
+                    <i class="fas fa-plus text-sm"></i>
+                </button>
+            </div>
+            <div class="mt-2">
+                <p class="text-[10px] font-bold text-gray-400 uppercase">25 MINS</p>
+                <h4 class="text-[13px] font-bold text-gray-800 leading-tight mt-1 line-clamp-2 h-8">Onion (Eerulli)</h4>
+                <div class="text-[11px] text-gray-500 mt-2">1 kg</div>
+                <div class="mt-3">
+                    <span class="text-xs font-bold text-green-600">21% OFF</span>
+                    <div class="flex items-center gap-1">
+                        <span class="text-sm font-extrabold text-gray-800">₹30</span>
+                        <span class="text-[11px] text-gray-400 line-through">₹38</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="min-w-[160px] max-w-[160px] flex flex-col">
+            <div class="relative w-full aspect-square rounded-2xl overflow-hidden border border-gray-100 shadow-sm">
+                <img src="https://instamart-media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_200/ztaay9xtnmh3mvetjild" alt="Sunflower Oil" class="w-full h-full object-cover">
+                <button class="absolute top-2 right-2 bg-white text-blue-600 w-8 h-8 rounded-lg shadow-md flex items-center justify-center border border-blue-100">
+                    <i class="fas fa-plus text-sm"></i>
+                </button>
+            </div>
+            <div class="mt-2">
+                <p class="text-[10px] font-bold text-gray-400 uppercase">24 MINS</p>
+                <h4 class="text-[13px] font-bold text-gray-800 leading-tight mt-1 line-clamp-2 h-8">Gold Winner Refined Sunflower Oil</h4>
+                <div class="flex items-center gap-1 text-[11px] text-gray-500 mt-2 border border-gray-200 w-fit px-1.5 py-0.5 rounded">
+                    1 ltr x 2 <i class="fas fa-chevron-down text-[8px]"></i>
+                </div>
+                <div class="mt-3">
+                    <span class="text-xs font-bold text-green-600">12% OFF</span>
+                    <div class="flex items-center gap-1">
+                        <span class="text-sm font-extrabold text-gray-800">₹344</span>
+                        <span class="text-[11px] text-gray-400 line-through">₹394</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="min-w-[160px] max-w-[160px] flex flex-col">
+            <div class="relative w-full aspect-square rounded-2xl overflow-hidden border border-gray-100 shadow-sm">
+                <img src="https://instamart-media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_200/NI_CATALOG/IMAGES/ciw/2025/12/17/ebf34706-2d66-49b2-a149-39b920f17c21_YRFFPQOT2G_MN_17122025.png" alt="Nandini Curd" class="w-full h-full object-cover">
+                <button class="absolute top-2 right-2 bg-white text-blue-600 w-8 h-8 rounded-lg shadow-md flex items-center justify-center border border-blue-100">
+                    <i class="fas fa-plus text-sm"></i>
+                </button>
+            </div>
+            <div class="mt-2">
+                <p class="text-[10px] font-bold text-gray-400 uppercase">24 MINS</p>
+                <h4 class="text-[13px] font-bold text-gray-800 leading-tight mt-1 line-clamp-2 h-8">Nandini Curd </h4>
+                <div class="flex items-center gap-1 text-[11px] text-gray-500 mt-2 border border-gray-200 w-fit px-1.5 py-0.5 rounded">
+                    500 g <i class="fas fa-chevron-down text-[8px]"></i>
+                </div>
+                <div class="mt-3">
+                    <span class="text-xs font-bold text-green-600">10% OFF</span>
+                    <div class="flex items-center gap-1">
+                        <span class="text-sm font-extrabold text-gray-800">₹28</span>
+                        <span class="text-[11px] text-gray-400 line-through">₹394</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="min-w-[160px] max-w-[160px] flex flex-col">
+                <div class="relative w-full aspect-square rounded-2xl overflow-hidden border border-gray-100 shadow-sm">
+                <img src="https://instamart-media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_200/NI_CATALOG/IMAGES/CIW/2025/7/17/34d605e2-d400-4eca-8654-1bc400e8958e_79288_1.png" alt="Hocco Hazelnut" class="w-full h-full object-cover">
+                <button class="absolute top-2 right-2 bg-white text-blue-600 w-8 h-8 rounded-lg shadow-md flex items-center justify-center border border-blue-100">
+                    <i class="fas fa-plus text-sm"></i>
+                </button>
+            </div>
+            <div class="mt-2">
+                <p class="text-[10px] font-bold text-gray-400 uppercase">24 MINS</p>
+                <h4 class="text-[13px] font-bold text-gray-800 leading-tight mt-1 line-clamp-2 h-8">Hocco Hazelnut<br>Mudslide clone Ice...</h4>
+                <div class="flex items-center gap-1 text-[11px] text-gray-500 mt-2 border border-gray-200 w-fit px-1.5 py-0.5 rounded">
+                    135 ml<i class="fas fa-chevron-down text-[8px]"></i>
+                </div>
+                <div class="mt-3">
+                    <span class="text-xs font-bold text-green-600">10% OFF</span>
+                    <div class="flex items-center gap-1">
+                        <span class="text-sm font-extrabold text-gray-800">₹90</span>
+                        <span class="text-[11px] text-gray-400 line-through">₹100</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="min-w-[160px] max-w-[160px] flex flex-col">
+            <div class="relative w-full aspect-square rounded-2xl overflow-hidden border border-gray-100 shadow-sm">
+                <img src="https://instamart-media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_200/NI_CATALOG/IMAGES/ciw/2025/12/17/f3af7ff9-7a6b-4019-86d1-0f10b75a86cb_VQ68OBONTM_MN_17122025.png" alt="Modern 100% Whole" class="w-full h-full object-cover">
+                <button class="absolute top-2 right-2 bg-white text-blue-600 w-8 h-8 rounded-lg shadow-md flex items-center justify-center border border-blue-100">
+                    <i class="fas fa-plus text-sm"></i>
+                </button>
+            </div>
+            <div class="mt-2">
+                <p class="text-[10px] font-bold text-gray-400 uppercase">24 MINS</p>
+                <h4 class="text-[13px] font-bold text-gray-800 leading-tight mt-1 line-clamp-2 h-8">Modern 100% Whole <br> Wheat Bread(zero...) </h4>
+                <div class="flex items-center gap-1 text-[11px] text-gray-500 mt-2 border border-gray-200 w-fit px-1.5 py-0.5 rounded">
+                    400g<i class="fas fa-chevron-down text-[8px]"></i>
+                </div>
+                <div class="mt-3">
+                    <div class="flex items-center gap-1">
+                        <span class="text-sm font-extrabold text-gray-800">₹60</span>
+                        <span class="text-[11px] text-gray-400 line-through"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="min-w-[160px] max-w-[160px] flex flex-col">
+            <div class="relative w-full aspect-square rounded-2xl overflow-hidden border border-gray-100 shadow-sm">
+                <img src="https://instamart-media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_200/NI_CATALOG/IMAGES/ciw/2025/12/19/892f62a9-a9fa-4fde-9f58-992db9e33834_A3W98GOS1G_MN_18122025.png" alt="Leman" class="w-full h-full object-cover">
+                <button class="absolute top-2 right-2 bg-white text-blue-600 w-8 h-8 rounded-lg shadow-md flex items-center justify-center border border-blue-100">
+                    <i class="fas fa-plus text-sm"></i>
+                </button>
+            </div>
+            <div class="mt-2">
+                <p class="text-[10px] font-bold text-gray-400 uppercase">24 MINS</p>
+                <h4 class="text-[13px] font-bold text-gray-800 leading-tight mt-1 line-clamp-2 h-8">Lemon (Nimbe<br> Hannu)</h4>
+                <div class="flex items-center gap-1 text-[11px] text-gray-500 mt-2 border border-gray-200 w-fit px-1.5 py-0.5 rounded">
+                    200g<i class="fas fa-chevron-down text-[8px]"></i>
+                </div>
+                <div class="mt-3">
+                    <span class="text-xs font-bold text-green-600">20% OFF</span>
+                    <div class="flex items-center gap-1">
+                        <span class="text-sm font-extrabold text-gray-800">₹39</span>
+                        <span class="text-[11px] text-gray-400 line-through">₹49</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section class="mb-14">
+    <h3 class="text-lg font-extrabold text-gray-800 mb-6">Worth Your Attention</h3>
+    
+    <div class="w-full max-w-4xl mx-auto aspect-[16/9] bg-black rounded-[32px] overflow-hidden shadow-xl relative group">
+        
+        <video 
+            class="w-full h-full object-contain" 
+            autoplay 
+            muted 
+            loop 
+            playsinline
+        >
+            <source src="https://instamart-media-assets.swiggy.com/swiggy/video/upload/f_auto,q_auto,c_fill,w_968/MERCHANDISING_BANNERS/VIDEOS/MERCH/2026/3/23/3c257899-11e7-4eda-9a79-e1bb39e108ff_Almondsvideo.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+
+        <div class="absolute bottom-6 right-6 opacity-0 group-hover:opacity-100 transition-opacity">
+            <button class="bg-black/60 text-white w-10 h-10 rounded-full flex items-center justify-center backdrop-blur-sm">
+                <i class="fas fa-volume-mute text-xs"></i>
+            </button>
+        </div>
+    </div>
+</section>
+
+<section class="mb-14">
+    <div class="flex items-center justify-between mb-2">
+        <h3 class="text-lg font-extrabold text-gray-800">The Ice-Cream Shop</h3>
+        <a href="#" class="text-blue-600 font-bold text-sm flex items-center gap-1">See All <i class="fas fa-chevron-right text-[10px]"></i></a>
+    </div>
+    <div class="mb-6">
+        <span class="bg-gray-100 text-[11px] text-gray-500 font-semibold px-3 py-1 rounded-md">Satisfaction in every scoop.</span>
+    </div>
+
+    <div class="flex gap-4 overflow-x-auto hide-scrollbar pb-4">
+        <div class="min-w-[155px] max-w-[155px]">
+            <div class="relative w-full aspect-square rounded-2xl overflow-hidden border border-gray-100 shadow-sm">
+                <img src="https://instamart-media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_200/NI_CATALOG/IMAGES/CIW/2025/7/12/173bb4ac-54e4-4fdd-8bd3-3d4219d148f3_2108_1.png">
+                <button class="absolute top-2 right-2 bg-white text-blue-600 w-7 h-7 rounded-lg shadow-md flex items-center justify-center border border-blue-50 hover:bg-blue-50"><i class="fas fa-plus text-xs"></i></button>
+            </div>
+            <div class="mt-2">
+                <p class="text-[9px] font-bold text-gray-400">29 MINS</p>
+                <h4 class="text-[12px] font-bold text-gray-800 leading-tight mt-1 line-clamp-2 h-8">Amul Chocolate Magic Ice Cream...</h4>
+                <p class="text-[11px] text-gray-500 mt-1">1 ltr</p>
+                <p class="text-sm font-extrabold text-gray-800 mt-2">₹195</p>
+            </div>
+        </div>
+
+        <div class="min-w-[155px] max-w-[155px]">
+            <div class="relative w-full aspect-square rounded-2xl overflow-hidden border border-gray-100 shadow-sm">
+                <img src="https://instamart-media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_200/NI_CATALOG/IMAGES/ciw/2026/2/11/becdbc5e-87a9-45bc-8d72-2c7973f7bf90_VA3A2P18X2_MN_11022026.png" class="w-full h-full object-cover">
+                <button class="absolute top-2 right-2 bg-white text-blue-600 w-7 h-7 rounded-lg shadow-md flex items-center justify-center border border-blue-100"><i class="fas fa-plus text-xs"></i></button>
+            </div>
+            <div class="mt-2">
+                <p class="text-[9px] font-bold text-gray-400">29 MINS</p>
+                <h4 class="text-[12px] font-bold text-gray-800 leading-tight mt-1 line-clamp-2 h-8">Kwality Wall's Oreo & Cream</h4>
+                <p class="text-[11px] text-gray-500 mt-1">700 ml</p>
+                <div class="mt-1">
+                    <span class="text-[10px] font-bold text-green-600">50% OFF</span>
+                    <div class="flex items-center gap-1">
+                        <span class="text-sm font-extrabold text-gray-800">₹145</span>
+                        <span class="text-[10px] text-gray-400 line-through">₹290</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="min-w-[155px] max-w-[155px]">
+            <div class="relative w-full aspect-square rounded-2xl overflow-hidden border border-gray-100 shadow-sm">
+                <img src="https://instamart-media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_200/NI_CATALOG/IMAGES/ciw/2026/2/11/d0ea6a79-afa0-4a37-aa31-e5229d4575da_MVP9OZKXV7_MN_11022026.png" class="w-full h-full object-cover">
+                <button class="absolute top-2 right-2 bg-white text-blue-600 w-7 h-7 rounded-lg shadow-md flex items-center justify-center border border-blue-100"><i class="fas fa-plus text-xs"></i></button>
+            </div>
+            <div class="mt-2">
+                <p class="text-[9px] font-bold text-gray-400">29 MINS</p>
+                <h4 class="text-[12px] font-bold text-gray-800 leading-tight mt-1 line-clamp-2 h-8">Amul Rajbhog Ice<br>Cream Tub</h4>
+                <p class="text-[11px] text-gray-500 mt-1">1 lt</p>
+                <div class="mt-1">
+                    <span class="text-[10px] font-bold text-green-600">10% OFF</span>
+                    <div class="flex items-center gap-1">
+                        <span class="text-sm font-extrabold text-gray-800">₹243</span>
+                        <span class="text-[10px] text-gray-400 line-through">₹290</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="min-w-[155px] max-w-[155px]">
+            <div class="relative w-full aspect-square rounded-2xl overflow-hidden border border-gray-100 shadow-sm">
+                <img src="https://instamart-media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_200/NI_CATALOG/IMAGES/ciw/2026/2/11/b12e98a2-4fb6-4902-8f2f-982027d1c1f7_62M0KT4DF7_MN_11022026.png" class="w-full h-full object-cover">
+                <button class="absolute top-2 right-2 bg-white text-blue-600 w-7 h-7 rounded-lg shadow-md flex items-center justify-center border border-blue-100"><i class="fas fa-plus text-xs"></i></button>
+            </div>
+            <div class="mt-2">
+                <p class="text-[9px] font-bold text-gray-400">29 MINS</p>
+                <h4 class="text-[12px] font-bold text-gray-800 leading-tight mt-1 line-clamp-2 h-8">Arun Butterscotch<br> Ice Cream Cone</h4>
+                <p class="text-[11px] text-gray-500 mt-1">100 ml</p>
+                <div class="mt-1">
+                    
+                    <div class="flex items-center gap-1">
+                        <span class="text-sm font-extrabold text-gray-800">₹60</span>
+                        <span class="text-[10px] text-gray-400 line-through"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="min-w-[155px] max-w-[155px]">
+            <div class="relative w-full aspect-square rounded-2xl overflow-hidden border border-gray-100 shadow-sm">
+                <img src="https://instamart-media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_200/NI_CATALOG/IMAGES/CIW/2026/3/11/0054b083-a37f-4832-9600-93d4488bab3f_7628_1.png" class="w-full h-full object-cover">
+                <button class="absolute top-2 right-2 bg-white text-blue-600 w-7 h-7 rounded-lg shadow-md flex items-center justify-center border border-blue-100"><i class="fas fa-plus text-xs"></i></button>
+            </div>
+            <div class="mt-2">
+                <p class="text-[9px] font-bold text-gray-400">29 MINS</p>
+                <h4 class="text-[12px] font-bold text-gray-800 leading-tight mt-1 line-clamp-2 h-8">Kwality Wall's Choco & Cream....</h4>
+                <p class="text-[11px] text-gray-500 mt-1">700 ml</p>
+                <div class="mt-1">
+                    <span class="text-[10px] font-bold text-green-600">29% OFF</span>
+                    <div class="flex items-center gap-1">
+                        <span class="text-sm font-extrabold text-gray-800">₹209</span>
+                        <span class="text-[10px] text-gray-400 line-through">₹290</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="min-w-[155px] max-w-[155px]">
+            <div class="relative w-full aspect-square rounded-2xl overflow-hidden border border-gray-100 shadow-sm">
+                <img src="https://instamart-media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_200/NI_CATALOG/IMAGES/ciw/2026/2/11/f08bb45e-1888-4752-80f1-c177c304202b_XQFW7A53W2_MN_11022026.png" class="w-full h-full object-cover">
+                <button class="absolute top-2 right-2 bg-white text-blue-600 w-7 h-7 rounded-lg shadow-md flex items-center justify-center border border-blue-100"><i class="fas fa-plus text-xs"></i></button>
+            </div>
+            <div class="mt-2">
+                <p class="text-[9px] font-bold text-gray-400">29 MINS</p>
+                <h4 class="text-[12px] font-bold text-gray-800 leading-tight mt-1 line-clamp-2 h-8">Magnum Almonda Ice<br>Brownie Fudge......</h4>
+                <p class="text-[11px] text-gray-500 mt-1">62g</p>
+                <div class="mt-1">
+                   
+                    <div class="flex items-center gap-1">
+                        <span class="text-sm font-extrabold text-gray-800">₹145</span>
+                        <span class="text-[10px] text-gray-400 line-through"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="min-w-[155px] max-w-[155px]">
+            <div class="relative w-full aspect-square rounded-2xl overflow-hidden border border-gray-100 shadow-sm">
+                <img src="https://instamart-media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_200/NI_CATALOG/IMAGES/ciw/2026/2/11/4ac1ddf4-5d49-4ce8-ae7c-0567e9c0a8f0_J8UH79LP4Y_MN_11022026.png" class="w-full h-full object-cover">
+                <button class="absolute top-2 right-2 bg-white text-blue-600 w-7 h-7 rounded-lg shadow-md flex items-center justify-center border border-blue-100"><i class="fas fa-plus text-xs"></i></button>
+            </div>
+            <div class="mt-2">
+                <p class="text-[9px] font-bold text-gray-400">29 MINS</p>
+                <h4 class="text-[12px] font-bold text-gray-800 leading-tight mt-1 line-clamp-2 h-8">Kwality Wall's Oreo & Cream</h4>
+                <p class="text-[11px] text-gray-500 mt-1">700 ml</p>
+                <div class="mt-1">
+                    <span class="text-[10px] font-bold text-green-600">50% OFF</span>
+                    <div class="flex items-center gap-1">
+                        <span class="text-sm font-extrabold text-gray-800">₹145</span>
+                        <span class="text-[10px] text-gray-400 line-through">₹290</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="min-w-[155px] max-w-[155px]">
+            <div class="relative w-full aspect-square rounded-2xl overflow-hidden border border-gray-100 shadow-sm">
+                <img src="https://instamart-media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_200/NI_CATALOG/IMAGES/CIW/2026/2/14/46058b86-441d-45f7-a320-4868c877b3bf_1405_1.png" class="w-full h-full object-cover">
+                <button class="absolute top-2 right-2 bg-white text-blue-600 w-7 h-7 rounded-lg shadow-md flex items-center justify-center border border-blue-100"><i class="fas fa-plus text-xs"></i></button>
+            </div>
+            <div class="mt-2">
+                <p class="text-[9px] font-bold text-gray-400">29 MINS</p>
+                <h4 class="text-[12px] font-bold text-gray-800 leading-tight mt-1 line-clamp-2 h-8">Kwality Wall's  & Cream</h4>
+                <p class="text-[11px] text-gray-500 mt-1">700 ml</p>
+                <div class="mt-1">
+                    <span class="text-[10px] font-bold text-green-600">50% OFF</span>
+                    <div class="flex items-center gap-1">
+                        <span class="text-sm font-extrabold text-gray-800">₹145</span>
+                        <span class="text-[10px] text-gray-400 line-through">₹290</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="mb-14">
+    <div class="flex items-center justify-between mb-2">
+        <h3 class="text-lg font-extrabold text-gray-800">The Fruit Store</h3>
+        <a href="#" class="text-blue-600 font-bold text-sm flex items-center gap-1">See All <i class="fas fa-chevron-right text-[10px]"></i></a>
+    </div>
+    <div class="mb-6">
+        <span class="bg-gray-100 text-[11px] text-gray-500 font-semibold px-3 py-1 rounded-md">For fresh and juicy fruits</span>
+    </div>
+
+    <div class="flex gap-4 overflow-x-auto hide-scrollbar pb-4">
+        <div class="min-w-[155px] max-w-[155px]">
+            <div class="relative w-full aspect-square rounded-2xl overflow-hidden border border-gray-100 shadow-sm">
+                <img src="https://instamart-media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_200/NI_CATALOG/IMAGES/ciw/2025/12/18/a41fef87-9847-4723-b968-d90817ec48e3_4SZ3YOFZ49_MN_18122025.png" class="w-full h-full object-cover">
+                <button class="absolute top-2 right-2 bg-white text-blue-600 w-7 h-7 rounded-lg shadow-md flex items-center justify-center border border-blue-50"><i class="fas fa-plus text-xs"></i></button>
+            </div>
+            <div class="mt-2">
+                <p class="text-[9px] font-bold text-gray-400 uppercase">29 MINS</p>
+                <h4 class="text-[12px] font-bold text-gray-800 leading-tight mt-1 line-clamp-2 h-8">Kiran Watermelon (Kallangadi)</h4>
+                <p class="text-[11px] text-gray-500 mt-1">1 Medium</p>
+                <div class="mt-1">
+                    <span class="text-[10px] font-bold text-green-600">19% OFF</span>
+                    <p class="text-sm font-extrabold text-gray-800">₹45</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="min-w-[155px] max-w-[155px]">
+            <div class="relative w-full aspect-square rounded-2xl overflow-hidden border border-gray-100 shadow-sm">
+                <img src="https://instamart-media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_200/4d999e3642d3c3497b8de1de9cce0de7.png" class="w-full h-full object-cover">
+                <button class="absolute top-2 right-2 bg-white text-blue-600 w-7 h-7 rounded-lg shadow-md flex items-center justify-center border border-blue-100"><i class="fas fa-plus text-xs"></i></button>
+            </div>
+            <div class="mt-2">
+                <p class="text-[9px] font-bold text-gray-400 uppercase">29 MINS</p>
+                <h4 class="text-[12px] font-bold text-gray-800 leading-tight mt-1 line-clamp-2 h-8"> Banana (Baalehannu)</h4>
+                <p class="text-[11px] text-gray-500 mt-1">4 Pieces</p>
+                <div class="mt-1">
+                    <span class="text-[10px] font-bold text-green-600">20% OFF</span>
+                    <p class="text-sm font-extrabold text-gray-800">₹55</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="min-w-[155px] max-w-[155px]">
+            <div class="relative w-full aspect-square rounded-2xl overflow-hidden border border-gray-100 shadow-sm">
+                <img src="https://instamart-media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_200/NI_CATALOG/IMAGES/CIW/2025/12/22/7fa61c63-4105-4f41-88bf-bd469a8bf3c5_1005.jpg" class="w-full h-full object-cover">
+                <button class="absolute top-2 right-2 bg-white text-blue-600 w-7 h-7 rounded-lg shadow-md flex items-center justify-center border border-blue-100"><i class="fas fa-plus text-xs"></i></button>
+            </div>
+            <div class="mt-2">
+                <p class="text-[9px] font-bold text-gray-400 uppercase">29 MINS</p>
+                <h4 class="text-[12px] font-bold text-gray-800 leading-tight mt-1 line-clamp-2 h-8">Baby Banana (Baalehannu)</h4>
+                <p class="text-[11px] text-gray-500 mt-1">4 Pieces</p>
+                <div class="mt-1">
+                    <span class="text-[10px] font-bold text-green-600">20% OFF</span>
+                    <p class="text-sm font-extrabold text-gray-800">₹25</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="min-w-[155px] max-w-[155px]">
+            <div class="relative w-full aspect-square rounded-2xl overflow-hidden border border-gray-100 shadow-sm">
+                <img src="https://instamart-media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_200/NI_CATALOG/IMAGES/ciw/2025/12/18/60928741-514d-4dd0-9f1a-7813136164ba_XBNXKIY6SO_MN_18122025.png" class="w-full h-full object-cover">
+                <button class="absolute top-2 right-2 bg-white text-blue-600 w-7 h-7 rounded-lg shadow-md flex items-center justify-center border border-blue-100"><i class="fas fa-plus text-xs"></i></button>
+            </div>
+            <div class="mt-2">
+                <p class="text-[9px] font-bold text-gray-400 uppercase">29 MINS</p>
+                <h4 class="text-[12px] font-bold text-gray-800 leading-tight mt-1 line-clamp-2 h-8">Chikoo (Sapota)</h4>
+                <p class="text-[11px] text-gray-500 mt-1">3 Pieces</p>
+                <div class="mt-1">
+                    <span class="text-[10px] font-bold text-green-600">19% OFF</span>
+                    <p class="text-sm font-extrabold text-gray-800">₹29</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="min-w-[155px] max-w-[155px]">
+            <div class="relative w-full aspect-square rounded-2xl overflow-hidden border border-gray-100 shadow-sm">
+                <img src="https://instamart-media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_200/NI_CATALOG/IMAGES/ciw/2025/12/19/4f982dd9-4aab-44b2-ae16-d3100ee556bf_05XHTCL7RB_MN_18122025.png" class="w-full h-full object-cover">
+                <button class="absolute top-2 right-2 bg-white text-blue-600 w-7 h-7 rounded-lg shadow-md flex items-center justify-center border border-blue-100"><i class="fas fa-plus text-xs"></i></button>
+            </div>
+            <div class="mt-2">
+                <p class="text-[9px] font-bold text-gray-400 uppercase">29 MINS</p>
+                <h4 class="text-[12px] font-bold text-gray-800 leading-tight mt-1 line-clamp-2 h-8">Imported Litchi<br>(Langan)</h4>
+                <p class="text-[11px] text-gray-500 mt-1">100g</p>
+                <div class="mt-1">
+                    <span class="text-[10px] font-bold text-green-600">20% OFF</span>
+                    <p class="text-sm font-extrabold text-gray-800">₹65</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="min-w-[155px] max-w-[155px]">
+            <div class="relative w-full aspect-square rounded-2xl overflow-hidden border border-gray-100 shadow-sm">
+                <img src="https://instamart-media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_200/NI_CATALOG/IMAGES/ciw/2025/12/19/dea1a04e-e801-48ca-bdbb-4d17751722b9_PC7T7WC9K1_MN_18122025.png" class="w-full h-full object-cover">
+                <button class="absolute top-2 right-2 bg-white text-blue-600 w-7 h-7 rounded-lg shadow-md flex items-center justify-center border border-blue-100"><i class="fas fa-plus text-xs"></i></button>
+            </div>
+            <div class="mt-2">
+                <p class="text-[9px] font-bold text-gray-400 uppercase">29 MINS</p>
+                <h4 class="text-[12px] font-bold text-gray-800 leading-tight mt-1 line-clamp-2 h-8">Muskmelon(Karbuja)</h4>
+                <p class="text-[11px] text-gray-500 mt-1">1 Pieces</p>
+                <div class="mt-1">
+                    <span class="text-[10px] font-bold text-green-600">20% OFF</span>
+                    <p class="text-sm font-extrabold text-gray-800">₹45</p>
+                </div>
+            </div>
+        </div>
+        <div class="min-w-[155px] max-w-[155px]">
+            <div class="relative w-full aspect-square rounded-2xl overflow-hidden border border-gray-100 shadow-sm">
+                <img src="https://instamart-media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_200/NI_CATALOG/IMAGES/ciw/2025/12/19/5d788ab3-8d60-4c00-8cba-0217dd539b87_RVNTWKPHV9_MN_18122025.png" class="w-full h-full object-cover">
+                <button class="absolute top-2 right-2 bg-white text-blue-600 w-7 h-7 rounded-lg shadow-md flex items-center justify-center border border-blue-100"><i class="fas fa-plus text-xs"></i></button>
+            </div>
+            <div class="mt-2">
+                <p class="text-[9px] font-bold text-gray-400 uppercase">29 MINS</p>
+                <h4 class="text-[12px] font-bold text-gray-800 leading-tight mt-1 line-clamp-2 h-8">Mango </h4>
+                <p class="text-[11px] text-gray-500 mt-1">2 Pieces</p>
+                <div class="mt-1">
+                    <span class="text-[10px] font-bold text-green-600">20% OFF</span>
+                    <p class="text-sm font-extrabold text-gray-800">₹105</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="mb-14 px-4">
+    <h3 class="text-lg font-extrabold text-gray-800 mb-4">Today's Featured</h3>
+    
+    <div class="carousel-container flex gap-4 overflow-x-auto hide-scrollbar pb-6">
+        
+        <div class="carousel-item min-w-[90%] md:min-w-[450px] relative h-[220px] rounded-3xl overflow-hidden shadow-sm">
+            <img src="https://images.unsplash.com/photo-1544965838-54ef8406f868?q=80&w=600" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-black/20 p-6 flex flex-col justify-center">
+                <h4 class="text-white text-2xl font-black leading-tight max-w-[200px]">Sacred nine days, purest offerings</h4>
+                <button class="mt-4 bg-white text-black font-bold py-2 px-6 rounded-lg w-fit text-sm">BUY NOW</button>
+            </div>
+        </div>
+
+        <div class="carousel-item min-w-[90%] md:min-w-[450px] relative h-[220px] rounded-3xl overflow-hidden shadow-sm bg-[#0a1128]">
+            <img src="https://instamart-media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_576/MERCHANDISING_BANNERS/IMAGES/MERCH/2026/3/6/1dd2ef01-b4fd-41f4-b9c6-24c71d6dd872_1265TC.png" class="w-full h-full object-cover opacity-60">
+            <div class="absolute inset-0 p-6 flex flex-col justify-center">
+                <img src="https://instamart-media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_576/MERCHANDISING_BANNERS/IMAGES/MERCH/2026/3/10/44ffdcac-4ef1-45f3-9083-a89cc3ca0843_1479TC.png" class="h-8 w-fit mb-2 brightness-0 invert" alt="Sofy">
+                <h4 class="text-white text-2xl font-black leading-tight max-w-[200px]">Sleep befikar, stay hygienic</h4>
+                <p class="text-white/80 text-sm mt-1">Up to 25% OFF</p>
+                <button class="mt-4 bg-white text-black font-bold py-2 px-6 rounded-lg w-fit text-sm">BUY NOW</button>
+            </div>
+        </div>
+
+        <div class="carousel-item min-w-[90%] md:min-w-[450px] relative h-[220px] rounded-3xl overflow-hidden shadow-sm bg-[#e0f7fa]">
+            <div class="absolute top-4 right-6 bg-[#00acc1] text-white text-[10px] font-bold px-2 py-1 rounded">LISTERINE</div>
+            <div class="absolute inset-0 p-6 flex flex-col justify-center">
+                <img src="https://instamart-media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_576/MERCHANDISING_BANNERS/IMAGES/MERCH/2026/3/6/1dd2ef01-b4fd-41f4-b9c6-24c71d6dd872_1265TC.png" class="h-8 w-fit mb-2 brightness-0 invert" alt="Sofy">
+                <h4 class="text-cyan-900 text-2xl font-black leading-tight max-w-[250px]">#No.1 mouthwash brand in India*</h4>
+                <button class="mt-4 bg-white text-cyan-900 font-bold py-2 px-6 rounded-lg shadow-md w-fit text-sm">BUY NOW</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="flex justify-center items-center gap-2 mt-2">
+        <div class="w-1.5 h-1.5 rounded-full bg-gray-300"></div>
+        <div class="bg-gray-700 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">2/3</div>
+        <div class="w-1.5 h-1.5 rounded-full bg-gray-300"></div>
+    </div>
+</section>
+
+<section class="mt-20 mb-14 bg-[#f1f4f6] rounded-[40px] overflow-hidden">
+    <div class="container mx-auto px-8 md:px-16 flex flex-col md:flex-row items-center justify-between">
+        
+        <div class="py-12 md:py-20 text-center md:text-left max-w-lg">
+            <h2 class="text-3xl md:text-4xl font-extrabold text-[#1c1c1c] leading-tight mb-8">
+                For better experience, download the Swiggy app now
+            </h2>
+            
+            <div class="flex flex-col sm:flex-row items-center gap-4">
+                <a href="#" class="transition-transform hover:scale-105">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" 
+                         alt="Get it on Google Play" 
+                         class="h-12 md:h-14">
+                </a>
+                
+                <a href="#" class="transition-transform hover:scale-105">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/3/3c/Download_on_the_App_Store_Badge.svg" 
+                         alt="Download on the App Store" 
+                         class="h-12 md:h-14">
+                </a>
+            </div>
+        </div>
+
+        <div class="relative w-full md:w-1/2 flex justify-center md:justify-end">
+            <div class="w-64 md:w-72 h-auto shadow-2xl rounded-[3rem] overflow-hidden border-[8px] border-white bg-white translate-y-8 md:translate-y-12">
+                <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?q=80&w=400" 
+                     alt="App Interface Mockup" 
+                     class="w-full h-full object-cover">
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="bg-black text-white pt-12 pb-8 px-6 md:px-20 font-sans">
+    <div class="max-w-7xl mx-auto">
+        <div class="mb-10">
+            <div class="flex items-center gap-2 mb-2">
+                <img src="images/Swiggy_Logo.png" alt="Swiggy Logo" class="h-8">
+                <span class="text-2xl font-black tracking-tight"></span>
+            </div>
+            <p class="text-gray-500 text-sm font-bold">© 2026 Bundl Technologies Pvt. Ltd</p>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-10">
+            
+            <div>
+                <h4 class="text-white font-extrabold text-lg mb-5">Categories</h4>
+                <ul class="text-gray-400 text-[15px] space-y-3 font-medium">
+                    <li><a href="#" class="hover:text-white transition">Office and Electricals in...</a></li>
+                    <li><a href="#" class="hover:text-white transition">Office and Electricals in Delhi</a></li>
+                    <li><a href="#" class="hover:text-white transition">Sauces and Spreads in Delhi</a></li>
+                    <li><a href="#" class="hover:text-white transition">Office and Electricals in...</a></li>
+                    <li><a href="#" class="hover:text-white transition">Dairy, Bread and Eggs in Delhi</a></li>
+                    <li><a href="#" class="hover:text-white transition">Office and Electricals in Mumbai</a></li>
+                    <li><a href="#" class="hover:text-white transition">Dairy, Bread and Eggs in...</a></li>
+                    <li><a href="#" class="hover:text-white transition">Beauty and Grooming in Delhi</a></li>
+                </ul>
+                <button class="mt-6 border border-gray-700 px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-2 hover:bg-gray-900 transition">
+                    144 Categories <i class="fas fa-chevron-down text-[10px]"></i>
+                </button>
+            </div>
+
+            <div>
+                <h4 class="text-white font-extrabold text-lg mb-5">We deliver to</h4>
+                <ul class="text-gray-400 text-[15px] space-y-3 font-medium">
+                    <li><a href="#" class="hover:text-white transition">Bangalore</a></li>
+                    <li><a href="#" class="hover:text-white transition">Delhi</a></li>
+                    <li><a href="#" class="hover:text-white transition">Jaipur</a></li>
+                    <li><a href="#" class="hover:text-white transition">Kochi</a></li>
+                    <li><a href="#" class="hover:text-white transition">Mumbai</a></li>
+                    <li><a href="#" class="hover:text-white transition">Noida</a></li>
+                    <li><a href="#" class="hover:text-white transition">Pune</a></li>
+                    <li><a href="#" class="hover:text-white transition">Vadodara</a></li>
+                </ul>
+                <button class="mt-6 border border-gray-700 px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-2 hover:bg-gray-900 transition">
+                    27 Cities <i class="fas fa-chevron-down text-[10px]"></i>
+                </button>
+            </div>
+
+            <div>
+                <h4 class="text-white font-extrabold text-lg mb-5">Company</h4>
+                <ul class="text-gray-400 text-[15px] space-y-3 font-medium">
+                    <li><a href="#" class="hover:text-white transition">About</a></li>
+                    <li><a href="#" class="hover:text-white transition">Careers</a></li>
+                    <li><a href="#" class="hover:text-white transition">Team</a></li>
+                    <li><a href="#" class="hover:text-white transition">Swiggy One</a></li>
+                    <li><a href="#" class="hover:text-white transition">Instamart</a></li>
+                    <li><a href="#" class="hover:text-white transition">Swiggy Genie</a></li>
+                </ul>
+            </div>
+
+            <div class="space-y-10">
+                <div>
+                    <h4 class="text-white font-extrabold text-lg mb-5">Legal</h4>
+                    <ul class="text-gray-400 text-[15px] space-y-3 font-medium">
+                        <li><a href="#" class="hover:text-white transition">Terms &...</a></li>
+                        <li><a href="#" class="hover:text-white transition">Cookie Policy</a></li>
+                        <li><a href="#" class="hover:text-white transition">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-extrabold text-lg mb-5">Contact us</h4>
+                    <ul class="text-gray-400 text-[15px] space-y-3 font-medium">
+                        <li><a href="#" class="hover:text-white transition">Help & Support</a></li>
+                        <li><a href="#" class="hover:text-white transition">Partner with us</a></li>
+                        <li><a href="#" class="hover:text-white transition">Ride with us</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-20 pt-8 border-t border-gray-800 flex flex-col md:flex-row justify-between items-center gap-6">
+            <span class="text-white font-bold text-lg">© 2026 Swiggy</span>
+            
+            <div class="flex items-center gap-8">
+                <a href="#" class="text-white text-xl hover:text-gray-400 transition"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="text-white text-xl hover:text-gray-400 transition"><i class="fab fa-pinterest-p"></i></a>
+                <a href="#" class="text-white text-xl hover:text-gray-400 transition"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="text-white text-xl hover:text-gray-400 transition"><i class="fab fa-twitter"></i></a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>

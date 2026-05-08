@@ -1,0 +1,169 @@
+body{
+font-family:Arial;
+margin:0;
+background:white;
+}
+
+
+/* HEADER */
+
+.header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 60px;
+background:white;
+box-shadow:0 2px 5px rgba(0,0,0,0.1);
+}
+
+.logo{
+display:flex;
+align-items:center;
+gap:15px;
+font-weight:bold;
+}
+
+.logo img{
+width:40px;
+}
+
+.menu{
+display:flex;
+gap:30px;
+}
+
+.menu a{
+text-decoration:none;
+color:#333;
+}
+.menu a:hover {
+    color: #fc8019; /* Swiggy's signature orange */
+}
+.menu a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: 0;
+    left: 0;
+    background-color: #fc8019;
+    transition: width 0.3s ease;
+}
+
+.menu a:hover::after {
+    width: 100%;
+}
+
+
+
+
+/* TITLE */
+
+.title{
+padding:30px 60px;
+}
+
+.title h1{
+font-size:38px;
+margin:0;
+}
+
+
+
+/* FILTER */
+
+.filters{
+padding:0 60px;
+display:flex;
+gap:15px;
+}
+
+.filters button{
+padding:8px 16px;
+border-radius:20px;
+border:1px solid #ccc;
+background:white;
+cursor:pointer;
+}
+
+
+
+/* RESTAURANTS */
+
+.explore{
+padding:20px 60px;
+}
+
+.restaurants{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:30px;
+padding:0 60px 40px;
+}
+
+.card{
+background:white;
+border-radius:15px;
+overflow:hidden;
+transition:0.3s;
+}
+
+.card:hover{
+transform:scale(1.05);
+}
+
+.image-box{
+position:relative;
+}
+
+.image-box img{
+width:100%;
+height:200px;
+object-fit:cover;
+}
+
+
+
+/* OFFER TEXT */
+
+.offer{
+position:absolute;
+bottom:10px;
+left:10px;
+background:rgba(0,0,0,0.6);
+color:white;
+padding:5px 10px;
+font-size:14px;
+border-radius:4px;
+}
+
+
+
+/* ADD BUTTON */
+
+.add{
+position:absolute;
+top:10px;
+right:10px;
+background:#60b246;
+color:white;
+border:none;
+padding:6px 14px;
+border-radius:6px;
+cursor:pointer;
+font-weight:bold;
+}
+
+.card h3{
+margin:10px;
+}
+
+.card p{
+margin:5px 10px;
+font-size:14px;
+color:#555;
+}
+
+.rating{
+color:green;
+}

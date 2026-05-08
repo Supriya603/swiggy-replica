@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Delivery UI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="icon" sizes="192x192"
+        href="https://res.cloudinary.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_192,h_192/portal/c/logo_2022.png">
+    <link rel="stylesheet" href="pizza.css" type="text/css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Basis+Grotesque+Pro:wght@400;500;700;900&display=swap');
+        body { font-family: 'Basis Grotesque Pro', sans-serif; }
+    </style>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="biryani1.css">
+
+</head>
+<body class="bg-white">
+
+    <header class="border-b shadow-sm sticky top-0 bg-white z-50">
+        <div class="max-w-7xl mx-auto px-4 h-20 flex items-center justify-between">
+            <div class="flex items-center space-x-8">
+                <div class="w-10 h-12 bg-orange-500 rounded-xl flex items-center justify-center text-white text-xl shadow-lg">
+                    <img src="images/logo1.png" width="70px" height="50px" alt="logo"/>
+                </div>
+                <div class="flex items-center space-x-2 border-b-2 border-black pb-1 cursor-pointer hover:text-orange-500 group">
+                    <span class="font-bold text-sm">Other</span>
+                    
+                    <i class="fa-solid fa-chevron-down text-orange-500 text-[10px] group-hover:translate-y-0.5 transition-transform"></i>
+                </div>
+            </div>
+
+            <nav class="hidden lg:flex items-center space-x-12 font-medium text-gray-700 text-[15px]">
+                <div class="flex items-center space-x-3 hover:text-orange-500 cursor-pointer">
+                    <i class="fa-solid fa-briefcase text-gray-400"></i> <span>Swiggy Corporate</span>
+                </div>
+                <div class="flex items-center space-x-3 hover:text-orange-500 cursor-pointer">
+                    <i class="fa-solid fa-magnifying-glass text-gray-400"></i> <span>Search</span>
+                </div>
+                <div class="flex items-center space-x-3 hover:text-orange-500 cursor-pointer">
+                    <i class="fa-solid fa-percent text-gray-400"></i> 
+                    <span>Offers <sup class="text-orange-500 font-bold text-[9px]">NEW</sup></span>
+                </div>
+                <div class="flex items-center space-x-3 hover:text-orange-500 cursor-pointer">
+                    <i class="fa-solid fa-user text-gray-400"></i> <span>Sign In</span>
+                </div>
+                <div class="flex items-center space-x-3 hover:text-orange-500 cursor-pointer">
+                    <i class="fa-solid fa-cart-shopping text-gray-400"></i> <span>Cart</span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 py-8">
+        <p class="text-[15px] text-gray-600 mb-6 font-medium">Taste these delectable classics, delectable biryanis to make your day.</p>
+
+        <div class="flex space-x-3 mb-10 overflow-x-auto pb-2 no-scrollbar">
+            <button class="px-4 py-2 border border-gray-300 rounded-full flex items-center space-x-2 text-sm font-semibold hover:bg-gray-50 transition">
+                <span>Filter</span> <i class="fa-solid fa-sliders text-[10px]"></i>
+            </button>
+            <button class="px-4 py-2 border border-gray-300 rounded-full flex items-center space-x-2 text-sm font-semibold hover:bg-gray-50 transition">
+                <span>Sort By</span> <i class="fa-solid fa-chevron-down text-[10px]"></i>
+            </button>
+        </div>
+
+        <h2 class="text-2xl font-black text-gray-900 mb-8 tracking-tight">111 Restaurants to explore</h2>
+    </main>
+    <body class="bg-gray-50">
+
+    <div class="max-w-7xl mx-auto p-4">
+        <div class="search-container">
+            <div class="relative w-full max-w-md mx-auto">
+                <input 
+                    type="text" 
+                    id="search-input" 
+                    placeholder="Search for restaurants or food..." 
+                    class="search-input"
+                >
+                <div class="search-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <div id="restaurant-grid" class="restaurant-grid">
+            </div>
+    </div>
+    </body>
+
+    <!-------JAVA SCRIPT--------------------------->
+    <script>
+        const restaurants = [
+    { name: "Cafe 555 & Aqeeq Restaurant", rating: "4.4", time: "35-40", cuisines: "Biryani, Haleem", location: "Masab Tank", offer: "₹550 OFF", img: "https://images.unsplash.com/photo-1563379091339-03b21ef4a4f8?w=400" },
+    { name: "Barbeque Nation", rating: "3.9", time: "50-60", cuisines: "North Indian, Barbecue, Kebabs", location: "ABIDS", offer: "75% OFF", img: "https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=400" },
+    { name: "Pista House Haleem", rating: "4.5", time: "35-40", cuisines: "Haleem, Biryani", location: "Charminar", offer: "ITEMS AT ₹179", img: "https://images.unsplash.com/photo-1633945274405-b6c8069047b0?w=400" },
+    { name: "Angaara 5", rating: "4.2", time: "30-35", cuisines: "Tandoor, Biryani, Chinese", location: "Nampally", offer: "₹100 OFF", img: "https://images.unsplash.com/photo-1545231027-63b3f1600758?w=400" },
+    { name: "Shah Ghouse Hotel", rating: "4.1", time: "45-50", cuisines: "Biryani, Chinese, Mughlai", location: "Charminar", offer: "₹550 OFF", img: "https://images.unsplash.com/photo-1626074353765-517a681e40be?w=400" },
+    { name: "BOX8 - Desi Meals", rating: "4.6", time: "20-30", cuisines: "Biryani, Thalis, Home Food", location: "Mehdipatnam", offer: "75% OFF", img: "https://images.unsplash.com/photo-1619193100631-481493ad71b2?w=400" },
+    { name: "Rice Bowl", rating: "4.3", time: "40-45", cuisines: "South Indian", location: "Himayath Nagar", offer: "₹125 OFF", img: "https://images.unsplash.com/photo-1512058560366-cd24270083cd?w=400" },
+    { name: "Zaiqa-E-Gulbarga", rating: "4.3", time: "35-40", cuisines: "Biryani, Desserts", location: "Banjara Hills", offer: "50% OFF", img: "https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=400" },
+    { name: "Grand Hotel", rating: "4.3", time: "40-45", cuisines: "Biryani, Chinese, Kebabs", location: "Abids", offer: "₹100 OFF", img: "https://images.unsplash.com/photo-1631515233349-29906565f845?w=400" },
+    { name: "Deccan Chef", rating: "4.2", time: "30-35", cuisines: "Haleem, Biryani, Mughlai", location: "Nampally", offer: "40% OFF", img: "https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=400" },
+    { name: "Lucky Multicuisine", rating: "4.1", time: "45-50", cuisines: "Biryani, Tandoor", location: "Somajiguda", offer: "₹200 OFF", img: "https://images.unsplash.com/photo-1563379091339-03b21ef4a4f8?w=400" },
+    { name: "Tahari House", rating: "3.8", time: "35-40", cuisines: "Biryani, Hyderabadi", location: "Mehdipatnam", offer: "50% OFF", img: "https://images.unsplash.com/photo-1603912627214-9239d45b84e0?w=400" },
+    { name: "Dum Safar Biryani", rating: "4.1", time: "45-50", cuisines: "Biryani, Hyderabadi", location: "Banjara Hills", offer: "75% OFF", img: "https://images.unsplash.com/photo-1552590635-27c2c21285f7?w=400" },
+    { name: "Itminaan Matka Biryani", rating: "4.3", time: "20-30", cuisines: "Biryani, Mughlai", location: "Mehdipatnam", offer: "₹166 OFF", img: "https://images.unsplash.com/photo-1585032226651-759b368d7246?w=400" },
+    { name: "UBQ-Meals & Bowls", rating: "4.1", time: "50-60", cuisines: "North Indian, Kebabs", location: "Abids", offer: "75% OFF", img: "https://images.unsplash.com/photo-1601050638917-3d86876986ba?w=400" },
+    { name: "ZAZA Mughal Biryani", rating: "3.7", time: "20-30", cuisines: "Biryani, Awadhi", location: "Banjara Hills", offer: "75% OFF", img: "https://images.unsplash.com/photo-1633945274405-b6c8069047b0?w=400" }
+    ];
+
+        const grid = document.getElementById('restaurant-grid');
+        const searchInput = document.getElementById('search-input');
+
+        function renderRestaurants(data) {
+            grid.innerHTML = '';
+                data.forEach(res => {
+                grid.innerHTML += `
+                    <div class="restaurant-card group">
+                        <div class="relative overflow-hidden rounded-2xl aspect-[4/3] shadow-md">
+                            <img src="${res.img}" alt="${res.name}" class="object-cover w-full h-full">
+                                <div class="absolute bottom-0 left-0 right-0 h-1/2 bg-gradient-to-t from-black/90 to-transparent flex items-end p-3">
+                                    <span class="text-white offer-text text-xl uppercase italic">${res.offer}</span>
+                                </div>
+                        </div>
+                        <div class="mt-3 px-1">
+                            <div class="flex items-center gap-1 mb-1">
+                                <span class="text-[10px] text-gray-400 font-bold border border-gray-300 px-1 rounded-sm">Ad</span>
+                                <h3 class="font-bold text-gray-800 text-[17px] truncate">${res.name}</h3>
+                            </div>
+                            <div class="flex items-center space-x-1 font-bold text-gray-700">
+                                <div class="bg-green-700 text-white rounded-full h-4 w-4 flex items-center justify-center text-[10px]">★</div>
+                                    <span class="text-[15px]">${res.rating} • ${res.time} mins</span>
+                                </div>
+                            <p class="text-gray-500 text-[14px] truncate mt-1">${res.cuisines}</p>
+                            <p class="text-gray-500 text-[14px] truncate">${res.location}</p>
+                        </div>
+                    </div>
+                `;
+            });
+            }
+
+// Initial render
+        renderRestaurants(restaurants);
+
+// Search listener
+        searchInput.addEventListener('input', (e) => {
+        const term = e.target.value.toLowerCase();
+        const filtered = restaurants.filter(res => 
+            res.name.toLowerCase().includes(term) || 
+            res.cuisines.toLowerCase().includes(term)
+        );
+        renderRestaurants(filtered);
+        });
+    </script>
+</body>
+</html>

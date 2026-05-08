@@ -1,0 +1,382 @@
+:root {
+    --orange: #fc8019;
+    --text-main: #3d4152;
+    --text-grey: #686b78;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    color: var(--text-main);
+}
+
+/* Header & Nav */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 10%;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    background: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.nav-left { display: flex; align-items: center; gap: 30px; }
+.logo { width: 45px; cursor: pointer; }
+
+.location-btn {
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.loc-text {
+    font-weight:bolg;
+    font-size:15px;
+    border-bottom: 2px solid none;
+    text-decoration: none;
+}
+
+.icon-orange { color: var(--orange); }
+
+/* Search Bar */
+.search-container {
+    flex: 0 0 40%;
+    position: relative;
+}
+
+.search-input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    background: #f1f1f6;
+    border-radius: 8px;
+    padding: 0 15px;
+}
+
+.search-input-wrapper input {
+    width: 100%;
+    padding: 12px 10px;
+    border: none;
+    background: transparent;
+    outline: none;
+}
+
+.search-icon { color: var(--text-grey); }
+
+/* Dropdowns */
+.dropdown {
+    position: absolute;
+    background: #fff;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    border-radius: 8px;
+    display: none; /* Controlled by JS */
+    font-size: 20px;
+    margin-left: 20px;
+}
+
+.location-box {
+    top: 70px;
+    left: 15%;
+    width: 350px;
+    padding: 20px;
+}
+
+#search-dropdown {
+    top: 55px;
+    width: 100%;
+}
+
+.show { display: block !important; }
+
+.menu-item {
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.menu-item:hover { background: #f9f9f9; }
+.orange-bold { color: var(--orange); font-weight: bold; }
+
+/* Hero Section */
+.hero-section {
+    margin: 30px 10%;
+    height: 380px;
+    background: linear-gradient(to right, rgba(0,0,0,0.8), rgba(0,0,0,0.1)), 
+                url('https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=1200&q=80');
+    background-size: cover;
+    background-position: center;
+    border-radius: 24px;
+    display: flex;
+    align-items: center;
+    padding: 0 60px;
+    color: #fff;
+}
+
+.dineout-tag { font-weight: bold; margin-bottom: 15px; }
+.hero-content h1 { font-size: 42px; margin: 0; }
+
+/*----------------------restarent section start-------------------------------------*/
+.grid-section { margin: 20px 10%; }
+
+.main-filters { display: flex; gap: 10px; margin-bottom: 30px; }
+.filter-pill { padding: 8px 16px; border: 1px solid var(--border-grey); border-radius: 20px; font-size: 14px; cursor: pointer; background: white; }
+
+/* --- Restaurant Grid --- */
+.restaurant-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.restaurant-card {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    transition: box-shadow 0.3s ease;
+}
+
+.restaurant-card:hover {
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+/* Slideshow Container */
+.card-image-wrapper {
+    position: relative;
+    height: 180px;
+    width: 100%;
+}
+
+.card-img {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    opacity: 0; /* Hidden by default */
+    transition: opacity 1s ease-in-out;
+}
+
+.card-img.active {
+    opacity: 1; /* Show active image */
+}
+
+/* Small Rating Badge */
+.card-rating {
+    position: absolute; bottom: 10px; right: 10px;
+    background: #4ac74a; color: white;
+    padding: 3px 6px; border-radius: 4px; font-size: 12px; font-weight: bold;
+}
+
+/* Card Information */
+.card-info { padding: 15px 20px; }
+
+.card-meta {
+    display: flex; justify-content: space-between;
+    font-size: 13px; color: var(--text-light); margin-bottom: 5px;
+}
+
+.card-cost { font-weight: bold; }
+
+.card-name { font-size: 18px; font-weight: 700; margin-bottom: 5px; }
+
+.card-address { font-size: 13px; color: var(--text-light); margin-bottom: 10px; }
+
+.card-table { font-size: 13px; color: var(--text-main); display: flex; align-items: center; gap: 5px; }
+
+/* Card Tags (Offers) */
+.card-tags { padding: 0 20px 20px; }
+
+.tag-primary {
+    background: #007d47; color: white;
+    font-size: 12px; padding: 6px 10px;
+    border-radius: 4px; display: flex; justify-content: space-between; margin-bottom: 8px;
+}
+
+.tag-secondary {
+    background:#5af74ca4; color: #f9f9f9;
+    font-size: 12px; font-weight: bold; padding: 6px 10px; border-radius: 4px; margin-bottom: 8px;
+}
+
+.tag-promo { font-size: 11px; color: #7e808c; }
+
+/* --- Show More Button --- */
+.show-more-container {
+    display: flex;
+    justify-content: center;
+    margin: 40px 0;
+}
+
+.show-more-btn {
+    padding: 12px 100px;
+    border: 1px solid grey;
+    background: white;
+    border-radius: 12px;
+    color: var(--orange);
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 16px;
+    transition: 0.2s;
+}
+
+.show-more-btn:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+/* --- About Dineout Section --- */
+.about-dineout {
+    margin: 40px 10%;
+}
+
+.description-card {
+    border: 1px solid #e9e9eb;
+    border-radius: 16px;
+    padding: 25px;
+    color: #686b78;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+.see-more-link {
+    background: none;
+    border: none;
+    color: var(--orange);
+    font-weight: bold;
+    cursor: pointer;
+    padding: 0;
+    margin-top: 10px;
+}
+/*----------------------restarent section end-------------------------------------*/
+
+/*----------------------------APP DOWNLOAD START------------------------------*/
+
+/* ---------------- App Section ---------------------------- */
+.app-section {
+    background-color: black;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 10%;
+}
+.app-container 
+{
+    display:flex;
+    grid-template-columns: auto auto;
+    margin-left: 100px;
+    margin-right: 100px;
+}
+
+.left
+{
+    margin-top: 100px;
+    margin-bottom:25px;
+}
+
+
+.app-container .left h1 { font-size: 32px; margin: 20px 0; color: white; }
+.app-container .left p{margin: 20px 0; color: white; }
+.app-container .left span{ color:#fc8019 ;  font-weight: bold; font-size: 20px;}
+.phone { width: 400px; padding-top: 40px; align-items: right; border-radius: 5px;}
+.right
+{
+
+    padding-left: 200px;
+}
+
+/* ------------------- Cities Grid ---------------------------- */
+.cites
+{
+    background-color: white;
+}
+.cities .grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin: 30px 0;
+}
+
+.box {
+    border: 1px solid #3d4152;
+    padding: 15px;
+    text-align: center;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #3d4152;
+    cursor: pointer;
+}
+.box-show
+{
+    color:#fc8019 ;
+    border: 1px solid #3d4152;
+    padding: 15px;
+    text-align: center;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/* --- Footer --- */
+.footer {
+    background-color: #e2e2e7;
+    color:black;
+    padding: 60px 10% 20px;
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+.footer-column h3 { font-size: 18px; margin-bottom: 20px; }
+.footer-column ul { list-style: none; }
+.footer-column li { color: #93959f; margin-bottom: 12px; cursor: pointer; }
+.footer-logo img { width: 150px; margin-bottom: 10px; }
+
+.social-icons i {
+    font-size: 20px;
+    margin-right: 15px;
+    cursor: pointer;
+}
+
+.app-buttons img {
+    height: 45px;
+    margin-right: 10px;
+    margin-top: 20px;
+    padding-left: 10px;
+}
+select 
+{
+    background-color: #e2e2e7 ;
+    font-size:15px;
+    width:100px;
+    border-radius: 10px;
+    height: 20px;
+    border: none;
+}
+.footer-bottom
+{
+    display: flex;
+    margin-left: 100px;
+    grid-template-columns: auto auto;
+}
+.s3
+{
+    text-align: left;
+    font-size: 30px;
+    font-weight: bold;
+    color: #282c3f;
+    margin-top: 20px;   
+}
+.s2
+{
+    font-size: 20px;
+}

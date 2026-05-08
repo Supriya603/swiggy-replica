@@ -1,0 +1,249 @@
+body{
+margin:0;
+font-family:system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+.hero{
+height:100vh;
+background-image:url("images/swiggy\ delivery.avif");
+background-size:cover;
+background-position:center;
+position:relative;
+}
+
+.overlay{
+position:absolute;
+height:100%;
+width:100%;
+background:rgba(0,0,0,0.6);
+}
+
+.content{
+position:relative;
+z-index:2;
+display:flex;
+justify-content:space-between;
+align-items:center;
+height:100%;
+padding:80px;
+color:white;
+}
+
+.left h4{
+letter-spacing:2px;
+color:#ccc;
+}
+
+.left h1{
+font-size:40px;
+width:400px;
+}
+
+.login-card{
+background:white;
+color:black;
+padding:35px;
+border-radius:12px;
+width:300px;
+box-shadow:0 10px 30px rgba(0,0,0,0.3);
+animation:fade 0.6s;
+text-align:center;
+}
+
+.login-card h2{
+margin-top:0;
+text-align: left;
+}
+
+.login-card p{
+color:#666;
+font-size:14px;
+}
+
+input{
+width:220px;
+padding:12px;
+margin-top:15px;
+border-radius:8px;
+border:1px solid #ccc;
+}
+
+button{
+width: 250px;
+padding:12px;
+margin-top:20px;
+background:#ff5200;
+border:none;
+color:white;
+font-size:16px;
+border-radius:8px;
+cursor:pointer;
+}
+
+button:hover{
+background:#e64a00;
+}
+
+.hidden{
+display:none;
+}
+
+@keyframes fade{
+from{opacity:0; transform:translateY(20px);}
+to{opacity:1; transform:translateY(0);}
+}
+.terms{
+font-size:12px;
+margin-top:15px;
+}
+/*----------------- General Reset -----------------------*/
+
+.onboarding-container {
+    display: flex;
+    gap: 40px;
+    max-width: 1000px;
+    width: 100%;
+    align-items: flex-start;
+}
+
+/* Left Box Styling */
+.steps-box {
+    background-color:white;
+    padding: 40px;
+    border-radius: 20px;
+    width:40%;
+    flex: 1.2;
+    margin-left: 100px;
+}
+
+.subtitle {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 5px;
+}
+
+.main-title {
+    font-size: 24px;
+    font-weight: 800;
+    color: #333;
+}
+
+.orange-line {
+    width: 40px;
+    height: 4px;
+    background-color: #fc8019;
+    margin: 15px 0 30px 0;
+}
+
+/* Vertical Stepper Logic */
+.steps-content {
+    display: flex;
+    flex-direction: column;
+}
+
+.step {
+    display: flex;
+    gap: 20px;
+    background-color: #ffffffe9;
+}
+
+.step-indicator {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    background-color: #5d3cf3;
+    border-radius: 50%;
+}
+
+.line {
+    width: 2px;
+    height: 50px;
+    border-left: 2px dotted #ccc;
+    margin: 4px 0;
+}
+
+.step-text {
+    padding-bottom: 30px;
+}
+
+.step-number {
+    font-size: 11px;
+    font-weight: bold;
+    color: #888;
+    display: block;
+}
+
+.step-desc {
+    font-size: 18px;
+    font-weight: 700;
+    color: #282c3f;
+    margin-top: 4px;
+}
+
+/* Right Side Styling */
+.docs-box {
+    flex: 1;
+    padding-top: 40px;
+    margin-left: 100px;
+    align-items: center;
+}
+
+.docs-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #444;
+    line-height: 1.4;
+    margin-bottom: 25px;
+}
+
+.docs-title span {
+    font-weight: 400;
+    color: #777;
+}
+
+.docs-list {
+    list-style: none;
+}
+
+.docs-list li {
+    font-size: 16px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 18px;
+    position: relative;
+    padding-left: 20px;
+}
+
+/* Orange Bullets */
+.docs-list li::before {
+    content: "•";
+    color: #fc8019;
+    font-size: 25px;
+    position: absolute;
+    left: 0;
+    top: -8px;
+}
+
+.apply-link {
+    color: #fc8019;
+    text-decoration: none;
+    font-size: 14px;
+    margin-left: 10px;
+    font-weight: 700;
+}
+
+.apply-link:hover {
+    text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .onboarding-container {
+        flex-direction: column;
+    }
+}

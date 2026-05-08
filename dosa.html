@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Swiggy Clone | Dosa Search</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="bg-white text-gray-800 font-sans">
+
+    <nav class="sticky top-0 z-50 bg-white shadow-sm border-b px-10 py-4 flex items-center justify-between">
+        <div class="flex items-center space-x-8">
+            <img src="images/logo1.png" alt="Logo" class="h-10" height="35px" width="35px">
+            <div class="text-sm font-bold border-b-2 border-black pb-1 cursor-pointer">Other <i class="fas fa-chevron-down text-orange-500 ml-1"></i></div>
+        </div>
+
+        <div class="flex items-center space-x-10 font-semibold text-gray-600">
+            <a href="corporate.html"><div class="hover:text-orange-500 cursor-pointer"><i class="fas fa-briefcase mr-2"></i> Swiggy Corporate</div></a>
+            <a href="search.html"><div class="hover:text-orange-500 cursor-pointer"><i class="fas fa-search mr-2"></i> Search</div></a>
+            <a><div class="hover:text-orange-500 cursor-pointer flex items-center">
+                <i class="fas fa-percentage mr-2"></i> Offers <span class="ml-1 text-[10px] text-orange-500 font-bold align-top">NEW</span>
+            </div></a>
+            <a href="help.html"><div class="hover:text-orange-500 cursor-pointer"><i class="fas fa-life-ring mr-2"></i> Help</div></a>
+            <a href="signin.html"><div class="hover:text-orange-500 cursor-pointer"><i class="fas fa-user mr-2"></i> Sign In</div></a>
+            <a><div onclick="openPayment()" class="hover:text-orange-500 cursor-pointer flex items-center text-green-600">
+                <i class="fas fa-shopping-bag mr-2"></i> Cart <span class="ml-1 bg-green-600 text-white text-xs px-2 py-0.5 rounded-sm">1</span>
+            </div></a>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto p-8">
+        <h1 class="text-3xl font-extrabold mb-1">Dosa</h1>
+        <p class="text-gray-500 mb-6">Satisfy your cravings for South Indian breakfast with these crispy & buttery Dosas.</p>
+
+        <div class="flex space-x-3 mb-8 overflow-x-auto pb-2">
+            <button class="border rounded-full px-4 py-2 flex items-center text-sm font-medium hover:bg-gray-100">Filter <i class="fas fa-sliders-h ml-2"></i></button>
+            <button class="border rounded-full px-4 py-2 flex items-center text-sm font-medium hover:bg-gray-100">Sort By <i class="fas fa-chevron-down ml-2"></i></button>
+            <button class="border rounded-full px-4 py-2 text-sm font-medium text-orange-600 bg-orange-50">10 Mins Delivery</button>
+            <button class="border rounded-full px-4 py-2 text-sm font-medium hover:bg-gray-100">Ratings 4.0+</button>
+            <button class="border rounded-full px-4 py-2 text-sm font-medium hover:bg-gray-100">Pure Veg</button>
+            <button class="border rounded-full px-4 py-2 text-sm font-medium hover:bg-gray-100">Cost For Two <i class="fas fa-chevron-down ml-2"></i></button>
+        </div>
+
+        <h2 class="text-xl font-bold mb-6">116 Restaurants to explore</h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8" style="padding:30px 30px;">
+            <div class="cursor-pointer transform transition hover:scale-95">
+                <div class="relative mb-3">
+                    <img src="https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=500&q=80" alt="Dosa" class="rounded-2xl h-44 w-full object-cover shadow-inner">
+                    <div class="absolute bottom-2 left-3 text-white font-black text-xl drop-shadow-lg uppercase italic">Items at ₹49</div>
+                </div>
+                <h3 class="font-bold text-lg">Royal Tiffin Centre</h3>
+                <div class="flex items-center text-sm font-bold"><i class="fas fa-star text-green-600 mr-1"></i> 4.4 • 40-45 mins</div>
+                <p class="text-gray-500 text-sm">Indian</p>
+                <p class="text-gray-500 text-sm">Banjara Hills</p>
+            </div>
+
+            <div class="cursor-pointer transform transition hover:scale-95">
+                <div class="relative mb-3">
+                    <img src="https://images.unsplash.com/photo-1630383249896-424e482df921?auto=format&fit=crop&w=500&q=80" alt="Millet Dosa" class="rounded-2xl h-44 w-full object-cover">
+                    <div class="absolute bottom-2 left-3 text-white font-black text-xl drop-shadow-lg uppercase italic">50% OFF</div>
+                </div>
+                <h3 class="font-bold text-lg">Millet Express</h3>
+                <div class="flex items-center text-sm font-bold"><i class="fas fa-star text-green-600 mr-1"></i> 4.2 • 40-50 mins</div>
+                <p class="text-gray-500 text-sm">Healthy Food, South Indian</p>
+                <p class="text-gray-500 text-sm">Himayatnagar</p>
+            </div>
+
+             <!--------------------------------3-------------------------------->
+            <div class="cursor-pointer transform transition hover:scale-95">
+                <div class="relative mb-3">
+                    <img src="images/t1.jpg" alt="Millet Dosa" class="rounded-2xl h-44 w-full object-cover">
+                    <div class="absolute bottom-2 left-3 text-white font-black text-xl drop-shadow-lg uppercase italic">50% OFF</div>
+                </div>
+                <h3 class="font-bold text-lg">Hotel Sitara Grand -Dhanu</h3>
+                <div class="flex items-center text-sm font-bold"><i class="fas fa-star text-green-600 mr-1"></i> 4.2 • 40-50 mins</div>
+                <p class="text-gray-500 text-sm">Healthy Food, South Indian,Bityani,Chinees</p>
+                <p class="text-gray-500 text-sm">Himayatnagar</p>
+            </div>
+         <!--------------------------------4-------------------------------->
+            <div class="cursor-pointer transform transition hover:scale-95">
+                <div class="relative mb-3">
+                    <img src="images/t2.jpg" alt="Millet Dosa" class="rounded-2xl h-44 w-full object-cover">
+                    <div class="absolute bottom-2 left-3 text-white font-black text-xl drop-shadow-lg uppercase italic"></div>
+                </div>
+                <h3 class="font-bold text-lg">Millet Express</h3>
+                <div class="flex items-center text-sm font-bold"><i class="fas fa-star text-green-600 mr-1"></i> 4.2 • 40-50 mins</div>
+                <p class="text-gray-500 text-sm">Healthy Food, South Indian</p>
+                <p class="text-gray-500 text-sm">Himayatnagar</p>
+            </div>
+         <!--------------------------------5-------------------------------->
+            <div class="cursor-pointer transform transition hover:scale-95">
+                <div class="relative mb-3">
+                    <img src="images/t3.jpg" alt="Millet Dosa" class="rounded-2xl h-44 w-full object-cover">
+                    <div class="absolute bottom-2 left-3 text-white font-black text-xl drop-shadow-lg uppercase italic">₹150 OFF ABOVE ₹699</div>
+                </div>
+                <h3 class="font-bold text-lg">Shero Home Food -Andhra</h3>
+                <div class="flex items-center text-sm font-bold"><i class="fas fa-star text-green-600 mr-1"></i> 4.3 • 40-50 mins</div>
+                <p class="text-gray-500 text-sm">Healthy Food, South Indian,Andhra</p>
+                <p class="text-gray-500 text-sm">Banjara Hills</p>
+            </div>
+         <!--------------------------------6-------------------------------->
+            <div class="cursor-pointer transform transition hover:scale-95">
+                <div class="relative mb-3">
+                    <img src="images/t4.jpg" alt="Millet Dosa" class="rounded-2xl h-44 w-full object-cover">
+                    <div class="absolute bottom-2 left-3 text-white font-black text-xl drop-shadow-lg uppercase italic">50% OFF</div>
+                </div>
+                <h3 class="font-bold text-lg">Arambam -Flavours of South</h3>
+                <div class="flex items-center text-sm font-bold"><i class="fas fa-star text-green-600 mr-1"></i> 4.0 • 40-50 mins</div>
+                <p class="text-gray-500 text-sm">Healthy Food, South Indian</p>
+                <p class="text-gray-500 text-sm">Himayatnagar</p>
+            </div>
+         <!--------------------------------7-------------------------------->
+            <div class="cursor-pointer transform transition hover:scale-95">
+                <div class="relative mb-3">
+                    <img src="images/t6.jpg" alt="Millet Dosa" class="rounded-2xl h-44 w-full object-cover">
+                    <div class="absolute bottom-2 left-3 text-white font-black text-xl drop-shadow-lg uppercase italic">₹150 OFF ABOVE ₹699</div>
+                </div>
+                <h3 class="font-bold text-lg">Shero Home Food -Chettinad</h3>
+                <div class="flex items-center text-sm font-bold"><i class="fas fa-star text-green-600 mr-1"></i> 4.2 • 40-50 mins</div>
+                <p class="text-gray-500 text-sm">Healthy Food, South Indian,Chittinad</p>
+                <p class="text-gray-500 text-sm">Banjara Hills</p>
+            </div>
+         <!--------------------------------8-------------------------------->
+            <div class="cursor-pointer transform transition hover:scale-95">
+                <div class="relative mb-3">
+                    <img src="images/t7.jpg" alt="Millet Dosa" class="rounded-2xl h-44 w-full object-cover">
+                    <div class="absolute bottom-2 left-3 text-white font-black text-xl drop-shadow-lg uppercase italic">₹120 OFF ABOVE ₹999</div>
+                </div>
+                <h3 class="font-bold text-lg">Ram Ki Mandi</h3>
+                <div class="flex items-center text-sm font-bold"><i class="fas fa-star text-green-600 mr-1"></i> 4.2 • 40-50 mins</div>
+                <p class="text-gray-500 text-sm">Healthy Food, South Indian</p>
+                <p class="text-gray-500 text-sm">MJ Market</p>
+            </div>
+         <!--------------------------------9-------------------------------->
+            <div class="cursor-pointer transform transition hover:scale-95">
+                <div class="relative mb-3">
+                    <img src="images/t8.jpg" alt="Millet Dosa" class="rounded-2xl h-44 w-full object-cover">
+                    <div class="absolute bottom-2 left-3 text-white font-black text-xl drop-shadow-lg uppercase italic">50% OFF</div>
+                </div>
+                <h3 class="font-bold text-lg">Millet Express</h3>
+                <div class="flex items-center text-sm font-bold"><i class="fas fa-star text-green-600 mr-1"></i> 4.2 • 40-50 mins</div>
+                <p class="text-gray-500 text-sm">Healthy Food, South Indian</p>
+                <p class="text-gray-500 text-sm">Himayatnagar</p>
+            </div>
+         <!--------------------------------10-------------------------------->
+            <div class="cursor-pointer transform transition hover:scale-95">
+                <div class="relative mb-3">
+                    <img src="images/t9.jpg" alt="Millet Dosa" class="rounded-2xl h-44 w-full object-cover">
+                    <div class="absolute bottom-2 left-3 text-white font-black text-xl drop-shadow-lg uppercase italic">ITEMS AT ₹99</div>
+                </div>
+                <h3 class="font-bold text-lg">Millet Express</h3>
+                <div class="flex items-center text-sm font-bold"><i class="fas fa-star text-green-600 mr-1"></i> 4.2 • 40-50 mins</div>
+                <p class="text-gray-500 text-sm">Narth Indian,bityani, South Indian</p>
+                <p class="text-gray-500 text-sm">Jubliee Hills</p>
+            </div>
+         <!--------------------------------11-------------------------------->
+            <div class="cursor-pointer transform transition hover:scale-95">
+                <div class="relative mb-3">
+                    <img src="images/t10.jpg" alt="Millet Dosa" class="rounded-2xl h-44 w-full object-cover">
+                    <div class="absolute bottom-2 left-3 text-white font-black text-xl drop-shadow-lg uppercase italic">ITEMS AT ₹49</div>
+                </div>
+                <h3 class="font-bold text-lg">Am Udupi</h3>
+                <div class="flex items-center text-sm font-bold"><i class="fas fa-star text-green-600 mr-1"></i> 4.2 • 40-50 mins</div>
+                <p class="text-gray-500 text-sm">Healthy Food, South Indian</p>
+                <p class="text-gray-500 text-sm">Kothapet & Dilsukhnagar</p>
+            </div>
+         <!--------------------------------12-------------------------------->
+             <div class="cursor-pointer transform transition hover:scale-95">
+                <div class="relative mb-3">
+                    <img src="images/t12.jpg" alt="Millet Dosa" class="rounded-2xl h-44 w-full object-cover">
+                    <div class="absolute bottom-2 left-3 text-white font-black text-xl drop-shadow-lg uppercase italic">50% OFF UPTO ₹110</div>
+                </div>
+                <h3 class="font-bold text-lg">Kadali Kitchen</h3>
+                <div class="flex items-center text-sm font-bold"><i class="fas fa-star text-green-600 mr-1"></i> 4.2 • 40-50 mins</div>
+                <p class="text-gray-500 text-sm">Healthy Food, South Indian</p>
+                <p class="text-gray-500 text-sm">Jubliee Hills</p>
+            </div>
+     </div>
+
+    </main>
+
+    <div id="paymentModal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-[100] flex items-center justify-center">
+        <div class="bg-white w-full max-w-md p-6 rounded-xl">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-xl font-bold">Checkout & Payment</h2>
+                <button onclick="closePayment()" class="text-2xl">&times;</button>
+            </div>
+            
+            <div class="border-b pb-4 mb-4">
+                <div class="flex justify-between font-bold">
+                    <span>Masala Dosa (1)</span>
+                    <span>₹49</span>
+                </div>
+                <div class="text-xs text-gray-400">Taxes & Charges included</div>
+            </div>
+
+            <h3 class="font-bold mb-3">Pay via UPI</h3>
+            <div class="space-y-3">
+                <label class="flex items-center p-3 border rounded-lg cursor-pointer hover:bg-blue-50">
+                    <input type="radio" name="upi" class="mr-3">
+                    <img src="https://cdn.iconscout.com/icon/free/png-256/google-pay-2038779-1721670.png" class="w-8 mr-2"> Google Pay
+                </label>
+                <label class="flex items-center p-3 border rounded-lg cursor-pointer hover:bg-purple-50">
+                    <input type="radio" name="upi" class="mr-3">
+                    <img src="https://uxwing.com/wp-content/themes/uxwing/download/brands-and-social-media/phonepe-logo-icon.png" class="w-8 mr-2"> PhonePe
+                </label>
+                <div class="flex items-center p-3 border rounded-lg bg-gray-50">
+                    <input type="text" placeholder="Enter UPI ID (e.g. user@okaxis)" class="w-full bg-transparent outline-none text-sm">
+                </div>
+            </div>
+
+            <button class="w-full bg-orange-500 text-white font-bold py-3 mt-6 rounded-lg hover:bg-orange-600 transition">
+                PAY ₹49
+            </button>
+        </div>
+    </div>
+
+    <script>
+        function openPayment() {
+            document.getElementById('paymentModal').classList.remove('hidden');
+        }
+        function closePayment() {
+            document.getElementById('paymentModal').classList.add('hidden');
+        }
+    </script>
+</body>
+</html> 

@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instagram Profile Header</title>
+    <style>
+        /* Base Styles */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #ffffff;
+            margin: 0;
+            padding: 0;
+            color: #262626;
+        }
+
+        /* 1. Top Navigation Bar */
+        nav {
+            height: 60px;
+            border-bottom: 1px solid #dbdbdb;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 0 20px;
+            position: sticky;
+            top: 0;
+            background: white;
+            z-index: 100;
+        }
+
+        .nav-content {
+            width: 100%;
+            max-width: 975px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .insta-logo {
+            font-family: 'Lobster', cursive; /* Use an Instagram-like font or an SVG */
+            font-size: 24px;
+            font-weight: 500;
+            text-decoration: none;
+            color: black;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            
+        }
+
+        .btn-login {
+            background-color: #0095f6;
+            color: white;
+            border: none;
+            padding: 7px 16px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+         .btn-login a{
+            text-decoration: none;
+            color:white;
+         }
+
+        .btn-signup {
+            color: #0095f6;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        /* 2. Main Content Container */
+        .main-container {
+            max-width: 935px;
+            margin: 0 auto;
+            padding: 30px 20px 0;
+        }
+
+        /* 3. Profile Header Section */
+        header {
+            display: flex;
+            margin-bottom: 44px;
+        }
+
+        .profile-pic-area {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+
+        .profile-pic {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 1px solid #dbdbdb;
+            padding: 2px;
+        }
+
+        .profile-details {
+            flex: 2;
+        }
+
+        .user-row {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .username {
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .verified-icon {
+            width: 18px;
+            height: 18px;
+            fill: #0095f6;
+        }
+
+        .stats-row {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+            padding: 0;
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+
+        .stats-row span {
+            font-weight: 600;
+        }
+
+        .bio-text {
+            font-size: 16px;
+            line-height: 24px;
+        }
+
+        .bio-title {
+            font-weight: 600;
+            display: block;
+        }
+
+        /* 4. Story Highlights */
+        .highlights-section {
+            display: flex;
+            gap: 40px;
+            margin-bottom: 50px;
+            padding-left: 20px;
+        }
+
+        .highlight-item {
+            text-align: center;
+            font-size: 12px;
+            font-weight: 600;
+            width: 85px;
+        }
+
+        .circle {
+            width: 77px;
+            height: 77px;
+            border-radius: 50%;
+            border: 1px solid #dbdbdb;
+            padding: 3px;
+            margin-bottom: 10px;
+        }
+
+        .circle img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+        }
+        /* 5. Tabs Section (Posts, Reels, Tagged) */
+    .profile-tabs {
+        border-top: 1px solid #dbdbdb;
+        display: flex;
+        justify-content: center;
+        gap: 60px;
+        margin-top: 20px;
+    }
+
+    .tab-item {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        height: 52px;
+        cursor: pointer;
+        color: #8e8e8e;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+    }
+
+    .tab-item.active {
+        color: #262626;
+        border-top: 1px solid #262626;
+        margin-top: -1px; /* Overlap the border */
+    }
+
+    /* 6. Posts Grid */
+    .posts-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 28px; /* Spacing between posts */
+        margin-top: 10px;
+        padding-bottom: 50px;
+    }
+
+    .post {
+        position: relative;
+        aspect-ratio: 1 / 1; /* Makes it a perfect square */
+        background-color: #efefef;
+        cursor: pointer;
+        overflow: hidden;
+    }
+
+    .post img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+
+    /* 7. Hover Effect Overlay */
+    .post-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.3); /* Darken image on hover */
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        opacity: 0; /* Hidden by default */
+        transition: opacity 0.2s ease;
+        color: white;
+        font-weight: 600;
+    }
+
+    .post:hover .post-overlay {
+        opacity: 1; /* Show on hover */
+    }
+
+    /* Video/Pin Icons (Top Right) */
+    .post-type-icon {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        color: white;
+        text-shadow: 0 0 4px rgba(0,0,0,0.5);
+    }
+    /* Related Accounts Section */
+    .related-section {
+        margin-top: 40px;
+        padding: 0 20px;
+    }
+    .related-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 15px;
+    }
+    .related-header h3 { font-size: 14px; color: #737373; font-weight: 600; }
+    .see-all { color: #0095f6; font-size: 14px; font-weight: 600; text-decoration: none; }
+
+    .accounts-carousel {
+        display: flex;
+        gap: 12px;
+        overflow-x: auto;
+        padding-bottom: 20px;
+        scrollbar-width: none; /* Hides scrollbar on Firefox */
+    }
+    .accounts-carousel::-webkit-scrollbar { display: none; } /* Hides scrollbar on Chrome */
+
+    .account-card {
+        min-width: 160px;
+        border: 1px solid #dbdbdb;
+        border-radius: 4px;
+        padding: 20px 15px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        position: relative;
+        text-align: center;
+    }
+    .close-btn { position: absolute; top: 8px; right: 10px; color: #c7c7c7; cursor: pointer; }
+    .card-img { width: 54px; height: 54px; border-radius: 50%; margin-bottom: 12px; }
+    .card-name { font-size: 14px; font-weight: 600; margin: 0; }
+    .card-subtext { font-size: 14px; color: #737373; margin: 4px 0 12px; }
+    
+    .follow-btn {
+        background-color: #0095f6;
+        color: white;
+        border: none;
+        width: 100%;
+        padding: 7px 0;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    /* Footer Styles */
+    footer {
+        margin-top: 50px;
+        padding: 40px 20px;
+        text-align: center;
+    }
+    .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+        margin-bottom: 20px;
+    }
+    .footer-links a {
+        color: #737373;
+        text-decoration: none;
+        font-size: 12px;
+    }
+    .copyright {
+        color: #737373;
+        font-size: 12px;
+        text-transform: uppercase;
+    }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-content">
+            <div class="insta-logo">Instagram</div>
+            <div class="nav-buttons">
+                <button class="btn-login"><a href="login instagram.html">Log In</a></button>
+                <a href="#" class="btn-signup"><a href="sig.html">Sign Up</a></a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="main-container">
+        <header>
+            <div class="profile-pic-area">
+                <img src="images/logo2.jpg" alt="Swiggy Logo" class="profile-pic">
+            </div>
+            
+            <section class="profile-details">
+                <div class="user-row">
+                    <span class="username">swiggyindia</span>
+                    <svg class="verified-icon" viewBox="0 0 40 40"><path d="M19.998 3.094 14.638 0l-2.972 5.15H5.432v6.354L0 14.64l3.094 5.36L0 25.359l5.432 3.137v6.354h6.234L14.638 40l5.36-3.094L25.358 40l3.234-5.15h6.134v-6.354L40 25.359l-3.094-5.36L40 14.64l-5.432-3.136V5.15h-6.134l-3.234-5.15-5.202 3.094Z"/><path fill="#fff" d="M11.5 20.3s2 2.5 3.5 4.5c1.1-1.2 5.3-7.6 9-11.5l1.5 1.5s-5.5 6-10.5 14.5c-2-3.5-3.5-9-3.5-9Z"/></svg>
+                </div>
+
+                <ul class="stats-row">
+                    <li><span>3,574</span> posts</li>
+                    <li><span>1M</span> followers</li>
+                    <li><span>6</span> following</li>
+                </ul>
+
+                <div class="bio-text">
+                    <span class="bio-title">Swiggy</span>
+                    khaana khau raat bhar 🥰 <br>
+                    crazy collabs karu har baat par 💅
+                </div>
+            </section>
+        </header>
+
+        <div class="highlights-section">
+            <div class="highlight-item">
+                <div class="circle"><img src="images/cat.jpg" alt="Wishes"></div>
+                send wishes
+            </div>
+            <div class="highlight-item">
+                <div class="circle"><img src="images/cat2.jpg" alt="CreatorCon"></div>
+                CreatorCon✨
+            </div>
+        </div>
+    </div>
+    <div class="main-container">
+    <div class="profile-tabs">
+        <div class="tab-item active">
+            <span>Grid Icon</span> POSTS
+        </div>
+        <div class="tab-item">REELS</div>
+        <div class="tab-item">TAGGED</div>
+    </div>
+
+    <div class="posts-grid">
+        <div class="post">
+            <span class="post-type-icon">📌</span>
+            <img src="images/cake.jpg" alt="Post">
+            <div class="post-overlay">
+                <span>❤️ 150k  💬 2k</span>
+            </div>
+        </div>
+
+        <div class="post">
+            <span class="post-type-icon">▶️</span>
+            <img src="images/g2.jpg" alt="Post">
+            <div class="post-overlay">
+                <span>▶️ 1.2M views</span>
+            </div>
+        </div>
+
+        <div class="post">
+            <img src="images/g3.jpg" alt="Post">
+            <div class="post-overlay">
+                <span>❤️ 80k</span>
+            </div>
+        </div>
+
+        <div class="post"><img src="images/g4.jpg"><div class="post-overlay"><span>❤️120k 💬 2k </span></div></div>
+        <div class="post"><img src="images/g5.jpg"><div class="post-overlay"><span>❤️ 120k 💬 1k</span></div></div>
+        <div class="post"><img src="images/g6.jpg"><div class="post-overlay"><span>❤️120k 💬 3k</span></div></div>
+    </div>
+    <div class="main-container">
+    <div class="related-section">
+        <div class="related-header">
+            <h3>Related accounts</h3>
+            <a href="#" class="see-all">See all</a>
+        </div>
+        
+        <div class="accounts-carousel">
+            <div class="account-card">
+                <span class="close-btn">×</span>
+                <img src="images/b.jpg" class="card-img">
+                <p class="card-name">blinkitstores ✔</p>
+                <p class="card-subtext">Blinkit Stores</p>
+                <button class="follow-btn">Follow</button>
+            </div>
+
+            <div class="account-card">
+                <span class="close-btn">×</span>
+                <img src="images/z.jpg" class="card-img">
+                <p class="card-name">zomato ✔</p>
+                <p class="card-subtext">Zomato</p>
+                <button class="follow-btn">Follow</button>
+            </div>
+
+            <div class="account-card">
+                <span class="close-btn">×</span>
+                <img src="images/d.jpg" class="card-img">
+                <p class="card-name">dominos_india ✔</p>
+                <p class="card-subtext">Domino's Pizza I...</p>
+                <button class="follow-btn">Follow</button>
+            </div>
+            
+            <div class="account-card">
+                <span class="close-btn">×</span>
+                <img src="images/g.jpg" class="card-img">
+                <p class="card-name">googleindia ✔</p>
+                <p class="card-subtext">Google India</p>
+                <button class="follow-btn">Follow</button>
+            </div>
+             <div class="account-card">
+                <span class="close-btn">×</span>
+                <img src="images/c.jpg" class="card-img">
+                <p class="card-name">colgatin india ✔</p>
+                <p class="card-subtext">colgate India</p>
+                <button class="follow-btn">Follow</button>
+            </div>
+        </div>
+    </div>
+    
+
+    <footer>
+        <div class="footer-links">
+            <a href="#">Meta</a> <a href="about.html">About</a> <a href="#">Blog</a> <a href="#">Jobs</a> 
+            <a href="help.html">Help</a> <a href="#">API</a> <a href="privacy.html">Privacy</a> <a href="terms.html">Terms</a>
+            <a href="#">Location </a> <a href="instagram.html">Instagram lite</a> <a href="#">Meta AI</a> <a href="#">Threads</a>
+        </div>
+        <div class="copyright">
+            English (UK) &nbsp; © 2026 Instagram from Meta
+        </div>
+    </footer>
+</div>
+</div>
+
+</body>
+</html>

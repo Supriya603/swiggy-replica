@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Swiggy Partner Login</title>
+<link rel="stylesheet" href="swiggy partner.css">
+</head>
+
+<body>
+
+    <div class="hero">
+        <div class="overlay"></div>
+        <div class="content">
+            <div class="left">
+                <img src="images/icon.webp" width="50px" height="30px">
+                <h4>PARTNER WITH SWIGGY!</h4>
+                <h1 id="changingText">Increase your online orders</h1>
+            </div>
+            <div class="login-card">
+                <div id="step1">
+                    <h2>Get Started</h2>
+                    <p><span style="text-align: left;">Enter a mobile number or restrant ID to continue</span></p>
+                    <input type="tel" id="phone" placeholder="Enter Restarent ID / Mobile Number">
+                    <button onclick="nextStep()">Continue</button>
+                    <p class="terms">By logging in, I agree to Swiggy’s <a>terms & conditions</a></p>
+                </div>
+                
+                <div id="step2" class="hidden">
+                    <h2>Verify OTP</h2>
+                    <p>Enter OTP sent to your mobile</p>
+                    <input type="text" placeholder="Enter OTP">
+                    <button onclick="success()">Verify</button>
+                </div>
+                
+                <div id="step3" class="hidden">
+                    <h2>Login Successful 🎉</h2>
+                    <p>Welcome to Swiggy Partner</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!----------------------section step--------------------->
+<section class="onboarding-container">
+    <div class="steps-box">
+        <p class="subtitle">In just 3 easy steps</p>
+        <h2 class="main-title">Get your restaurant delivery-ready in 24hrs!</h2>
+        <div class="orange-line"></div>
+
+        <div class="steps-content">
+            <div class="step">
+                <div class="step-indicator">
+                    <div class="dot"></div>
+                    <div class="line"></div>
+                </div>
+                <div class="step-text">
+                    <span class="step-number">STEP 1</span>
+                    <p class="step-desc">Install the Swiggy Owner App</p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-indicator">
+                    <div class="dot"></div>
+                    <div class="line"></div>
+                </div>
+                <div class="step-text">
+                    <span class="step-number">STEP 2</span>
+                    <p class="step-desc">Login/Register using your phone number</p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-indicator">
+                    <div class="dot"></div>
+                </div>
+                <div class="step-text">
+                    <span class="step-number">STEP 3</span>
+                    <p class="step-desc">Enter restaurant details</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="docs-box">
+        <p class="docs-title">For an easy form filling process, <br><span>you can keep these documents handy.</span></p>
+        
+        <ul class="docs-list">
+            <li>FSSAI License copy <a href="#" class="apply-link">Apply Here</a></li>
+            <li>Your Restaurant menu</li>
+            <li>Bank details</li>
+            <li>GSTIN <a href="#" class="apply-link">Apply Here</a></li>
+            <li>PAN card copy</li>
+        </ul>
+    </div>
+</section>
+            <!--------------------------JAVASCRIPT-------------->
+   
+<script>
+    function nextStep(){
+
+let phone=document.getElementById("phone").value;
+
+if(phone.length!=10){
+alert("Enter valid phone number");
+return;
+}
+
+document.getElementById("step1").classList.add("hidden");
+document.getElementById("step2").classList.remove("hidden");
+
+}
+
+
+function success(){
+
+document.getElementById("step2").classList.add("hidden");
+document.getElementById("step3").classList.remove("hidden");
+
+}
+
+
+let texts=[
+"Increase your online orders",
+"Access to Swiggy tools and support",
+"Reach customers far away from you"
+];
+
+let index=0;
+
+setInterval(function(){
+
+index++;
+
+if(index>=texts.length){
+index=0;
+}
+
+document.getElementById("changingText").innerText=texts[index];
+
+},3000);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Swiggy Help & Support</title>
+    <style>
+        :root {
+            --swiggy-teal: #37718e;
+            --swiggy-orange: #fc8019;
+            --swiggy-bg: #edf1f7;
+            --text-dark: #282c3f;
+            --text-light: #686b78;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--swiggy-teal);
+        }
+
+        /* Header Section */
+        .header {
+            padding: 30px 10%;
+            color: white;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 32px;
+            font-weight: 700;
+        }
+
+        .header p {
+            margin: 5px 0 0;
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        /* Main Container */
+        .main-content {
+            background-color: white;
+            margin: 0 10%;
+            display: flex;
+            min-height: 90vh;
+        }
+
+        /* Sidebar Navigation */
+        .sidebar {
+            width: 280px;
+            background-color: var(--swiggy-bg);
+            padding-top: 20px;
+        }
+
+        .nav-item {
+            padding: 25px 40px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-dark);
+            transition: background 0.3s;
+        }
+
+        .nav-item.active {
+            background-color: white;
+            position: relative;
+        }
+
+        /* FAQ Content Area */
+        .content-area {
+            flex: 1;
+            padding: 40px 50px;
+        }
+
+        .content-area h2 {
+            font-size: 24px;
+            color: var(--text-dark);
+            margin-bottom: 30px;
+        }
+
+        /* Accordion Styles */
+        .faq-item {
+            border-bottom: 1px solid #e9e9eb;
+        }
+
+        .faq-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 0;
+            cursor: pointer;
+            color: #535665;
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+
+        .faq-header:hover {
+            color: var(--swiggy-orange);
+        }
+
+        .faq-header.open {
+            color: var(--swiggy-orange);
+        }
+
+        .arrow {
+            width: 12px;
+            height: 12px;
+            border-right: 2px solid #a9abb2;
+            border-bottom: 2px solid #a9abb2;
+            transform: rotate(45deg);
+            transition: 0.3s;
+        }
+
+        .faq-header.open .arrow {
+            transform: rotate(-135deg);
+            border-color: var(--swiggy-orange);
+        }
+
+        /* Expanded Content */
+        .faq-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out;
+        }
+
+        .faq-body.show {
+            max-height: 200px;
+            padding-bottom: 30px;
+        }
+
+        .partner-link {
+            color: var(--swiggy-orange);
+            font-weight: 700;
+            font-size: 13px;
+            margin-bottom: 20px;
+            display: block;
+            text-transform: uppercase;
+        }
+
+        .email-btn {
+            display: inline-block;
+            border: 1px solid var(--swiggy-orange);
+            color: var(--swiggy-orange);
+            padding: 12px 25px;
+            font-weight: 700;
+            font-size: 14px;
+            text-decoration: none;
+            text-transform: uppercase;
+        }
+
+        .email-btn:hover {
+            background-color: var(--swiggy-orange);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>Help & Support</h1>
+        <p>Let's take a step ahead and help you better.</p>
+    </div>
+
+    <div class="main-content">
+        <div class="sidebar">
+            <div class="nav-item active">Partner Onboarding</div>
+            <div class="nav-item">Legal</div>
+            <div class="nav-item">FAQs</div>
+            <div class="nav-item">Instamart Onboarding</div>
+            <div class="nav-item">IRCTC FAQ</div>
+        </div>
+
+        <div class="content-area">
+            <h2>Partner Onboarding</h2>
+
+            <div class="faq-item">
+                <div class="faq-header" onclick="toggleFaq(this)">
+                    <span>I want to partner my restaurant with Swiggy</span>
+                    <div class="arrow"></div>
+                </div>
+                <div class="faq-body">
+                    <span class="partner-link">Partner with us</span>
+                    <a href="#" class="email-btn">Send an Email</a>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-header" onclick="toggleFaq(this)">
+                    <span>What are the mandatory documents needed to list my restaurant on Swiggy?</span>
+                    <div class="arrow"></div>
+                </div>
+                <div class="faq-body">
+                    <p style="color: var(--text-light); font-size: 14px;">FSSAI License, PAN Card, GSTIN (if applicable)...</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-header" onclick="toggleFaq(this)">
+                    <span>I want to opt-out from Google reserve</span>
+                    <div class="arrow"></div>
+                </div>
+                <div class="faq-body">
+                    <p style="color: var(--text-light); font-size: 14px;">Send an Email.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-header" onclick="toggleFaq(this)">
+                    <span>After I Submit all doocuments, how long will it take for my restarent to go live an swiggy?</span>
+                    <div class="arrow"></div>
+                </div>
+                <div class="faq-body">
+                    <p style="color: var(--text-light); font-size: 14px;">The commission charges vary for different cities. You will be able to see the commission applicable for you once the preliminary onboarding details have been filled</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-header" onclick="toggleFaq(this)">
+                    <span>What is this one time Onboarding fees? Do I have to pay for it while registering?</span>
+                    <div class="arrow"></div>
+                </div>
+                <div class="faq-body">
+                    <p style="color: var(--text-light); font-size: 14px;">This is a one-time fee charged towards the system & admin costs incurred during the onboarding process. It is deducted from the weekly payouts after you start receiving orders from Swiggy.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleFaq(element) {
+            // Close other open items (optional, but mimics real behavior)
+            const allHeaders = document.querySelectorAll('.faq-header');
+            const allBodies = document.querySelectorAll('.faq-body');
+            
+            // Toggle current item
+            const body = element.nextElementSibling;
+            
+            if (body.classList.contains('show')) {
+                body.classList.remove('show');
+                element.classList.remove('open');
+            } else {
+                // Close others
+                allBodies.forEach(b => b.classList.remove('show'));
+                allHeaders.forEach(h => h.classList.remove('open'));
+                
+                // Open clicked
+                body.classList.add('show');
+                element.classList.add('open');
+            }
+        }
+    </script>
+</body>
+</html>

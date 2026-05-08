@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Delivery UI</title>
+    <link rel="stylesheet" href="biryani.css">
+    <link rel="icon" sizes="192x192" href="https://res.cloudinary.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_192,h_192/portal/c/logo_2022.png">
+    <link rel="stylesheet" href="biryani.css" type="text/css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Basis+Grotesque+Pro:wght@400;500;700;900&display=swap');
+        body { font-family: 'Basis Grotesque Pro', sans-serif; }
+    </style>
+</head>
+<body class="bg-white">
+
+    <header class="border-b shadow-sm sticky top-0 bg-white z-50">
+        <div class="max-w-7xl mx-auto px-4 h-20 flex items-center justify-between">
+            <div class="flex items-center space-x-8">
+                <div class="w-49 49-60  rounded-xl flex items-center justify-center ">
+                    <img src="images/logo1.png" class="image" width="70px" height="70px" alt="logo"/>
+                </div>
+                <div class="flex items-center space-x-2 border-b-2 border-black pb-1 cursor-pointer hover:text-orange-500 group">
+                    <span class="font-bold text-sm">Other</span>
+                    
+                    <i class="fa-solid fa-chevron-down text-orange-500 text-[10px] group-hover:translate-y-0.5 transition-transform"></i>
+                </div>
+            </div>
+
+            <nav class="hidden lg:flex items-center space-x-12 font-medium text-gray-700 text-[15px]">
+                <a href="corporate.html"><div class="flex items-center space-x-3 hover:text-orange-500 cursor-pointer">
+                    <i class="fa-solid fa-briefcase text-gray-400"></i> <span>Swiggy Corporate</span>
+                </div></a>
+                <a href="search.html"><div class="flex items-center space-x-3 hover:text-orange-500 cursor-pointer">
+                    <i class="fa-solid fa-magnifying-glass text-gray-400"></i> <span>Search</span>
+                </div></a>
+                <a ><div class="flex items-center space-x-3 hover:text-orange-500 cursor-pointer">
+                    <i class="fa-solid fa-percent text-gray-400"></i> 
+                    <span>Offers <sup class="text-orange-500 font-bold text-[9px]">NEW</sup></span>
+                </div></a>
+                <a href="signin.html"><div class="flex items-center space-x-3 hover:text-orange-500 cursor-pointer">
+                    <i class="fa-solid fa-user text-gray-400"></i><span>Sigin</span>
+                </div></a>
+                <a><div class="flex items-center space-x-3 hover:text-orange-500 cursor-pointer">
+                    <i class="fa-solid fa-cart-shopping text-gray-400"></i> <span>Cart</span>
+                </div></a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 py-8">
+        <h2 class="s1">Biryani</h2>
+        <p class="text-[20px] text-black-600 mb-6 font-medium">Taste these delectable classics, delectable biryanis to make your day.</p>
+
+        <div class="flex space-x-3 mb-10 overflow-x-auto pb-2 no-scrollbar">
+            <button class="px-4 py-2 border border-gray-300 rounded-full flex items-center space-x-2 text-sm font-semibold hover:bg-gray-50 transition">
+                <span>Filter</span> <i class="fa-solid fa-sliders text-[10px]"></i>
+            </button>
+            <button class="px-4 py-2 border border-gray-300 rounded-full flex items-center space-x-2 text-sm font-semibold hover:bg-gray-50 transition">
+                <span>Sort By</span> <i class="fa-solid fa-chevron-down text-[10px]"></i>
+            </button>
+            <button class="px-4 py-2 border border-gray-300 rounded-full flex items-center space-x-2 text-sm font-semibold hover:bg-gray-50 transition">
+                <span>10 Mins to Delivery</span>
+            </button>
+
+        </div>
+
+        <h2 class="text-2xl font-black text-gray-900 mb-8 tracking-tight">111 Restaurants to explore</h2>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-8 gap-y-12">
+            
+            <div class="group cursor-pointer transition-transform duration-150 active:scale-95">
+                <div class="relative overflow-hidden rounded-2xl aspect-[4/3] mb-3">
+                    <img src="images/b1.jpg" alt="Food" class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent pt-12 pb-3 px-4">
+                        <span class="text-white font-black text-xl tracking-tighter italic">ITEMS AT ₹119</span>
+                    </div>
+                </div>
+                <div class="px-1">
+                    <h3 class="font-bold text-lg text-gray-800 truncate">Big Bowl</h3>
+                    <div class="flex items-center space-x-1.5 font-bold text-gray-700">
+                        <div class="bg-green-600 text-white rounded-full h-5 w-5 flex items-center justify-center text-[10px]">
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <span class="text-sm">4.0 • 55-65 mins</span>
+                    </div>
+                    <p class="text-gray-500 text-[14px] truncate mt-0.5 font-medium">Chinese, Tibetan, Desserts</p>
+                    <p class="text-gray-500 text-[14px] truncate font-medium">Oden Mall</p>
+                </div>
+            </div>
+            <!------------1------------------------>
+
+            <div class="group cursor-pointer transition-transform duration-150 active:scale-95">
+                <div class="relative overflow-hidden rounded-2xl aspect-[4/3] mb-3">
+                    <img src="images/b2.jpg" alt="food" class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent pt-12 pb-3 px-4">
+                        <span class="text-white font-black text-xl tracking-tighter italic">ITEMS AT ₹99</span>
+                    </div>
+                </div>
+                <div class="px-1">
+                    <h3 class="font-bold text-lg text-gray-800 truncate">1881 Dum House</h3>
+                    <div class="flex items-center space-x-1.5 font-bold text-gray-700">
+                        <div class="bg-green-600 text-white rounded-full h-5 w-5 flex items-center justify-center text-[10px]">
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <span class="text-sm">4.4 • 10-20 mins</span>
+                    </div>
+                    <p class="text-gray-500 text-[14px] truncate mt-0.5 font-medium">North Indian, Biryani, Awadhi</p>
+                    <p class="text-gray-500 text-[14px] truncate font-medium">Mehdipatnam Circle No 12</p>
+                </div>
+            </div>
+            <!------------2------------------------>
+
+            <div class="group cursor-pointer transition-transform duration-150 active:scale-95">
+                <div class="relative overflow-hidden rounded-2xl aspect-[4/3] mb-3">
+                    <img src="images/halim.jpg" alt="Food" class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent pt-12 pb-3 px-4">
+                        <span class="text-white font-black text-xl tracking-tighter italic">BEST SELLER</span>
+                    </div>
+                </div>
+                <div class="px-1">
+                    <h3 class="font-bold text-lg text-gray-800 truncate">Pista House Haleem</h3>
+                    <div class="flex items-center space-x-1.5 font-bold text-gray-700">
+                        <div class="bg-green-600 text-white rounded-full h-5 w-5 flex items-center justify-center text-[10px]">
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <span class="text-sm">4.6 • 40-45 mins</span>
+                    </div>
+                    <p class="text-gray-500 text-[14px] truncate mt-0.5 font-medium">Biryani, Haleem</p>
+                    <p class="text-gray-500 text-[14px] truncate font-medium">Masab Tank</p>
+                </div>
+            </div>
+            <!------------below 1------------------------>
+
+             <div class="group cursor-pointer transition-transform duration-150 active:scale-95">
+                <div class="relative overflow-hidden rounded-2xl aspect-[4/3] mb-3">
+                    <img src="images/b3.jpg" alt="Food" class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent pt-12 pb-3 px-4">
+                        <span class="text-white font-black text-xl tracking-tighter italic">₹577 OFF</span>
+                    </div>
+                </div>
+                <div class="px-1">
+                    <h3 class="font-bold text-lg text-gray-800 truncate">Cafe 555 & Aqueeq Restaurent</h3>
+                    <div class="flex items-center space-x-1.5 font-bold text-gray-700">
+                        <div class="bg-green-600 text-white rounded-full h-5 w-5 flex items-center justify-center text-[10px]">
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <span class="text-sm">4.4 • 40-45 mins</span>
+                    </div>
+                    <p class="text-gray-500 text-[14px] truncate mt-0.5 font-medium">Biryani, Haleem</p>
+                    <p class="text-gray-500 text-[14px] truncate font-medium">Masab Tank</p>
+                </div>
+            </div>
+<!------------2------------------------>
+             <div class="group cursor-pointer transition-transform duration-150 active:scale-95">
+                <div class="relative overflow-hidden rounded-2xl aspect-[4/3] mb-3">
+                    <img src="images/b4.jpg" alt="Food" class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent pt-12 pb-3 px-4">
+                        <span class="text-white font-black text-xl tracking-tighter italic">75% OFF</span>
+                    </div>
+                </div>
+                <div class="px-1">
+                    <h3 class="font-bold text-lg text-gray-800 truncate">Barbeque Nation</h3>
+                    <div class="flex items-center space-x-1.5 font-bold text-gray-700">
+                        <div class="bg-green-600 text-white rounded-full h-5 w-5 flex items-center justify-center text-[10px]">
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <span class="text-sm">3.9 • 50-60 mins</span>
+                    </div>
+                    <p class="text-gray-500 text-[14px] truncate mt-0.5 font-medium">Pasta House Haleem</p>
+                    <p class="text-gray-500 text-[14px] truncate font-medium">Charminar</p>
+                </div>
+            </div>
+            <!------------3------------------------>
+
+             <div class="group cursor-pointer transition-transform duration-150 active:scale-95">
+                <div class="relative overflow-hidden rounded-2xl aspect-[4/3] mb-3">
+                    <img src="images/pista.jpg" alt="Food" class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent pt-12 pb-3 px-4">
+                        <span class="text-white font-black text-xl tracking-tighter italic">BEST SELLER</span>
+                    </div>
+                </div>
+                <div class="px-1">
+                    <h3 class="font-bold text-lg text-gray-800 truncate">Pista House Haleem</h3>
+                    <div class="flex items-center space-x-1.5 font-bold text-gray-700">
+                        <div class="bg-green-600 text-white rounded-full h-5 w-5 flex items-center justify-center text-[10px]">
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <span class="text-sm">4.6 • 40-45 mins</span>
+                    </div>
+                    <p class="text-gray-500 text-[14px] truncate mt-0.5 font-medium">Biryani, Haleem</p>
+                    <p class="text-gray-500 text-[14px] truncate font-medium">Masab Tank</p>
+                </div>
+            </div>
+            <!------------4------------------------>
+
+             <div class="group cursor-pointer transition-transform duration-150 active:scale-95">
+                <div class="relative overflow-hidden rounded-2xl aspect-[4/3] mb-3">
+                    <img src="images/b6.jpg" alt="Food" class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent pt-12 pb-3 px-4">
+                        <span class="text-white font-black text-xl tracking-tighter italic">BEST SELLER</span>
+                    </div>
+                </div>
+                <div class="px-1">
+                    <h3 class="font-bold text-lg text-gray-800 truncate">Biryani house </h3>
+                    <div class="flex items-center space-x-1.5 font-bold text-gray-700">
+                        <div class="bg-green-600 text-white rounded-full h-5 w-5 flex items-center justify-center text-[10px]">
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <span class="text-sm">4.6 • 40-45 mins</span>
+                    </div>
+                    <p class="text-gray-500 text-[14px] truncate mt-0.5 font-medium">Biryani, Haleem</p>
+                    <p class="text-gray-500 text-[14px] truncate font-medium">Masab Tank</p>
+                </div>
+            </div>
+            <!------------5------------------------>
+
+             <div class="group cursor-pointer transition-transform duration-150 active:scale-95">
+                <div class="relative overflow-hidden rounded-2xl aspect-[4/3] mb-3">
+                    <img src="images/b7.jpg" alt="Food" class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent pt-12 pb-3 px-4">
+                        <span class="text-white font-black text-xl tracking-tighter italic">₹550 OFF</span>
+                    </div>
+                </div>
+                <div class="px-1">
+                    <h3 class="font-bold text-lg text-gray-800 truncate">Shash Ghouse Hostel &.......</h3>
+                    <div class="flex items-center space-x-1.5 font-bold text-gray-700">
+                        <div class="bg-green-600 text-white rounded-full h-5 w-5 flex items-center justify-center text-[10px]">
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <span class="text-sm">4.4 • 40-45 mins</span>
+                    </div>
+                    <p class="text-gray-500 text-[14px] truncate mt-0.5 font-medium">Biryani,Chaines,Mughlai,Tanndoor</p>
+                    <p class="text-gray-500 text-[14px] truncate font-medium">Charminar</p>
+                </div>
+            </div>
+            <!------------6------------------------>
+
+             <div class="group cursor-pointer transition-transform duration-150 active:scale-95">
+                <div class="relative overflow-hidden rounded-2xl aspect-[4/3] mb-3">
+                    <img src="images/b8.jpg" alt="Food" class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500"/>
+                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent pt-12 pb-3 px-4">
+                        <span class="text-white font-black text-xl tracking-tighter italic">40% OFF</span>
+                    </div>
+                </div>
+                <div class="px-1">
+                    <h3 class="font-bold text-lg text-gray-800 truncate">Decan Chef</h3>
+                    <div class="flex items-center space-x-1.5 font-bold text-gray-700">
+                        <div class="bg-green-600 text-white rounded-full h-5 w-5 flex items-center justify-center text-[10px]">
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <span class="text-sm">4.2 • 40-45 mins</span>
+                    </div>
+                    <p class="text-gray-500 text-[14px] truncate mt-0.5 font-medium">Biryani, Haleem,Chaines,Mughlai</p>
+                    <p class="text-gray-500 text-[14px] truncate font-medium">Nampally</p>
+                </div>
+            </div>
+<!------------7------------------------>
+             <div class="group cursor-pointer transition-transform duration-150 active:scale-95">
+                <div class="relative overflow-hidden rounded-2xl aspect-[4/3] mb-3">
+                    <img src="images/b9.jpg" alt="Food" class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent pt-12 pb-3 px-4">
+                        <span class="text-white font-black text-xl tracking-tighter italic">₹200 OFF</span>
+                    </div>
+                </div>
+                <div class="px-1">
+                    <h3 class="font-bold text-lg text-gray-800 truncate">Lucky Multicuisine Restraurant</h3>
+                    <div class="flex items-center space-x-1.5 font-bold text-gray-700">
+                        <div class="bg-green-600 text-white rounded-full h-5 w-5 flex items-center justify-center text-[10px]">
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <span class="text-sm">4.1 • 40-50 mins</span>
+                    </div>
+                    <p class="text-gray-500 text-[14px] truncate mt-0.5 font-medium">Biryani,Thandoor,South Indian</p>
+                    <p class="text-gray-500 text-[14px] truncate font-medium">Samajiguda</p>
+                </div>
+            </div>
+<!------------8------------------------>
+             <div class="group cursor-pointer transition-transform duration-150 active:scale-95">
+                <div class="relative overflow-hidden rounded-2xl aspect-[4/3] mb-3">
+                    <img src="images/white rice.jpg" alt="Food" class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent pt-12 pb-3 px-4">
+                        <span class="text-white font-black text-xl tracking-tighter italic">50%</span>
+                    </div>
+                </div>
+                <div class="px-1">
+                    <h3 class="font-bold text-lg text-gray-800 truncate">Tahari House</h3>
+                    <div class="flex items-center space-x-1.5 font-bold text-gray-700">
+                        <div class="bg-green-600 text-white rounded-full h-5 w-5 flex items-center justify-center text-[10px]">
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <span class="text-sm">3.8 • 35-40 mins</span>
+                    </div>
+                    <p class="text-gray-500 text-[14px] truncate mt-0.5 font-medium">Biryani, Hydrabadi</p>
+                    <p class="text-gray-500 text-[14px] truncate font-medium">Mehadiptnam</p>
+                </div>
+            </div>
+<!------------9------------------------>
+             <div class="group cursor-pointer transition-transform duration-150 active:scale-95">
+                <div class="relative overflow-hidden rounded-2xl aspect-[4/3] mb-3">
+                    <img src="images/b9.jpg" alt="Food" class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent pt-12 pb-3 px-4">
+                        <span class="text-white font-black text-xl tracking-tighter italic">₹100</span>
+                    </div>
+                </div>
+                <div class="px-1">
+                    <h3 class="font-bold text-lg text-gray-800 truncate">Grand Hotel</h3>
+                    <div class="flex items-center space-x-1.5 font-bold text-gray-700">
+                        <div class="bg-green-600 text-white rounded-full h-5 w-5 flex items-center justify-center text-[10px]">
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <span class="text-sm">4.3 • 40-45 mins</span>
+                    </div>
+                    <p class="text-gray-500 text-[14px] truncate mt-0.5 font-medium">Biryani,Chinese,Kebabs,tandoor</p>
+                    <p class="text-gray-500 text-[14px] truncate font-medium">Abids</p>
+                </div>
+            </div>
+<!------------10------------------------>
+             <div class="group cursor-pointer transition-transform duration-150 active:scale-95">
+                <div class="relative overflow-hidden rounded-2xl aspect-[4/3] mb-3">
+                    <img src="images/b10.jpg" alt="Food" class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent pt-12 pb-3 px-4">
+                        <span class="text-white font-black text-xl tracking-tighter italic">40% OFF</span>
+                    </div>
+                </div>
+                <div class="px-1">
+                    <h3 class="font-bold text-lg text-gray-800 truncate">Deccan Cheif</h3>
+                    <div class="flex items-center space-x-1.5 font-bold text-gray-700">
+                        <div class="bg-green-600 text-white rounded-full h-5 w-5 flex items-center justify-center text-[10px]">
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <span class="text-sm">4.2 • 30-45 mins</span>
+                    </div>
+                    <p class="text-gray-500 text-[14px] truncate mt-0.5 font-medium">Biryani, Haleem,mMughali,Chinees,.........</p>
+                    <p class="text-gray-500 text-[14px] truncate font-medium">Nampally</p>
+                </div>
+            </div>
+            <!------------11------------------------>
+             <div class="group cursor-pointer transition-transform duration-150 active:scale-95">
+                <div class="relative overflow-hidden rounded-2xl aspect-[4/3] mb-3">
+                    <img src="images/b11.jpg"alt="Food" class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent pt-12 pb-3 px-4">
+                        <span class="text-white font-black text-xl tracking-tighter italic">75%</span>
+                    </div>
+                </div>
+                <div class="px-1">
+                    <h3 class="font-bold text-lg text-gray-800 truncate">Deccan Cheif</h3>
+                    <div class="flex items-center space-x-1.5 font-bold text-gray-700">
+                        <div class="bg-green-600 text-white rounded-full h-5 w-5 flex items-center justify-center text-[10px]">
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <span class="text-sm">4.6 • 20-35 mins</span>
+                    </div>
+                    <p class="text-gray-500 text-[14px] truncate mt-0.5 font-medium">Biryani,Thalis,Home Food</p>
+                    <p class="text-gray-500 text-[14px] truncate font-medium">Mehadipatnam Circle No 12</p>
+                </div>
+            </div>
+            <!------------12------------------------>
+             <div class="group cursor-pointer transition-transform duration-150 active:scale-95">
+                <div class="relative overflow-hidden rounded-2xl aspect-[4/3] mb-3">
+                    <img src="images/b12.jpg" alt="Food" class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent pt-12 pb-3 px-4">
+                        <span class="text-white font-black text-xl tracking-tighter italic">₹125 OFF</span>
+                    </div>
+                </div>
+                <div class="px-1">
+                    <h3 class="font-bold text-lg text-gray-800 truncate">Rice Bowl</h3>
+                    <div class="flex items-center space-x-1.5 font-bold text-gray-700">
+                        <div class="bg-green-600 text-white rounded-full h-5 w-5 flex items-center justify-center text-[10px]">
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <span class="text-sm">4.3 • 30-45 mins</span>
+                    </div>
+                    <p class="text-gray-500 text-[14px] truncate mt-0.5 font-medium">South Indian</p>
+                    <p class="text-gray-500 text-[14px] truncate font-medium">Himayath Nagar</p>
+                </div>
+            </div>
+            <!------------13------------------------>
+             <div class="group cursor-pointer transition-transform duration-150 active:scale-95">
+                <div class="relative overflow-hidden rounded-2xl aspect-[4/3] mb-3">
+                    <img src="images/b13.jpg" alt="Food" class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent pt-12 pb-3 px-4">
+                        <span class="text-white font-black text-xl tracking-tighter italic">50% OFF</span>
+                    </div>
+                </div>
+                <div class="px-1">
+                    <h3 class="font-bold text-lg text-gray-800 truncate">Zaiqa-E-Gulabarga Tahari House</h3>
+                    <div class="flex items-center space-x-1.5 font-bold text-gray-700">
+                        <div class="bg-green-600 text-white rounded-full h-5 w-5 flex items-center justify-center text-[10px]">
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <span class="text-sm">4.3 • 30-45 mins</span>
+                    </div>
+                    <p class="text-gray-500 text-[14px] truncate mt-0.5 font-medium">Biryani,Dessert</p>
+                    <p class="text-gray-500 text-[14px] truncate font-medium">Banjara Hills</p>
+                </div>
+            </div>
+            <!------------14------------------------>
+             <div class="group cursor-pointer transition-transform duration-150 active:scale-95">
+                <div class="relative overflow-hidden rounded-2xl aspect-[4/3] mb-3">
+                    <img src="images/b6.jpg" alt="Food" class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent pt-12 pb-3 px-4">
+                        <span class="text-white font-black text-xl tracking-tighter italic">40% OFF</span>
+                    </div>
+                </div>
+                <div class="px-1">
+                    <h3 class="font-bold text-lg text-gray-800 truncate">Deccan Cheif</h3>
+                    <div class="flex items-center space-x-1.5 font-bold text-gray-700">
+                        <div class="bg-green-600 text-white rounded-full h-5 w-5 flex items-center justify-center text-[10px]">
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <span class="text-sm">4.2 • 30-45 mins</span>
+                    </div>
+                    <p class="text-gray-500 text-[14px] truncate mt-0.5 font-medium">Biryani, Haleem,Mughali,Chinees,.........</p>
+                    <p class="text-gray-500 text-[14px] truncate font-medium">Nampally</p>
+                </div>
+            </div>
+            <!------------15------------------------>
+             <div class="group cursor-pointer transition-transform duration-150 active:scale-95">
+                <div class="relative overflow-hidden rounded-2xl aspect-[4/3] mb-3">
+                    <img src="images/b14.jpg" alt="Food" class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500"/>
+                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent pt-12 pb-3 px-4">
+                        <span class="text-white font-black text-xl tracking-tighter italic">75% OFF</span>
+                    </div>
+                </div>
+                <div class="px-1">
+                    <h3 class="font-bold text-lg text-gray-800 truncate">Dum safari Biryani</h3>
+                    <div class="flex items-center space-x-1.5 font-bold text-gray-700">
+                        <div class="bg-green-600 text-white rounded-full h-5 w-5 flex items-center justify-center text-[10px]">
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <span class="text-sm">4.3 • 40-45 mins</span>
+                    </div>
+                    <p class="text-gray-500 text-[14px] truncate mt-0.5 font-medium">Biryani,Hydarabadi,Kebabs,North..</p>
+                    <p class="text-gray-500 text-[14px] truncate font-medium">ABIDS</p>
+                </div>
+            </div>
+            <!------------16------------------------>
+             <div class="group cursor-pointer transition-transform duration-150 active:scale-95">
+                <div class="relative overflow-hidden rounded-2xl aspect-[4/3] mb-3">
+                    <img src="images/b15.jpg" alt="Food" class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent pt-12 pb-3 px-4">
+                        <span class="text-white font-black text-xl tracking-tighter italic">₹166 OFF</span>
+                    </div>
+                </div>
+                <div class="px-1">
+                    <h3 class="font-bold text-lg text-gray-800 truncate">Itrninaan Matka Biryani-Slow....</h3>
+                    <div class="flex items-center space-x-1.5 font-bold text-gray-700">
+                        <div class="bg-green-600 text-white rounded-full h-5 w-5 flex items-center justify-center text-[10px]">
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <span class="text-sm">4.3 • 20-30 mins</span>
+                    </div>
+                    <p class="text-gray-500 text-[14px] truncate mt-0.5 font-medium">Biryani,Mughali.</p>
+                    <p class="text-gray-500 text-[14px] truncate font-medium">Mehadiptnam Circle No 12</p>
+                </div>
+            </div>
+            <!------------17------------------------>
+             <div class="group cursor-pointer transition-transform duration-150 active:scale-95">
+                <div class="relative overflow-hidden rounded-2xl aspect-[4/3] mb-3">
+                    <img src="images/b16.jpg" alt="Food" class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500"/>
+                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent pt-12 pb-3 px-4">
+                        <span class="text-white font-black text-xl tracking-tighter italic">75%</span>
+                    </div>
+                </div>
+                <div class="px-1">
+                    <h3 class="font-bold text-lg text-gray-800 truncate">UBQ-Meals,Thalis & Bowls</h3>
+                    <div class="flex items-center space-x-1.5 font-bold text-gray-700">
+                        <div class="bg-green-600 text-white rounded-full h-5 w-5 flex items-center justify-center text-[10px]">
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <span class="text-sm">4.5 • 50-55 mins</span>
+                    </div>
+                    <p class="text-gray-500 text-[14px] truncate mt-0.5 font-medium">Narth Indian, Kebabs,Barbeuse,...</p>
+                    <p class="text-gray-500 text-[14px] truncate font-medium">AbDS</p>
+                </div>
+            </div>
+            <!------------18------------------------>
+             <div class="group cursor-pointer transition-transform duration-150 active:scale-95">
+                <div class="relative overflow-hidden rounded-2xl aspect-[4/3] mb-3">
+                    <img src="images/b17.jpg" alt="Food" class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent pt-12 pb-3 px-4">
+                        <span class="text-white font-black text-xl tracking-tighter italic">75% OFF</span>
+                    </div>
+                </div>
+                <div class="px-1">
+                    <h3 class="font-bold text-lg text-gray-800 truncate">ZAZA Mughal Biryani</h3>
+                    <div class="flex items-center space-x-1.5 font-bold text-gray-700">
+                        <div class="bg-green-600 text-white rounded-full h-5 w-5 flex items-center justify-center text-[10px]">
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <span class="text-sm">3.7 • 30-45 mins</span>
+                    </div>
+                    <p class="text-gray-500 text-[14px] truncate mt-0.5 font-medium">Biryani,Awodhi</p>
+                    <p class="text-gray-500 text-[14px] truncate font-medium">Mahadiptnam Circle 12</p>
+                </div>
+            </div>
+            <!------------19------------------------>
+             <div class="group cursor-pointer transition-transform duration-150 active:scale-95">
+                <div class="relative overflow-hidden rounded-2xl aspect-[4/3] mb-3">
+                    <img src="images/b18.jpg" alt="Food" class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent pt-12 pb-3 px-4">
+                        <span class="text-white font-black text-xl tracking-tighter italic">75% OFF</span>
+                    </div>
+                </div>
+                <div class="px-1">
+                    <h3 class="font-bold text-lg text-gray-800 truncate">Paradise Biryani</h3>
+                    <div class="flex items-center space-x-1.5 font-bold text-gray-700">
+                        <div class="bg-green-600 text-white rounded-full h-5 w-5 flex items-center justify-center text-[10px]">
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <span class="text-sm">4.2 • 45-50 mins</span>
+                    </div>
+                    <p class="text-gray-500 text-[14px] truncate mt-0.5 font-medium">Biryani,Kerbabs,Narth Indian,...</p>
+                    <p class="text-gray-500 text-[14px] truncate font-medium">GUDMALKAPUR</p>
+                </div>
+            </div>
+            <!------------20------------------------>
+             <div class="group cursor-pointer transition-transform duration-150 active:scale-95">
+                <div class="relative overflow-hidden rounded-2xl aspect-[4/3] mb-3">
+                    <img src="images/b19.jpg"alt="Food" class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500"/>
+                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent pt-12 pb-3 px-4">
+                        <span class="text-white font-black text-xl tracking-tighter italic">30% OFF</span>
+                    </div>
+                </div>
+                <div class="px-1">
+                    <h3 class="font-bold text-lg text-gray-800 truncate">Prince Hotel</h3>
+                    <div class="flex items-center space-x-1.5 font-bold text-gray-700">
+                        <div class="bg-green-600 text-white rounded-full h-5 w-5 flex items-center justify-center text-[10px]">
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <span class="text-sm">3.7 • 30-45 mins</span>
+                    </div>
+                    <p class="text-gray-500 text-[14px] truncate mt-0.5 font-medium">Biryani, Chinees,Narth Indian</p>
+                    <p class="text-gray-500 text-[14px] truncate font-medium">Mehadiptnam</p>
+                </div>
+            </div>
+            <!------------21------------------------>
+             <div class="group cursor-pointer transition-transform duration-150 active:scale-95">
+                <div class="relative overflow-hidden rounded-2xl aspect-[4/3] mb-3">
+                    <img src="images/b20.jpg" alt="Food" class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent pt-12 pb-3 px-4">
+                        <span class="text-white font-black text-xl tracking-tighter italic">₹200 OFF</span>
+                    </div>
+                </div>
+                <div class="px-1">
+                    <h3 class="font-bold text-lg text-gray-800 truncate">Rowdy Reddy Birayani</h3>
+                    <div class="flex items-center space-x-1.5 font-bold text-gray-700">
+                        <div class="bg-green-600 text-white rounded-full h-5 w-5 flex items-center justify-center text-[10px]">
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <span class="text-sm">3.4 • 40-50 mins</span>
+                    </div>
+                    <p class="text-gray-500 text-[14px] truncate mt-0.5 font-medium">Biryani,Kebabs,Mughlai,Luknowi,....</p>
+                    <p class="text-gray-500 text-[14px] truncate font-medium">Abids</p>
+                </div>
+            </div>
+            <!------------22------------------------>
+             <div class="group cursor-pointer transition-transform duration-150 active:scale-95">
+                <div class="relative overflow-hidden rounded-2xl aspect-[4/3] mb-3">
+                    <img src="images/b21.jpg" alt="Food" class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent pt-12 pb-3 px-4">
+                        <span class="text-white font-black text-xl tracking-tighter italic">₹150 OFF</span>
+                    </div>
+                </div>
+                <div class="px-1">
+                    <h3 class="font-bold text-lg text-gray-800 truncate">Santhoshi Dhaba</h3>
+                    <div class="flex items-center space-x-1.5 font-bold text-gray-700">
+                        <div class="bg-green-600 text-white rounded-full h-5 w-5 flex items-center justify-center text-[10px]">
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <span class="text-sm">4.2 • 30-45 mins</span>
+                    </div>
+                    <p class="text-gray-500 text-[14px] truncate mt-0.5 font-medium">Biryani,Chinees,Narth Indian</p>
+                    <p class="text-gray-500 text-[14px] truncate font-medium">Begum Bojor</p>
+                </div>
+            </div>
+            <!------------23------------------------>
+             <div class="group cursor-pointer transition-transform duration-150 active:scale-95">
+                <div class="relative overflow-hidden rounded-2xl aspect-[4/3] mb-3">
+                    <img src="images/b22.jpg" alt="Food" class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent pt-12 pb-3 px-4">
+                        <span class="text-white font-black text-xl tracking-tighter italic">₹550 OFF</span>
+                    </div>
+                </div>
+                <div class="px-1">
+                    <h3 class="font-bold text-lg text-gray-800 truncate">Meridian Restaurent</h3>
+                    <div class="flex items-center space-x-1.5 font-bold text-gray-700">
+                        <div class="bg-green-600 text-white rounded-full h-5 w-5 flex items-center justify-center text-[10px]">
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <span class="text-sm">4.4 •45-50 mins</span>
+                    </div>
+                    <p class="text-gray-500 text-[14px] truncate mt-0.5 font-medium">Biryani, Haleem,Mughali,Chinees,.........</p>
+                    <p class="text-gray-500 text-[14px] truncate font-medium">Panjagutta</p>
+                </div>
+            </div>
+            <!------------23------------------------>
+             <div class="group cursor-pointer transition-transform duration-150 active:scale-95">
+                <div class="relative overflow-hidden rounded-2xl aspect-[4/3] mb-3">
+                    <img src="images/b23.jpg" alt="Food" class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent pt-12 pb-3 px-4">
+                        <span class="text-white font-black text-xl tracking-tighter italic">60% OFF</span>
+                    </div>
+                </div>
+                <div class="px-1">
+                    <h3 class="font-bold text-lg text-gray-800 truncate">Imperrial MultiCuisine Restaurent</h3>
+                    <div class="flex items-center space-x-1.5 font-bold text-gray-700">
+                        <div class="bg-green-600 text-white rounded-full h-5 w-5 flex items-center justify-center text-[10px]">
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <span class="text-sm">4.2 • 30-45 mins</span>
+                    </div>
+                    <p class="text-gray-500 text-[14px] truncate mt-0.5 font-medium">Biryani, Haleem,Chenees,Narth Indian,Kebabs,...........</p>
+                    <p class="text-gray-500 text-[14px] truncate font-medium">Redhills</p>
+                </div>
+            </div>
+            <!------------24------------------------>
+             <div class="group cursor-pointer transition-transform duration-150 active:scale-95">
+                <div class="relative overflow-hidden rounded-2xl aspect-[4/3] mb-3">
+                    <img src="images/b24.jpg" alt="Food" class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent pt-12 pb-3 px-4">
+                        <span class="text-white font-black text-xl tracking-tighter italic">40% OFF</span>
+                    </div>
+                </div>
+                <div class="px-1">
+                    <h3 class="font-bold text-lg text-gray-800 truncate">Veg Darbar by Behrouz Biryani</h3>
+                    <div class="flex items-center space-x-1.5 font-bold text-gray-700">
+                        <div class="bg-green-600 text-white rounded-full h-5 w-5 flex items-center justify-center text-[10px]">
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <span class="text-sm">4.1 • 30-45 mins</span>
+                    </div>
+                    <p class="text-gray-500 text-[14px] truncate mt-0.5 font-medium">Biryani,Narth Indian,Kebabs,...</p>
+                    <p class="text-gray-500 text-[14px] truncate font-medium">Abids</p>
+                </div>
+            </div>
+            <!------------25------------------------>
+             <div class="group cursor-pointer transition-transform duration-150 active:scale-95">
+                <div class="relative overflow-hidden rounded-2xl aspect-[4/3] mb-3">
+                    <img src="images/b25.jpg" alt="Food" class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent pt-12 pb-3 px-4">
+                        <span class="text-white font-black text-xl tracking-tighter italic">75% OFF</span>
+                    </div>
+                </div>
+                <div class="px-1">
+                    <h3 class="font-bold text-lg text-gray-800 truncate">ITC Master Chef Creations</h3>
+                    <div class="flex items-center space-x-1.5 font-bold text-gray-700">
+                        <div class="bg-green-600 text-white rounded-full h-5 w-5 flex items-center justify-center text-[10px]">
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <span class="text-sm">4.4 • 30-45 mins</span>
+                    </div>
+                    <p class="text-gray-500 text-[14px] truncate mt-0.5 font-medium">Biryani,Narth Indian,Kebabs,rols,..</p>
+                    <p class="text-gray-500 text-[14px] truncate font-medium">Mehadiptnam</p>
+                </div>
+            </div>
+            <!------------26------------------------>
+             <div class="group cursor-pointer transition-transform duration-150 active:scale-95">
+                <div class="relative overflow-hidden rounded-2xl aspect-[4/3] mb-3">
+                    <img src="images/b26.jpg" alt="Food" class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent pt-12 pb-3 px-4">
+                        <span class="text-white font-black text-xl tracking-tighter italic">₹200 OFF</span>
+                    </div>
+                </div>
+                <div class="px-1">
+                    <h3 class="font-bold text-lg text-gray-800 truncate">The Biryani Life</h3>
+                    <div class="flex items-center space-x-1.5 font-bold text-gray-700">
+                        <div class="bg-green-600 text-white rounded-full h-5 w-5 flex items-center justify-center text-[10px]">
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <span class="text-sm">4.2 • 30-45 mins</span>
+                    </div>
+                    <p class="text-gray-500 text-[14px] truncate mt-0.5 font-medium">Biryani,Mughlai,Lucknow,....</p>
+                    <p class="text-gray-500 text-[14px] truncate font-medium">Abids</p>
+                </div>
+            </div>
+            <!------------27------------------------>
+             <div class="group cursor-pointer transition-transform duration-150 active:scale-95">
+                <div class="relative overflow-hidden rounded-2xl aspect-[4/3] mb-3">
+                    <img src="images/b5.jpg" alt="Food" class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent pt-12 pb-3 px-4">
+                        <span class="text-white font-black text-xl tracking-tighter italic">₹500 OFF</span>
+                    </div>
+                </div>
+                <div class="px-1">
+                    <h3 class="font-bold text-lg text-gray-800 truncate">Chef Biryani Since 1973</h3>
+                    <div class="flex items-center space-x-1.5 font-bold text-gray-700">
+                        <div class="bg-green-600 text-white rounded-full h-5 w-5 flex items-center justify-center text-[10px]">
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <span class="text-sm">4.4 • 30-45 mins</span>
+                    </div>
+                    <p class="text-gray-500 text-[14px] truncate mt-0.5 font-medium">Biryani,Chinees,Narth Indian,Kebabs.........</p>
+                    <p class="text-gray-500 text-[14px] truncate font-medium">Basheerbagh</p>
+                </div>
+            </div>
+            <!------------28------------------------>
+             <div class="group cursor-pointer transition-transform duration-150 active:scale-95">
+                <div class="relative overflow-hidden rounded-2xl aspect-[4/3] mb-3">
+                    <img src="images/b28.jpg" alt="Food" class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent pt-12 pb-3 px-4">
+                        <span class="text-white font-black text-xl tracking-tighter italic">₹200 OFF</span>
+                    </div>
+                </div>
+                <div class="px-1">
+                    <h3 class="font-bold text-lg text-gray-800 truncate">Honest Bowl</h3>
+                    <div class="flex items-center space-x-1.5 font-bold text-gray-700">
+                        <div class="bg-green-600 text-white rounded-full h-5 w-5 flex items-center justify-center text-[10px]">
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <span class="text-sm">3.8 • 50-60 mins</span>
+                    </div>
+                    <p class="text-gray-500 text-[14px] truncate mt-0.5 font-medium">Narth Indian,High Protein,Biryani,..</p>
+                    <p class="text-gray-500 text-[14px] truncate font-medium">Abids</p>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+</body>
+</html>

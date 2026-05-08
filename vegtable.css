@@ -1,0 +1,168 @@
+body{
+margin:0;
+font-family:Arial;
+background:#f6f7f9;
+margin-left:200px;
+margin-right: 200px;
+}
+
+/* HEADER */
+.header{
+display:flex;
+justify-content:space-between;
+padding:15px 30px;
+background:white;
+border-bottom:1px solid #eee;
+}
+
+.search-icon{
+cursor:pointer;
+}
+
+/* LAYOUT */
+.container{
+display:flex;
+}
+
+/* SIDEBAR */
+.sidebar{
+width:230px;
+height:90vh;
+overflow-y:auto;
+border-right:1px solid #eee;
+background:#f6f7f9;
+}
+
+.menu{
+text-align:center;
+padding:20px;
+cursor:pointer;
+}
+
+.menu img{
+width:55px;
+}
+
+.menu p{
+font-size:14px;
+}
+
+.menu.active{
+background:white;
+border-left:4px solid #e91e63;
+}
+
+/* CONTENT */
+.content{
+flex:1;
+padding:30px;
+}
+
+/* FILTER */
+.filters button{
+padding:8px 15px;
+border:1px solid #ddd;
+border-radius:10px;
+background:white;
+margin-right:10px;
+cursor:pointer;
+}
+
+.active-btn{
+color:#ff5722;
+font-weight:bold;
+}
+
+/* CHIPS */
+.chips{
+margin-top:15px;
+}
+
+.chips span{
+padding:7px 14px;
+border:1px solid #ddd;
+border-radius:20px;
+margin-right:10px;
+background:white;
+}
+
+/* PRODUCTS */
+.products{
+margin-top:30px;
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:30px;
+}
+
+/* CARD */
+.card{
+background:white;
+padding:15px;
+border-radius:12px;
+position:relative;
+}
+
+.card img{
+width:120px;
+display:block;
+margin:auto;
+}
+
+/* ADD BUTTON */
+.add-btn{
+position:absolute;
+top:10px;
+right:10px;
+border:2px solid #2874f0;
+background:white;
+color:#2874f0;
+border-radius:6px;
+cursor:pointer;
+}
+
+/* TEXT */
+.time{
+font-size:12px;
+color:#888;
+}
+
+.desc{
+font-size:13px;
+color:#777;
+}
+
+.offer{
+color:green;
+font-size:13px;
+}
+
+.price{
+margin-top:5px;
+}
+
+.old{
+text-decoration:line-through;
+color:#aaa;
+}
+
+/* DELIVERY */
+.delivery{
+position:fixed;
+bottom:0;
+width:100%;
+background:white;
+border-top:1px solid #ddd;
+padding:12px;
+text-align:center;
+font-weight:bold;
+}
+button
+{
+    background-color:white;
+    border: none;
+    font-size: 20px;
+}
+#searchInput
+{
+    border: white;
+}

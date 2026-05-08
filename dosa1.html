@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Swiggy Clone | Dosa Search</title>
+    <link rel="stylesheet" href="dosa1.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="bg-white text-gray-800 font-sans">
+
+    <nav class="sticky top-0 z-50 bg-white shadow-sm border-b px-10 py-4 flex items-center justify-between">
+        <div class="flex items-center space-x-8">
+            <img src="images/logo1.png" alt="Logo" class="h-10">
+            <div class="text-sm font-bold border-b-2 border-black pb-1 cursor-pointer">Other <i class="fas fa-chevron-down text-orange-500 ml-1"></i></div>
+        </div>
+
+        <div class="flex items-center space-x-10 font-semibold text-gray-600">
+            <div class="hover:text-orange-500 cursor-pointer"><i class="fas fa-briefcase mr-2"></i> Swiggy Corporate</div>
+            <div class="hover:text-orange-500 cursor-pointer"><i class="fas fa-search mr-2"></i> Search</div>
+            <div class="hover:text-orange-500 cursor-pointer flex items-center">
+                <i class="fas fa-percentage mr-2"></i> Offers <span class="ml-1 text-[10px] text-orange-500 font-bold align-top">NEW</span>
+            </div>
+            <div class="hover:text-orange-500 cursor-pointer"><i class="fas fa-life-ring mr-2"></i> Help</div>
+            <div class="hover:text-orange-500 cursor-pointer"><i class="fas fa-user mr-2"></i> Sign In</div>
+            <div onclick="openPayment()" class="hover:text-orange-500 cursor-pointer flex items-center text-green-600">
+                <i class="fas fa-shopping-bag mr-2"></i> Cart <span class="ml-1 bg-green-600 text-white text-xs px-2 py-0.5 rounded-sm">2</span>
+            </div>
+            <div class="cart">
+                🛒 Cart (<span id="cart-count">0</span>)
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto p-8">
+        <h1 class="text-3xl font-extrabold mb-1">Dosa</h1>
+        <p class="text-gray-500 mb-6">Satisfy your cravings for South Indian breakfast with these crispy & buttery Dosas.</p>
+
+        <div class="flex space-x-3 mb-8 overflow-x-auto pb-2">
+            <button class="border rounded-full px-4 py-2 flex items-center text-sm font-medium hover:bg-gray-100">Filter <i class="fas fa-sliders-h ml-2"></i></button>
+            <button class="border rounded-full px-4 py-2 flex items-center text-sm font-medium hover:bg-gray-100">Sort By <i class="fas fa-chevron-down ml-2"></i></button>
+            <button class="border rounded-full px-4 py-2 text-sm font-medium text-orange-600 bg-orange-50">10 Mins Delivery</button>
+            <button class="border rounded-full px-4 py-2 text-sm font-medium hover:bg-gray-100">Ratings 4.0+</button>
+            <button class="border rounded-full px-4 py-2 text-sm font-medium hover:bg-gray-100">Pure Veg</button>
+            <button class="border rounded-full px-4 py-2 text-sm font-medium hover:bg-gray-100">Cost For Two <i class="fas fa-chevron-down ml-2"></i></button>
+        </div>
+        <h2 class="title">116 Restaurants to explore</h2>
+        
+        <section class="restaurants">
+            
+            <!-- CARD 1 -->
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d">
+                <div class="offer">ITEMS AT ₹49</div>
+                <div class="info">
+                    <h3>Royal Tiffin Centre</h3>
+                    <p>⭐ 4.4 • 40-45 mins</p>
+                    <p>Banjara Hills</p>
+                    <button onclick="addCart()">Add</button>
+                </div>
+            </div>
+            <!-- CARD 2 -->
+             <div class="card">
+                <img src="">
+                <div class="offer">50% OFF</div>
+                <div class="info">
+                    <h3>Millet Express</h3>
+                    <p>⭐ 4.2 • 40-50 mins</p>
+                    <p>Himayatnagar</p>
+                    <button onclick="addCart()">Add</button>
+                </div>
+            </div>
+
+
+            <!-- CARD 3 -->
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1630383249896-424e482df921?auto=format&fit=crop&w=500&q=80">
+                <div class="info">
+                    <h3>Hotel Sitara Grand</h3>
+                    <p>⭐ 4.2 • 35-40 mins</p>
+                    <p>Banjara Hills</p>
+                    <button onclick="addCart()">Add</button>
+                </div>
+            </div>
+
+
+            <!-- CARD 4 -->
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=500&q=80">
+                <div class="offer">₹150 OFF ABOVE ₹699</div>
+                <div class="info">
+                    <h3>Shero Home Food</h3>
+                    <p>⭐ 4.3 • 45-50 mins</p>
+                    <p>Banjara Hills</p>
+                    <button onclick="addCart()">Add</button>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!---------------------------SCRIPT-------------------------->
+    <script>
+    let count = 0;
+    function addCart(){
+        count++;
+        
+        document.getElementById("cart-count").innerText = count;
+        
+        }</script>
+</body>
+</html>
+
+
+

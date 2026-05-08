@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login • Instagram</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #ffffff;
+            overflow: hidden;
+        }
+
+        .login-container {
+            display: flex;
+            height: 100vh;
+            width: 100%;
+        }
+
+        /* --- LEFT SIDE: THE ARTWORK --- */
+        .brand-section {
+            flex: 1.1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 60px;
+        }
+
+        .brand-logo { width: 175px; margin-bottom: 30px; align-self: flex-start; margin-left: 15%; }
+
+        .headline {
+            font-size: 44px;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 30px;
+            max-width: 500px;
+            color: #000;
+        }
+
+        .gradient-text {
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .floating-stories {
+            width: 100%;
+            max-width: 450px;
+            filter: drop-shadow(0 20px 30px rgba(0,0,0,0.1));
+        }
+
+        /* --- RIGHT SIDE: THE FORM --- */
+        .form-section {
+            flex: 0.9;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border-left: 1px solid #efefef;
+        }
+
+        .login-box {
+            width: 100%;
+            max-width: 350px;
+            padding: 20px;
+        }
+
+        .login-box h2 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 25px;
+            color: #262626;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 10px 8px;
+            background: #fafafa;
+            border: 1px solid #dbdbdb;
+            border-radius: 4px;
+            margin-bottom: 10px;
+            font-size: 12px;
+        }
+
+        .input-field:focus { border-color: #a8a8a8; outline: none; }
+
+        .btn-login {
+            width: 100%;
+            background-color: rgba(0, 149, 246, 0.3); /* Faded initially */
+            color: white;
+            border: none;
+            padding: 8px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: not-allowed;
+            margin: 10px 0 20px;
+            transition: background-color 0.3s;
+        }
+
+        /* Active state for button */
+        .btn-login.active {
+            background-color: rgba(0, 149, 246, 1);
+            cursor: pointer;
+        }
+
+        .divider-text { color: #8e8e8e; font-size: 12px; margin: 15px 0; }
+
+        .fb-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            color: #385185;
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 14px;
+            border: 1px solid #dbdbdb;
+            padding: 10px;
+            border-radius: 25px;
+            margin-bottom: 15px;
+        }
+
+        .create-btn {
+            display: block;
+            text-align: center;
+            color: #0095f6;
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 14px;
+            border: 1px solid #0095f6;
+            padding: 10px;
+            border-radius: 25px;
+        }
+
+        .meta-footer { margin-top: 50px; width: 60px; opacity: 0.5; }
+
+        /* --- MOBILE --- */
+        @media (max-width: 850px) {
+            .brand-section { display: none; }
+            .form-section { border: none; flex: 1; }
+        }
+        /* Footer Styles */
+    footer {
+        margin-top: 50px;
+        padding: 40px 20px;
+        text-align: center;
+    }
+    .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+        margin-bottom: 20px;
+    }
+    .footer-links a {
+        color: #737373;
+        text-decoration: none;
+        font-size: 12px;
+    }
+    .copyright {
+        color: #737373;
+        font-size: 12px;
+        text-transform: uppercase;
+    }
+    </style>
+</head>
+<body>
+
+<div class="login-container">
+    <div class="brand-section">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/e/e7/Instagram_logo_2016.svg" class="brand-logo" alt="Instagram">
+        <h1 class="headline">See everyday moments from your <span class="gradient-text">close friends.</span></h1>
+        <img src="images/login.webp" class="floating-stories">
+    </div>
+
+    <div class="form-section">
+        <div class="login-box">
+            <h2>Log into Instagram</h2>
+            <input type="text" id="userInput" class="input-field" placeholder="Mobile number, username or email">
+            <input type="password" id="passInput" class="input-field" placeholder="Password">
+            
+            <button id="loginBtn" class="btn-login" disabled>Log in</button>
+            
+            <a href="#" style="font-size: 12px; color: #00376b; display: block; text-align: center; margin-bottom: 30px; text-decoration: none;">Forgot password?</a>
+
+            <a href="#" class="fb-btn">Log in with Facebook</a>
+            <a href="#" class="create-btn">Create new account</a>
+
+            <center><img src="https://upload.wikimedia.org/wikipedia/commons/7/7b/Meta_Platforms_Inc._logo.svg" class="meta-footer"></center>
+        </div>
+    </div>
+</div>
+<footer>
+        <div class="footer-links">
+            <a href="#">Meta</a> <a href="about.html">About</a> <a href="#">Blog</a> <a href="#">Jobs</a> 
+            <a href="help.html">Help</a> <a href="#">API</a> <a href="privacy.html">Privacy</a> <a href="terms.html">Terms</a>
+            <a href="#">Location </a> <a href="instagram.html">Instagram lite</a> <a href="#">Meta AI</a> <a href="#">Threads</a>
+        </div>
+        <div class="copyright">
+            English (UK) &nbsp; © 2026 Instagram from Meta
+        </div>
+</footer>
+
+<script>
+    
+    const user = document.getElementById('userInput');
+    const pass = document.getElementById('passInput');
+    const btn = document.getElementById('loginBtn');
+
+    function checkInputs() {
+        // Requirements: User field not empty AND password at least 6 characters
+        if (user.value.length > 0 && pass.value.length >= 6) {
+            btn.classList.add('active');
+            btn.disabled = false;
+        } else {
+            btn.classList.remove('active');
+            btn.disabled = true;
+        }
+    }
+
+    // Monitor typing
+    user.addEventListener('input', checkInputs);
+    pass.addEventListener('input', checkInputs);
+
+    // Handle the "Login Success" click
+    btn.addEventListener('click', () => {
+        // Simple visual feedback
+        btn.innerText = "Logging in...";
+        btn.style.opacity = "0.7";
+
+        // Simulate a 1-second network delay before "logging in"
+        setTimeout(() => {
+            alert('Login Successful! Redirecting to Swiggy India profile...');
+            
+            /* If you have the profile code in a separate file named 'profile.html', 
+               use this line:
+               window.location.href = 'profile.html'; 
+            */
+        }, 1000);
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Swiggy Dineout Clone</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="dineout.css">
+</head>
+<body>
+
+<header>
+    <div class="nav-left">
+        <img src="images/logo1.png" class="logo" alt="Swiggy" width="50px" height="50px">
+        <button class="location-btn" id="locBtn">
+            <i class="fa-solid fa-location-arrow icon-orange"></i>
+            <span class="loc-text">Setup your precise location</span>
+            <i class="fa-solid fa-chevron-down"></i>
+        </button>
+    </div>
+
+    <div class="search-container">
+        <div class="search-input-wrapper">
+            <input type="text" id="searchInput" placeholder="Search for restaurant and food">
+            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+        </div>
+        
+        <div id="search-dropdown" class="dropdown">
+            <div class="dropdown-header">Showing results for <strong>Dineout</strong></div>
+            <div class="menu-item"><i class="fa-solid fa-shop"></i> Jai Ki Rasoi Se</div>
+            <div class="menu-item"><i class="fa-duotone fa-solid fa-house"></i> Pa Se Pizza</div>
+            <div class="menu-item"><i class="fa-solid fa-store"></i> Chai Lije Mazey Se Pije</div>
+            <div class="menu-item"><i class="fa-solid fa-shop"></i> Dil Se Khana</div>
+            <div class="menu-item"><i class="fa-solid fa-shop"></i> Sesame</div>
+        </div>
+    </div>
+
+    <a href="index.html"><div class="user-profile">
+         <i class="fa-solid fa-user"></i>
+    </div></a>
+</header>
+
+<div id="location-dropdown" class="dropdown location-box">
+    <div class="search-input-wrapper" style="margin-bottom: 15px;">
+        <i class="fa-solid fa-location-arrow icon-orange"></i>
+        <input type="text" placeholder="Search for area, street name...">
+    </div>
+    <div class="menu-item orange-bold">
+        <i class="fa-solid fa-location-crosshairs"></i> Locate me using GPS
+    </div>
+</div>
+
+<main>
+    <section class="hero-section">
+        <div class="hero-content">
+            <div class="dineout-tag"><i class="fa-solid fa-utensils"></i> Dineout</div>
+            <h1>Explore Top Dining Out <br> Restaurants in Hyderabad</h1>
+        </div>
+    </section>
+        <!---------------------------------RESARENT SECTION---------------------------->
+    <section class="grid-section">
+        <div class="main-filters">
+            <button class="filter-pill">Filter <i class="fa-solid fa-sliders"></i></button>
+            <button class="filter-pill">Sort By ⌵</button>
+            <button class="filter-pill">Book a table</button>
+            <button class="filter-pill">Rating 4.0+</button>
+            <button class="filter-pill">Pure Veg</button>
+        </div>
+
+        <div class="restaurant-grid">
+            
+            <div class="restaurant-card" id="card1">
+                <div class="card-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=400&q=80" class="card-img active" alt="Chaitanya 1">
+                    <img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=400&q=80" class="card-img" alt="Chaitanya 2">
+                    <img src="images/halim.jpg" class="card-img" alt="chaitanya 3">
+                    <div class="card-rating">4.8 ★</div>
+                </div>
+                <div class="card-info">
+                    <div class="card-meta">North Indian • South Indian <span class="card-cost">₹1000 for two</span></div>
+                    <div class="card-name">Chaitanya Food Court</div>
+                    <div class="card-address">Banjara Hills, Hyderabad</div>
+                    <div class="card-table"><i class="fa-regular fa-calendar-days"></i> Table booking</div>
+                </div>
+                <div class="card-tags">
+                    <div class="tag-primary">% Flat 35% off on pre-booking <span class="tag-count">+4 more</span></div>
+                    <div class="tag-secondary">Up to 10% off with bank offers</div>
+                    <div class="tag-promo">Get extra ₹200 off using FLAT200</div>
+                </div>
+            </div>
+
+            <div class="restaurant-card" id="card2">
+                <div class="card-image-wrapper">
+                    <img src="images/t1.jpg" class="card-img active" alt="Rayalaseema 1">
+                    <img src="images/b1.jpg" class="card-img" alt="Rayalaseema 2">
+                    <img src="images/r1.jpg" class="card-img" alt="Rayalaseema 3">
+                    <div class="card-rating">3.8 ★</div>
+                </div>
+                <div class="card-info">
+                    <div class="card-meta">Andhra • South Indian <span class="card-cost">₹1200 for two</span></div>
+                    <div class="card-name">Rayalaseema Ruchulu</div>
+                    <div class="card-address">Hotel Royal Residency, Banjara Hills</div>
+                    <div class="card-table"><i class="fa-regular fa-calendar-days"></i> Table booking</div>
+                </div>
+                <div class="card-tags">
+                    <div class="tag-primary">% Flat 15% off on pre-booking <span class="tag-count">+2 more</span></div>
+                    <div class="tag-secondary">Up to 10% off with bank offers</div>
+                </div>
+            </div>
+
+            <div class="restaurant-card" id="card3">
+                <div class="card-image-wrapper">
+                    <img src="images/r3.jpg" class="card-img active" alt="Ishtaa 1">
+                    <img src="images/t2.jpg" class="card-img" alt="Ishtaa 2">
+                    <img src="images/s1.jpg" class="card-img" alt="Ishtaa 3">
+                    <div class="card-rating rating-green">4.6 ★</div>
+                </div>
+                <div class="card-info">
+                    <div class="card-meta">North Indian • South Indian <span class="card-cost">₹1200 for two</span></div>
+                    <div class="card-name">Ishtaa - Pure Veg</div>
+                    <div class="card-address">Basheerbagh, Hyderabad</div>
+                    <div class="card-table"><i class="fa-regular fa-calendar-days"></i> Table booking</div>
+                </div>
+                <div class="card-tags">
+                    <div class="tag-primary">Up to 10% off with bank offers</div>
+                    <div class="tag-secondary">Get extra 10% off using SAVE150UPI</div>
+                </div>
+            </div>
+            <!--------------4------------------------->
+            <div class="restaurant-card" id="card4">
+                <div class="card-image-wrapper">
+                    <img src="images/b2.jpg" class="card-img active" alt="Ishtaa 1">
+                    <img src="images/s2.jpg" class="card-img" alt="Ishtaa 2">
+                    <img src="images/t4.jpg" class="card-img" alt="Ishtaa 3">
+                    <div class="card-rating rating-green">4.4 ★</div>
+                </div>
+                <div class="card-info">
+                    <div class="card-meta">North Indian • South Indian <span class="card-cost">₹1200 for two</span></div>
+                    <div class="card-name">Rasa by Ashoka</div>
+                    <div class="card-address">Best westarn Ashoka Hotel,Lakadi-ka-pul, Hyderabad</div>
+                    <div class="card-table"><i class="fa-regular fa-calendar-days"></i> Table booking</div>
+                </div>
+                <div class="card-tags">
+                    <div class="tag-primary">% Flat 25% off on pre-booking<span class="tag-count">+1 more</span></div>
+                    <div class="tag-secondary">Up to 10% off with bank offers</div>
+                    <div class="tag-promo">Get extra 5% off using TRYNEW</div>
+                </div>
+            </div>
+             <!--------------5------------------------->
+            <div class="restaurant-card" id="card5">
+                <div class="card-image-wrapper">
+                    <img src="images/r7.jpg" class="card-img active" alt="Ishtaa 1">
+                    <img src="images/t7.jpg" class="card-img" alt="Ishtaa 2">
+                    <img src="images/b10.jpg" class="card-img" alt="Ishtaa 3">
+                    <div class="card-rating rating-green">4.5 ★</div>
+                </div>
+                <div class="card-info">
+                    <div class="card-meta">North Indian • Chinese <span class="card-cost">₹1200 for two</span></div>
+                    <div class="card-name">Ambalchi Tadka by the Altruist</div>
+                    <div class="card-address">Abids, Hyderabad</div>
+                    <div class="card-table"><i class="fa-regular fa-calendar-days"></i> Table booking</div>
+                </div>
+                <div class="card-tags">
+                    <div class="tag-primary">Up to 25% off  on pre-boking<span class="tag-count">+1 more</span></div>
+                    <div class="tag-secondary">up to 10% off with banks offers </div>
+                </div>
+            </div>
+             <!--------------6------------------------->
+            <div class="restaurant-card" id="card6">
+                <div class="card-image-wrapper">
+                    <img src="images/r7.jpg" class="card-img active" alt="Ishtaa 1">
+                    <img src="images/b12.jpg" class="card-img" alt="Ishtaa 2">
+                    <img src="images/p2.jpg" class="card-img" alt="Ishtaa 3">
+                    <div class="card-rating rating-green">4.0 ★</div>
+                </div>
+                <div class="card-info">
+                    <div class="card-meta">North Indian •Chinees <span class="card-cost">₹1200 for two</span></div>
+                    <div class="card-name">Dine Hill</div>
+                    <div class="card-address">Masab Tanks, Hyderabad</div>
+                    <div class="card-table"><i class="fa-regular fa-calendar-days"></i> Table booking</div>
+                </div>
+                <div class="card-tags">
+                    <div class="tag-secondary">up to 10% off with bank offers</div>
+                </div>
+            </div>
+             <!--------------7------------------------->
+            <div class="restaurant-card" id="card7">
+                <div class="card-image-wrapper">
+                    <img src="images/b14.jpg" class="card-img active" alt="Ishtaa 1">
+                    <img src="images/p3.jpg" class="card-img" alt="Ishtaa 2">
+                    <img src="images/t8.jpg" class="card-img" alt="Ishtaa 3">
+                    <div class="card-rating rating-green">4.1 ★</div>
+                </div>
+                <div class="card-info">
+                    <div class="card-meta">North Indian • Chinees <span class="card-cost">₹1000 for two</span></div>
+                    <div class="card-name">Ishtaa - Pure Veg</div>
+                    <div class="card-address">Basheerbagh,Doshi Suare, Hyderabad</div>
+                    <div class="card-table"><i class="fa-regular fa-calendar-days"></i> Table booking</div>
+                </div>
+                <div class="card-tags">
+                    <div class="tag-primary">flat 10% off with bank offers <span class="tag-count">+1 more</span></div>
+                    <div class="tag-secondary">Up to 10% off with bank offers</div>
+                </div>
+            </div>
+             <!--------------8------------------------->
+            <div class="restaurant-card" id="card8">
+                <div class="card-image-wrapper">
+                    <img src="images/p16.jpg" class="card-img active" alt="Ishtaa 1">
+                    <img src="images/b16.jpg" class="card-img" alt="Ishtaa 2">
+                    <img src="images/r5.jpg" class="card-img" alt="Ishtaa 3">
+                    <div class="card-rating rating-green">3.1 ★</div>
+                </div>
+                <div class="card-info">
+                    <div class="card-meta">North Indian • South Indian <span class="card-cost">₹500for two</span></div>
+                    <div class="card-name">Amays Food court</div>
+                    <div class="card-address">Abids, Hyderabad</div>
+                    <div class="card-table"><i class="fa-regular fa-calendar-days"></i> Table booking</div>
+                </div>
+                <div class="card-tags">
+                    <div class="tag-primary">Flat 10% off an Pre-booking <span class="tag-count">+3 more</span></div>
+                    <div class="tag-secondary">upto  10% off with bank offers </div>
+                    <div class="tag-promo">Get extra 10% off using TRYNEW</div>
+                </div>
+            </div>
+             <!--------------9------------------------->
+            <div class="restaurant-card" id="card9">
+                <div class="card-image-wrapper">
+                    <img src="images/p11.jpg" class="card-img active" alt="Ishtaa 1">
+                    <img src="images/b11.jpg" class="card-img" alt="Ishtaa 2">
+                    <img src="images/s2.jpg" class="card-img" alt="Ishtaa 3">
+                    <div class="card-rating rating-green">4.2 ★</div>
+                </div>
+                <div class="card-info">
+                    <div class="card-meta">North Indian • South Indian <span class="card-cost">₹1200 for two</span></div>
+                    <div class="card-name">Bikanervala</div>
+                    <div class="card-address">Banjara Hills, Hyderabad</div>
+                    <div class="card-table"><i class="fa-regular fa-calendar-days"></i> Table booking</div>
+                </div>
+                <div class="card-tags">
+                    <div class="tag-primary">Flat 10% off an pre-booking<span class="tag-count">+1 more</span></div>
+                    <div class="tag-secondary">up to 10% off with bank offers</div>
+                </div>
+            </div>
+             <!--------------10------------------------->
+            <div class="restaurant-card" id="card10">
+                <div class="card-image-wrapper">
+                    <img src="images/p14.jpg" class="card-img active" alt="Ishtaa 1">
+                    <img src="images/r12.jpg" class="card-img" alt="Ishtaa 2">
+                    <img src="images/p13.jpg" class="card-img" alt="Ishtaa 3">
+                    <div class="card-rating rating-green">5.0 ★</div>
+                </div>
+                <div class="card-info">
+                    <div class="card-meta">North Indian • South Indian <span class="card-cost">₹2000 for two</span></div>
+                    <div class="card-name">Barbeque Nation</div>
+                    <div class="card-address">City pizza Building , Hyderabad</div>
+                    <div class="card-table"><i class="fa-regular fa-calendar-days"></i> Table booking</div>
+                </div>
+                <div class="card-tags">
+                    <div class="tag-primary">Flat 10% off an pre-booking<span class="tag-count">+1 more</span></div>
+                    <div class="tag-secondary">Up to 10% off with bank offers</div>
+                </div>
+            </div>
+             <!--------------11------------------------->
+            <div class="restaurant-card" id="card11">
+                <div class="card-image-wrapper">
+                    <img src="images/t12.jpg" class="card-img active" alt="Ishtaa 1">
+                    <img src="images/b11.jpg" class="card-img" alt="Ishtaa 2">
+                    <img src="images/r12.jpg" class="card-img" alt="Ishtaa 3">
+                    <div class="card-rating rating-green">3.6 ★</div>
+                </div>
+                <div class="card-info">
+                    <div class="card-meta">North Indian •Mughlai <span class="card-cost">₹1800 for two</span></div>
+                    <div class="card-name">place Heights</div>
+                    <div class="card-address">Triveni Complex, Hyderabad</div>
+                    <div class="card-table"><i class="fa-regular fa-calendar-days"></i> Table booking</div>
+                </div>
+                <div class="card-tags">
+                    <div class="tag-primary">Flat 30% off an pre-booking<span class="tag-count">+5 more</span></div>
+                    <div class="tag-secondary">Up to 10% off with bank offers</div>
+                </div>
+            </div>
+             <!--------------12------------------------->
+            <div class="restaurant-card" id="card12">
+                <div class="card-image-wrapper">
+                    <img src="images/b19.jpg" class="card-img active" alt="Ishtaa 1">
+                    <img src="images/t12.jpg" class="card-img" alt="Ishtaa 2">
+                    <img src="images/r9.jpg" class="card-img" alt="Ishtaa 3">
+                    <div class="card-rating rating-green">3.8 ★</div>
+                </div>
+                <div class="card-info">
+                    <div class="card-meta">Bar Food• South Indian <span class="card-cost">₹1000 for two</span></div>
+                    <div class="card-name">Eagles Bar and Restarent-Level3</div>
+                    <div class="card-address">Sri Venkateshwara Hotel,Lakdi-ka-pul, Hyderabad</div>
+                    <div class="card-table"><i class="fa-regular fa-calendar-days"></i> Table booking</div>
+                </div>
+                <div class="card-tags">
+                    <div class="tag-primary">Flat 20% off an pre-booking<span class="tag-count">+1 more</span></div>
+                    <div class="tag-secondary">Up to 10% off with bank offers</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="show-more-container">
+            <button class="show-more-btn">
+                    Show more <i class="fa-solid fa-chevron-down"></i>
+            </button>
+        </div>
+    </section>
+    <section class="about-dineout">
+    <div class="description-card">
+        <p id="description-text">
+            Discover the best restaurants near you and elevate your dining out experience with <strong>Swiggy Dineout</strong>! 
+            Whether you're planning a cozy date night, a family gathering, or just craving a casual meal with friends, 
+            Swiggy Dineout offers a seamless way to explore a variety of restaurants that cater to every taste, mood, and occasion. 
+            From elegant fine dining establishments to casual cafés and local favourites, there’s something for everyone. 
+            No matter what you’re in the mood for – be it a gourmet feast, hearty comfort food, or delicious vegetarian options – 
+            <strong>Swiggy Dineout</strong> ensures a dining experience that’s convenient and enjoyable....
+        </p>
+        <button class="see-more-link" id="toggleDescription">
+            See more <i class="fa-solid fa-chevron-down"></i>
+        </button>
+    </div>
+</section>
+
+    <!---------------------------APP DOWNLOAD start---------------------->
+    <section class="app-section">
+
+        <div class="app-container">
+
+            <div class="left">
+
+                <div class="logo">
+                    <img src="images/logo1.png" width="50px">
+                    <span class="s1">Swiggy</span>
+                </div>
+                    <h1>Get the Swiggy App now!</h1>
+                    <p>For best offers and discounts curated specially for you.</p>
+            </div>        
+
+            <div class="right">
+                <img class="phone" src="images/app.jpeg">
+            </div>
+            
+        </div>
+
+    </section>
+<!---------------------------APP DOWNLOAD end ---------------------->
+
+<!-- ----------------------------CITIES SECTION ------------------------------------->
+<section class="cities">
+    <div class="container">
+
+<!-- FOOD DELIVERY -->
+    <h2>Cities with food delivery</h2>
+    <div class="grid">
+
+        <div class="box">Order food online in Bangalore</div>
+        <div class="box">Order food online in Gurgaon</div>
+        <div class="box">Order food online in Hyderabad</div>
+        <div class="box">Order food online in Delhi</div>
+
+        <div class="box">Order food online in Mumbai</div>
+        <div class="box">Order food online in Pune</div>
+        <div class="box">Order food online in Kolkata</div>
+        <div class="box">Order food online in Chennai</div>
+
+        <div class="box">Order food online in Ahmedabad</div>
+        <div class="box">Order food online in Chandigarh</div>
+        <div class="box">Order food online in Jaipur</div>
+
+        <div class="box-show">Show More ▼</div>
+    </div>
+
+
+<!-- GROCERY DELIVERY -->
+    <h2 class="second">Cities with grocery delivery</h2>
+
+    <div class="grid">
+        
+        <div class="box">Order grocery delivery in Bangalore</div>
+        <div class="box">Order grocery delivery in Gurgaon</div>
+        <div class="box">Order grocery delivery in Hyderabad</div>
+        <div class="box">Order grocery delivery in Delhi</div>
+
+        <div class="box">Order grocery delivery in Mumbai</div>
+        <div class="box">Order grocery delivery in Pune</div>
+        <div class="box">Order grocery delivery in Kolkata</div>
+        <div class="box">Order grocery delivery in Chennai</div>
+
+        <div class="box">Order grocery delivery in Ahmedabad</div>
+        <div class="box">Order grocery delivery in Chandigarh</div>
+        <div class="box">Order grocery delivery in Jaipur</div>
+
+        <div class="box-show">Show More ▼</div>
+
+    </div>
+</section>
+</main>
+<!----------------------FOOTER SECTION------------------------------>
+    <footer class="footer">
+
+<div class="footer-container">
+
+<!-- Logo -->
+<div class="footer-logo">
+<img src="images/Swiggy_Logo.png">
+<p class="s2">© 2025 Swiggy Limited</p>
+</div>
+
+<!-- Company -->
+<div class="footer-column">
+<h3>Company</h3>
+<ul>
+<li>About Us</li>
+<li>Swiggy Corporate</li>
+<li>Careers</li>
+<li>Team</li>
+<li>Swiggy One</li>
+<li>Swiggy Instamart</li>
+<li>Swiggy Dineout</li>
+<li>Minis</li>
+<li>Pyng</li>
+</ul>
+</div>
+
+<!-- Contact -->
+<div class="footer-column">
+<h3>Contact us</h3>
+<ul>
+<li>Help & Support</li>
+<li>Partner With Us</li>
+<li>Ride With Us</li>
+</ul>
+
+<h3 class="legal">Legal</h3>
+<ul>
+<li>Terms & Conditions</li>
+<li>Cookie Policy</li>
+<li>Privacy Policy</li>
+</ul>
+</div>
+
+<!-- Cities -->
+<div class="footer-column">
+<h3>Available in:</h3>
+<ul>
+<li>Bangalore</li>
+<li>Gurgaon</li>
+<li>Hyderabad</li>
+<li>Delhi</li>
+<li>Mumbai</li>
+<li>Pune</li>
+</ul>
+
+<select>
+<option>685 cities</option>
+</select>
+</div>
+
+<!-- Life at Swiggy -->
+<div class="footer-column">
+<h3>Life at Swiggy</h3>
+<ul>
+<li>Explore With Swiggy</li>
+<li>Swiggy News</li>
+<li>Snackables</li>
+</ul>
+
+<h3>Social Links</h3>
+
+<div class="social-icons">
+<i class="fab fa-linkedin"></i>
+<i class="fab fa-instagram"></i>
+<i class="fab fa-facebook-f"></i>
+<i class="fab fa-pinterest"></i>
+<i class="fab fa-twitter"></i>
+</div>
+
+</div>
+
+</div>
+
+<hr>
+
+<!-- Bottom Section -->
+<div class="footer-bottom">
+
+<div class="s3"><p>For better experience, download the Swiggy app now</p></div>
+
+<div class="app-buttons">
+<img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg">
+</div>
+
+</div>
+
+</footer>
+
+
+
+
+
+
+            <!-------------------------JAVASCRIPT----------------------------------->
+<script>
+    const locBtn = document.getElementById('locBtn');
+const locDropdown = document.getElementById('location-dropdown');
+const searchInput = document.getElementById('searchInput');
+const searchDropdown = document.getElementById('search-dropdown');
+
+// 1. Click Location -> Open Image 2
+locBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    locDropdown.classList.toggle('show');
+    searchDropdown.classList.remove('show');
+});
+
+// 2. Click Search Input -> Open Image 3
+searchInput.addEventListener('click', (e) => {
+    e.stopPropagation();
+    searchDropdown.classList.toggle('show');
+    locDropdown.classList.remove('show');
+});
+
+// 3. Click anywhere else -> Back to Image 1 (Hide menus)
+document.addEventListener('click', () => {
+    locDropdown.classList.remove('show');
+    searchDropdown.classList.remove('show');
+});
+
+// Prevent dropdown closing when clicking inside them
+[locDropdown, searchDropdown].forEach(el => {
+    el.addEventListener('click', (e) => e.stopPropagation());
+});
+
+
+// restarent section 
+// Function to handle the slideshow for a specific card container
+function startCardSlideshow(cardId) {
+    const card = document.getElementById(cardId);
+    const images = card.querySelectorAll('.card-img');
+    let currentIndex = 0;
+
+    // Start interval
+    setInterval(() => {
+        // Remove 'active' class from current image
+        images[currentIndex].classList.remove('active');
+
+        // Calculate next index
+        currentIndex = (currentIndex + 1) % images.length;
+
+        // Add 'active' class to next image
+        images[currentIndex].classList.add('active');
+    }, 4000); // 4000ms = 4 seconds
+}
+
+// When the DOM content is fully loaded
+document.addEventListener('DOMContentLoaded', () => {
+    // Start slideshow for all three example cards
+    startCardSlideshow('card1');
+    startCardSlideshow('card2');
+    startCardSlideshow('card3');
+    startCardSlideshow('card4');
+    startCardSlideshow('card5');
+    startCardSlideshow('card6');
+    startCardSlideshow('card7');
+    startCardSlideshow('card8');
+    startCardSlideshow('card9');
+    startCardSlideshow('card10');
+    startCardSlideshow('card11');
+    startCardSlideshow('card12');
+});
+
+</script>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food App UI Mockup</title>
+    <style>
+        /* General Reset */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Grotter', sans-serif, Arial; }
+        body { background-color: #fff; padding-top: 80px; }
+
+        /* Navigation Bar */
+        header {
+            position: fixed; top: 0; width: 100%; height: 80px;
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 10%; background: #fff; box-shadow: 0 15px 40px -20px rgba(40,44,63,.15);
+            z-index: 1000;
+        }
+        a
+        {
+            border: none;
+            text-decoration: none;
+        }
+        .nav-left { display: flex; align-items: center; gap: 30px;  }
+        .logo { width: 50px; cursor: pointer; }
+        .location { font-size: 14px; font-weight: bold; border-bottom: 2px solid #3d4152; padding-bottom: 2px; border: none; outline: none}
+        .nav-right { display: flex; gap: 40px; list-style: none; font-weight: 500; color: #3d4152; font-size: 16px; border: none;outline: none}
+        .nav-right li { cursor: pointer; display: flex; align-items: center; gap: 8px;border: none; outline: none}
+        .nav-right li:hover { color: #fc8019; border: none;}
+
+        /* Search Section */
+        .container { width: 75%; margin: 50px auto; }
+        .search-box {
+            position: relative; width: 100%; margin-bottom: 40px;
+            border: 1px solid #d3d3d3; border-radius: 4px;
+        }
+        #searchInput {
+            width: 100%; padding: 15px 20px; border: none; outline: none;
+            font-size: 16px; color: #686b78;
+        }
+        .search-icon {
+            position: absolute; right: 20px; top: 50%;
+            transform: translateY(-50%); color: #686b78; cursor: pointer;
+        }
+
+        /* Cuisine Section */
+        .cuisine-title { font-size: 24px; font-weight: 800; color: #282c3f; margin-bottom: 30px; }
+        .cuisine-grid {
+            display: flex; gap: 20px; overflow-x: auto;
+            scrollbar-width: none; /* Firefox */
+        }
+        .cuisine-grid::-webkit-scrollbar { display: none; } /* Chrome/Safari */
+
+        .cuisine-item {
+            text-align: center; min-width: 90px; transition: transform 0.2s;
+            cursor: pointer; animation: fadeIn 0.4s ease;
+        }
+        .cuisine-item:hover { transform: scale(1.05); }
+        .cuisine-item img {
+            width: 80px; height: 80px; border-radius: 50%;
+            object-fit: cover; margin-bottom: 8px;
+        }
+        .cuisine-item p { font-size: 14px; color: #686b78; font-weight: 500; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-left">
+            <img src="images/logo1.png" class="logo" alt="Logo">
+            <span class="location">Other <span style="color:#fc8019">▼</span></span>
+        </div>
+        <ul class="nav-right">
+            <a href="corporate.html"><li>💼 Swiggy Corporate</li></a>
+            <a href="search.html"><li style="color:#fc8019">🔍 Search</li></a>
+            <a href=""><li>🉐 Offers <small style="color:#fc8019; font-size: 10px;">NEW</small></li></a>
+            <a href="help.html"><li>❓ Help</li></a>
+            <a href="signin.html"><li>👤 Sign In</li></a>
+            <li>🛒 Cart</li>
+        </ul>
+    </header>
+
+    <div class="container">
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Search for restaurants and food" oninput="filterCuisines()">
+            <span class="search-icon">🔍</span>
+        </div>
+
+        <h2 class="cuisine-title" id="heading">Popular Cuisines</h2>
+        <div class="cuisine-grid" id="grid">
+            </div>
+    </div>
+
+    <script>
+       const foodData = [
+            { name: "Biryani", img: "https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/PC_Mweb/Biryani.png" },
+            { name: "Rolls", img: "https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/PC_Mweb/Rolls.png" },
+            { name: "Pizzas", img: "https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/PC_Mweb/Pizza.png" },
+            { name: "Dosa", img: "https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/PC_Mweb/Dosa.png" },
+            { name: "Vada", img: "https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/PC_Mweb/Vada.png" },
+            { name: "Chinese", img: "https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/PC_Mweb/Chinese.png" },
+            { name: "South Indian", img: "https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/PC_Mweb/South%20Indian.png" },
+            { name: "Salad", img: "https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/PC_Mweb/Salad.png" },
+            { name: "Burger", img: "https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/PC_Mweb/Burger.png" },
+            { name: "Noodles", img: "https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/PC_Mweb/Noodles.png" },
+            { name: "Pasta", img: "https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/PC_Mweb/Pasta.png" },
+            { name: "Cake", img: "https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/PC_Mweb/Cake.png" },
+            { name: "Pastry", img: "https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/PC_Mweb/Pastry.png" },
+            { name: "Tea", img: "https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/PC_Mweb/Tea.png" },
+            { name: "Coffee", img: "https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/PC_Mweb/Coffee.png" },
+            { name: "Upma", img: "https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/PC_Mweb/Upma.png" }
+        ];
+
+        function render(data) {
+            const grid = document.getElementById('grid');
+            grid.innerHTML = data.map(item => `
+                <div class="cuisine-item">
+                    <img src="${item.img}" alt="${item.name}">
+                    <p>${item.name}</p>
+                </div>
+            `).join('');
+        }
+
+        function filterCuisines() {
+            const val = document.getElementById('searchInput').value.toLowerCase();
+            const heading = document.getElementById('heading');
+            const filtered = foodData.filter(item => item.name.toLowerCase().includes(val));
+            
+            heading.innerText = val ? `Searching for "${val}"` : "Popular Cuisines";
+            render(filtered);
+        }
+
+        // Initial Load
+        render(foodData);
+    </script>
+</body>
+</html>

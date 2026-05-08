@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Swiggy Pizza Page</title>
+<link rel="stylesheet" href="pizza.css">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Grot10:wght@400;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <header class="header">
+
+        <div class="logo">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/1/13/Swiggy_logo.png">
+            <span class="location">Other ▾</span>
+        </div>
+
+        <nav class="menu">
+            <a href="corporate.html">Swiggy Corporate</a>
+            <a href="search.html">Search</a>
+            <a href="#">Offers</a>
+            <a href="help.html">Help</a>
+            <a href="signin.html">Sign In</a>
+            <a href="#">Cart (<span id="cart">0</span>)</a>
+        </nav>
+
+    </header>
+
+    <section class="title">
+
+    <h1>Pizza</h1>
+    <p>Cheesilicious pizzas to make every day extraordinary.</p>
+
+    </section>
+    
+    <div class="filters">
+        <button>Filter</i></button>
+        <button>Sort By</button>
+        <button>10 Mins Delivery</button>
+
+    </div>
+
+    <h2 class="explore">Restaurants to explore</h2>
+
+    <section class="restaurants">
+
+    <!-- CARD 1 -->
+
+        <div class="card">
+
+        <div class="image-box">
+
+            <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591">
+            <span class="offer">50% OFF</span>
+            <button class="add" onclick="addCart()">ADD</button>
+        </div>
+        <h3>Onesta</h3>
+        <p class="rating">⭐ 3.6 • 45-50 mins</p>
+        <p>Italian, Desserts, Pizzas</p>
+        <p>Banjara Hills</p>
+    </div>
+
+
+
+<!-- CARD 2 -->
+    <div class="card">
+        <div class="image-box">
+            <img src="https://images.pexels.com/photos/958549/pexels-photo-958549.jpeg">
+            <span class="offer">ITEMS AT ₹89</span>
+            <button class="add" onclick="addCart()">ADD</button>
+        </div>
+        <h3>MS Mandi and Shawarma</h3>
+        <p class="rating">⭐ 4.1 • 45-50 mins</p>
+        <p>Indian, Arabian</p>
+        <p>Charminar</p>
+    </div>
+
+
+
+<!-- CARD 3 -->
+
+    <div class="card">
+        <div class="image-box">
+            <img src="https://images.unsplash.com/photo-1604382355076-af4b0eb60143">
+            <span class="offer">ITEMS AT ₹79</span>
+            <button class="add" onclick="addCart()">ADD</button>
+
+        </div>
+        <h3>Famous Munchies Rasoi</h3>
+        <p class="rating">⭐ 4.3 • 45-50 mins</p>
+        <p>Pizzas, Burgers</p>
+        <p>Padmarao Nagar</p>
+    </div>
+
+
+
+<!-- CARD 4 -->
+    <div class="card">
+        <div class="image-box">
+            <img src="https://images.unsplash.com/photo-1593560708920-61dd98c46a4e">
+            <span class="offer">65% OFF UPTO ₹130</span>
+            <button class="add" onclick="addCart()">ADD</button>
+        </div>
+        <h3>Crusto's Pizza</h3>
+        <p class="rating">⭐ 4.2 • 55-65 mins</p>
+        <p>Pizzas, Italian</p>
+        <p>Banjara Hills</p>
+    </div>
+    <!-- CARD 5 -->
+    <div class="card">
+        <div class="image-box">
+            <img  src="https://images.pexels.com/photos/958545/pexels-photo-958545.jpeg">
+            <span class="offer">65% OFF UPTO ₹130</span>
+            <button class="add" onclick="addCart()">ADD</button>
+        </div>
+        <h3>Yummy Bee</h3>
+        <p class="rating">⭐ 4.4 • 55-65 mins</p>
+        <p>Cakes,Desserts,Beakery,Pizza...</p>
+        <p>Himayath Nagar</p>
+    </div>
+     <!-- CARD 6 -->
+    <div class="card">
+        <div class="image-box">
+            <img src="https://images.unsplash.com/photo-1620374645498-af6bd681a0bd">
+            <span class="offer">65% OFF UPTO ₹329</span>
+            <button class="add" onclick="addCart()">ADD</button>
+        </div>
+        <h3> Pizza Hut</h3>
+        <p class="rating">⭐ 4.3 • 55-65 mins</p>
+        <p>Pizzas, Italian</p>
+        <p>Banjara Hills</p>
+    </div>
+     <!-- CARD 7 -->
+    <div class="card">
+        <div class="image-box">
+            <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38">
+            <span class="offer">65% OFF UPTO ₹130</span>
+            <button class="add" onclick="addCart()">ADD</button>
+        </div>
+        <h3>Crusto's Pizza</h3>
+        <p class="rating">⭐ 4.2 • 55-65 mins</p>
+        <p>Pizzas</p>
+        <p>Kairatabad</p>
+    </div>
+     <!-- CARD 8 -->
+    <div class="card">
+        <div class="image-box">
+            <img src="https://images.pexels.com/photos/958550/pexels-photo-958550.jpeg">
+            <span class="offer">ITEMS AT ₹39</span>
+            <button class="add" onclick="addCart()">ADD</button>
+        </div>
+        <h3>Crusto's Pizza</h3>
+        <p class="rating">⭐ 4.2 • 55-65 mins</p>
+        <p>Pizzas, Italian,pastas,Deserts,...</p>
+        <p>Banjara Hills</p>
+    </div>
+     <!-- CARD 9 -->
+    <div class="card">
+        <div class="image-box">
+            <img src="images/p6.jpg">
+            <span class="offer">ITEMS AT ₹130</span>
+            <button class="add" onclick="addCart()">ADD</button>
+        </div>
+        <h3>Crusto's Pizza</h3>
+        <p class="rating">⭐ 4.3 • 20-30 mins</p>
+        <p>Pizzas, Italian,pastas,Deserts,..</p>
+        <p>MehadiPatnam circle No 12</p>
+    </div>
+     <!-- CARD 10 -->
+    <div class="card">
+        <div class="image-box">
+            <img src="https://images.pexels.com/photos/958551/pexels-photo-958551.jpeg">
+            <span class="offer">20% OFF UPTO ₹50</span>
+            <button class="add" onclick="addCart()">ADD</button>
+        </div>
+        <h3>Crusto's Pizza</h3>
+        <p class="rating">⭐ 4.4 • 55-45 mins</p>
+        <p>Pizzas, Italian,Fast food,Burgers</p>
+        <p>Banjara Hills</p>
+    </div>
+     <!-- CARD 11 -->
+    <div class="card">
+        <div class="image-box">
+            <img src="images/p1.jpg">
+            <span class="offer"> OFF ABOVE ₹999 </span>
+            <button class="add" onclick="addCart()">ADD</button>
+        </div>
+        <h3>Crusto's Pizza</h3>
+        <p class="rating">⭐ 4.2 • 55-65 mins</p>
+        <p>Pizzas, Italian,Deserts,Mexicon</p>
+        <p>Jubly Hills</p>
+    </div>
+     <!-- CARD 12 -->
+    <div class="card">
+        <div class="image-box">
+            <img src="images/p10.jpg">
+            <span class="offer">ITEMS AT ₹129</span>
+            <button class="add" onclick="addCart()">ADD</button>
+        </div>
+        <h3>LeanCurst Pizza-thinCrust...</h3>
+        <p class="rating">⭐ 4.3 • 20-30 mins</p>
+        <p>Pizzas, Italian,Desserts</p>
+        <p>Secendrabad</p>
+    </div>
+     <!-- CARD 13 -->
+    <div class="card">
+        <div class="image-box">
+            <img src="https://images.pexels.com/photos/704569/pexels-photo-704569.jpeg">
+            <span class="offer">ITEMS ₹129</span>
+            <button class="add" onclick="addCart()">ADD</button>
+        </div>
+        <h3>MOJO pIzza-2X Toppings</h3>
+        <p class="rating">⭐ 4.5 • 20-30 mins</p>
+        <p>Pizzas, fast Food,Italian</p>
+        <p>Mehadiptanam</p>
+    </div>
+     <!-- CARD 15 -->
+    <div class="card">
+        <div class="image-box">
+            <img src="https://images.pexels.com/photos/3026808/pexels-photo-3026808.jpeg">
+            <span class="offer">65% OFF UPTO ₹130</span>
+            <button class="add" onclick="addCart()">ADD</button>
+        </div>
+        <h3>Crusto's Pizza</h3>
+        <p class="rating">⭐ 4.2 • 55-65 mins</p>
+        <p>Pizzas, Italian</p>
+        <p>Banjara Hills</p>
+    </div>
+     <!-- CARD 17 -->
+    <div class="card">
+        <div class="image-box">
+            <img src="https://images.pexels.com/photos/1566837/pexels-photo-1566837.jpeg">
+            <span class="offer">ITEMS AT ₹99</span>
+            <button class="add" onclick="addCart()">ADD</button>
+        </div>
+        <h3>Ai Balk</h3>
+        <p class="rating">⭐ 4.2 • 55-65 mins</p>
+        <p>Pizzas, Italian</p>
+        <p>Nampally</p>
+    </div>
+     <!-- CARD 18 -->
+    <div class="card">
+        <div class="image-box">
+            <img src="https://images.pexels.com/photos/842571/pexels-photo-842571.jpeg">
+            <span class="offer">40% OFF UPTO ₹99  </span>
+            <button class="add" onclick="addCart()">ADD</button>
+        </div>
+        <h3>Firangi bake</h3>
+        <p class="rating">⭐ 4.1 • 40-65 mins</p>
+        <p>Pizzas, Italian, Pastas,Mixican..</p>
+        <p>abids</p>
+    </div>
+     <!-- CARD 19 -->
+    <div class="card">
+        <div class="image-box">
+            <img src="https://images.pexels.com/photos/376464/pexels-photo-376464.jpeg">
+            <span class="offer">ITEM AT ₹89</span>
+            <button class="add" onclick="addCart()">ADD</button>
+        </div>
+        <h3>MS Mandi and Shawarma</h3>
+        <p class="rating">⭐ 4.1 • 55-65 mins</p>
+        <p>Pizzas, Italian,indian,Lebaness,Beverage..</p>
+        <p>Charminar</p>
+    </div>
+     <!-- CARD 20 -->
+    <div class="card">
+        <div class="image-box">
+            <img src="https://images.pexels.com/photos/1435907/pexels-photo-1435907.jpeg">
+            <span class="offer">65% OFF UPTO ₹130</span>
+            <button class="add" onclick="addCart()">ADD</button>
+        </div>
+        <h3>Oilo - The Wood fored Pizzeria</h3>
+        <p class="rating">⭐ 4.3 • 55-65 mins</p>
+        <p>Pizzas,Burger, Italian</p>
+        <p>Himayat Nagar</p>
+    </div>
+     <!-- CARD 21 -->
+    <div class="card">
+        <div class="image-box">
+            <img src="https://images.pexels.com/photos/315755/pexels-photo-315755.jpeg">
+            <span class="offer">65% OFF UPTO ₹130</span>
+            <button class="add" onclick="addCart()">ADD</button>
+        </div>
+        <h3>Crusto's Pizza</h3>
+        <p class="rating">⭐ 4.2 • 55-65 mins</p>
+        <p>Pizzas, Italian</p>
+        <p>Banjara Hills</p>
+    </div>
+     <!-- CARD 22 -->
+    <div class="card">
+        <div class="image-box">
+            <img src="https://images.pexels.com/photos/2233729/pexels-photo-2233729.jpeg">
+            <span class="offer">45% OFF UPTO ₹110</span>
+            <button class="add" onclick="addCart()">ADD</button>
+        </div>
+        <h3>Firangi Bake</h3>
+        <p class="rating">⭐ 4.2 • 55-65 mins</p>
+        <p>Pizzas, Italian,Burger,...</p>
+        <p>Banjara Hills</p>
+    </div>
+     <!-- CARD 23 -->
+    <div class="card">
+        <div class="image-box">
+            <img src="https://images.pexels.com/photos/1639557/pexels-photo-1639557.jpeg">
+            <span class="offer">65% OFF UPTO ₹130</span>
+            <button class="add" onclick="addCart()">ADD</button>
+        </div>
+        <h3>Crusto's Pizza</h3>
+        <p class="rating">⭐ 4.2 • 55-65 mins</p>
+        <p>Pizzas, Italian</p>
+        <p>Banjara Hills</p>
+    </div>
+     <!-- CARD 24 -->
+    <div class="card">
+        <div class="image-box">
+            <img src="https://images.pexels.com/photos/461382/pexels-photo-461382.jpeg">
+            <span class="offer">65% OFF UPTO ₹130</span>
+            <button class="add" onclick="addCart()">ADD</button>
+        </div>
+        <h3>Cafe Niloufer Classic</h3>
+        <p class="rating">⭐ 4.2 • 45-55 mins</p>
+        <p>Pizzas, Italian,Bekary,Snaks,Desserts,..</p>
+        <p>Khairathabad</p>
+    </div>
+     <!-- CARD 25 -->
+    <div class="card">
+        <div class="image-box">
+            <img src="https://images.pexels.com/photos/70497/pexels-photo-70497.jpeg">
+            <span class="offer">65% OFF UPTO ₹130</span>
+            <button class="add" onclick="addCart()">ADD</button>
+        </div>
+        <h3>Crusto's -Cheese Burst Pizza..</h3>
+        <p class="rating">⭐ 4.3 • 50-65 mins</p>
+        <p>Pizzas,Burger,Fast Food, Italian,..</p>
+        <p>Himayat Nagar</p>
+    </div>
+     <!-- CARD 26 -->
+    <div class="card">
+        <div class="image-box">
+            <img src="https://images.pexels.com/photos/825661/pexels-photo-825661.jpeg">
+            <span class="offer">60% OFF UPTO ₹120</span>
+            <button class="add" onclick="addCart()">ADD</button>
+        </div>
+        <h3>Gulf Bites</h3>
+        <p class="rating">⭐ 3.9 • 35-40 mins</p>
+        <p>Pizzas, Italian,Snaks,Pastas,Burger,cafe</p>
+        <p>Banjara Hills</p>
+    </div>
+     <!-- CARD 27 -->
+    <div class="card">
+        <div class="image-box">
+            <img src="images/p2.jpg">
+            <span class="offer">₹200 OFF ABOVE ₹499</span>
+            <button class="add" onclick="addCart()">ADD</button>
+        </div>
+        <h3>Bakelore</h3>
+        <p class="rating">⭐ 4.2 • 55-65 mins</p>
+        <p>Pizzas, Italian,Cakes,Desserts,sandwich</p>
+        <p>Banjara Hills</p>
+    </div>
+     <!-- CARD 28 -->
+    <div class="card">
+        <div class="image-box">
+            <img src="images/p3.jpg">
+            <span class="offer">65% OFF UPTO ₹130</span>
+            <button class="add" onclick="addCart()">ADD</button>
+        </div>
+        <h3>Crusto's Pizza</h3>
+        <p class="rating">⭐ 4.2 • 55-65 mins</p>
+        <p>Pizzas, Italian</p>
+        <p>Banjara Hills</p>
+    </div>
+     <!-- CARD 29 -->
+    <div class="card">
+        <div class="image-box">
+            <img src="images/p4.jpg">
+            <span class="offer">ITEM AT ₹49</span>
+            <button class="add" onclick="addCart()">ADD</button>
+        </div>
+        <h3>Bombay Juice</h3>
+        <p class="rating">⭐ 4.5 • 35-45 mins</p>
+        <p>Pizzas,Chinese,juices</p>
+        <p>Koti</p>
+    </div>
+     <!-- CARD 30 -->
+    <div class="card">
+        <div class="image-box">
+            <img src="images/p5.jpg">
+            <span class="offer">65% OFF UPTO ₹130</span>
+            <button class="add" onclick="addCart()">ADD</button>
+        </div>
+        <h3>Cake Bank </h3>
+        <p class="rating">⭐ 4.2 • 40-45 mins</p>
+        <p>Pizzas,Cakesand Pastines,pizzas..</p>
+        <p>Himayath Nagar</p>
+    </div>
+     <!-- CARD 31 -->
+    <div class="card">
+        <div class="image-box">
+            <img src="images/p6.jpg">
+            <span class="offer"></span>
+            <button class="add" onclick="addCart()">ADD</button>
+        </div>
+        <h3>Nove -The italian Kitchen</h3>
+        <p class="rating">⭐ 4.5 • 50-60 mins</p>
+        <p>Pizzas, Italian,Pastas,saladss,..</p>
+        <p>Banjara Hills</p>
+    </div>
+     <!-- CARD 32 -->
+    <div class="card">
+        <div class="image-box">
+            <img src="images/p7.jpg">
+            <span class="offer">65% OFF UPTO ₹130</span>
+            <button class="add" onclick="addCart()">ADD</button>
+        </div>
+        <h3>Crusto's Pizza</h3>
+        <p class="rating">⭐ 4.2 • 55-65 mins</p>
+        <p>Pizzas, Italian</p>
+        <p>Banjara Hills</p>
+    </div>
+     <!-- CARD 33 -->
+    <div class="card">
+        <div class="image-box">
+            <img src="images/p8.jpg">
+            <span class="offer">ITEMS AT ₹99</span>
+            <button class="add" onclick="addCart()">ADD</button>
+        </div>
+        <h3>Cafe Chokolade</h3>
+        <p class="rating">⭐ 4.3 • 45-55 mins</p>
+        <p>Pizzas, Italian,Icecream,deserts</p>
+        <p>Kairathabad</p>
+    </div>
+     <!-- CARD 34 -->
+    <div class="card">
+        <div class="image-box">
+            <img src="images/p9.jpg">
+            <span class="offer">₹200 OFF ABOVE ₹899</span>
+            <button class="add" onclick="addCart()">ADD</button>
+        </div>
+        <h3>Katha Coffe & Bakehouse</h3>
+        <p class="rating">⭐ 4.4 • 65-75 mins</p>
+        <p>Pizzas, Italian,Bakery,Beverages,..</p>
+        <p>Banjara Hills</p>
+    </div>
+      <!-- CARD 35 -->
+    <div class="card">
+        <div class="image-box">
+            <img src="images/p10.jpg">
+            <span class="offer">ITEMS AT ₹99</span>
+            <button class="add" onclick="addCart()">ADD</button>
+        </div>
+        <h3>Styar 24</h3>
+        <p class="rating">⭐ 4.2 • 40-45 mins</p>
+        <p>Pizzas, Italian,fast Food,Burgers,cafe,Thali,..</p>
+        <p>Himayath Nagar</p>
+    </div>
+      <!-- CARD 36 -->
+    <div class="card">
+        <div class="image-box">
+            <img src="images/p11.jpg">
+            <span class="offer">65% OFF UPTO ₹130</span>
+            <button class="add" onclick="addCart()">ADD</button>
+        </div>
+        <h3>Crusto's Pizza</h3>
+        <p class="rating">⭐ 4.2 • 55-65 mins</p>
+        <p>Pizzas, Italian</p>
+        <p>Banjara Hills</p>
+    </div>
+    <!-- CARD 37 -->
+     <div class="card">
+        <div class="image-box">
+            <img src="images/p1.jpg">
+            <span class="offer"></span>
+            <button class="add" onclick="addCart()">ADD</button>
+        </div>
+        <h3>Hoji All Fresh Fruits Juices</h3>
+        <p class="rating">⭐ 4.5 • 55-65 mins</p>
+        <p>Pizzas,Burgers,Beverages,Ice Cream</p>
+        <p>Banjara Hills</p>
+    </div>
+    <!-- CARD 38 -->
+     <div class="card">
+        <div class="image-box">
+            <img src="images/p13.jpg">
+            <span class="offer">30% OFF UPTO ₹150</span>
+            <button class="add" onclick="addCart()">ADD</button>
+        </div>
+        <h3>rabble</h3>
+        <p class="rating">⭐ 3.9 • 30-35 mins</p>
+        <p>Pizzas, Italian,Chinees,Desserts,..</p>
+        <p>Himayath Nagar</p>
+    </div>
+    <!-- CARD 39 -->
+     <div class="card">
+        <div class="image-box">
+            <img src="images/p14.jpg">
+            <span class="offer">50% OFF </span>
+            <button class="add" onclick="addCart()">ADD</button>
+        </div>
+        <h3>Manginis</h3>
+        <p class="rating">⭐ 4.4 • 40-55 mins</p>
+        <p>Desserts</p>
+        <p>Charminar</p>
+    </div>
+    <!-- CARD 40 -->
+     <div class="card">
+        <div class="image-box">
+            <img src="images/p16.jpg">
+            <span class="offer">ITEMS AT ₹130</span>
+            <button class="add" onclick="addCart()">ADD</button>
+        </div>
+        <h3>A'La Liberty</h3>
+        <p class="rating">⭐ 4.4 • 45-55 mins</p>
+        <p>Pizzas,Narth Indian,Biryani,Chinees</p>
+        <p>Banjara Hills</p>
+    </div>
+</section>
+
+<!-------------------END THE HTML--------------------------------->
+
+<script>
+    let cart = 0;
+
+function addCart(){
+
+cart++;
+
+document.getElementById("cart").innerText = cart;
+
+}
+</script>
+
+</body>
+</html>
